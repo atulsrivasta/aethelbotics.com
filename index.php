@@ -2,7 +2,6 @@
 // ============================================================
 // AETHELBOTICS — Single File App
 // HTML + CSS + JS + PHP + MySQL — SAB ISME
-// File name: index.php
 // ============================================================
 
 // ⚠️ STEP 1: Ye 4 lines apne Hostinger DB details se replace karo ⚠️
@@ -76,7 +75,6 @@ function ensureTables(){
   }
 }
 
-// Handle API actions
 $action = $_GET['action'] ?? '';
 if($action !== ''){
   ensureTables();
@@ -278,6 +276,47 @@ section{padding:90px 0;position:relative}
 .stat b{display:block;font-family:var(--display);font-size:clamp(1.7rem,3vw,2.4rem);font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;margin-bottom:4px}
 .stat span{font-size:.85rem;color:var(--muted)}
 
+/* ============ FOUNDER SECTION ============ */
+.founders-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:40px;max-width:900px;margin-left:auto;margin-right:auto}
+.founder-card{position:relative;padding:36px 30px 30px;border-radius:26px;background:linear-gradient(160deg,rgba(20,25,50,.7),rgba(10,12,24,.6));border:1px solid var(--border);backdrop-filter:blur(14px);text-align:center;transition:all .4s cubic-bezier(.2,.8,.2,1);overflow:hidden;isolation:isolate}
+.founder-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad);opacity:.8;z-index:2}
+.founder-card:hover{transform:translateY(-10px);border-color:rgba(0,229,255,.4);box-shadow:0 30px 70px -30px rgba(0,229,255,.5)}
+.founder-card.cofounder::before{background:linear-gradient(90deg,#a855f7,#ff2e93,#ffc93c)}
+.founder-card.cofounder:hover{border-color:rgba(168,85,247,.5);box-shadow:0 30px 70px -30px rgba(168,85,247,.5)}
+.founder-glow{position:absolute;top:-50%;right:-50%;width:240px;height:240px;background:radial-gradient(circle,rgba(0,229,255,.22),transparent 70%);border-radius:50%;opacity:0;transition:opacity .5s;z-index:0;pointer-events:none}
+.founder-card:hover .founder-glow{opacity:1}
+.founder-card.cofounder .founder-glow{background:radial-gradient(circle,rgba(168,85,247,.25),transparent 70%)}
+
+.founder-img-wrap{position:relative;width:150px;height:150px;margin:0 auto 22px;border-radius:50%;padding:4px;background:var(--grad);z-index:1;transition:transform .4s}
+.founder-card:hover .founder-img-wrap{transform:scale(1.05) rotate(-3deg)}
+.founder-card.cofounder .founder-img-wrap{background:linear-gradient(135deg,#a855f7,#ff2e93,#ffc93c)}
+.founder-img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:rgba(10,12,24,.9);display:block}
+.founder-img-fallback{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;font-size:3.5rem;background:linear-gradient(135deg,rgba(0,229,255,.15),rgba(168,85,247,.15));color:var(--cyan)}
+.founder-badge{position:absolute;bottom:0;right:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:1.1rem;background:var(--grad);color:#fff;border:3px solid #0a0c18;box-shadow:0 4px 12px rgba(0,229,255,.5);z-index:2}
+.founder-card.cofounder .founder-badge{background:linear-gradient(135deg,#a855f7,#ff2e93)}
+
+.founder-role{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3);padding:5px 14px;border-radius:40px;margin-bottom:12px;position:relative;z-index:1}
+.founder-card.cofounder .founder-role{color:var(--violet);background:rgba(168,85,247,.1);border-color:rgba(168,85,247,.3)}
+.founder-card h3{font-size:1.5rem;margin-bottom:6px;position:relative;z-index:1;color:#fff}
+.founder-bio{font-size:.9rem;color:var(--muted);line-height:1.7;margin:14px 0 20px;position:relative;z-index:1}
+.founder-socials{display:flex;justify-content:center;gap:10px;position:relative;z-index:1}
+.founder-socials a{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted);transition:all .3s;font-size:1rem}
+.founder-socials a:hover{transform:translateY(-3px) scale(1.05);color:#fff}
+.founder-socials a.fb:hover{background:#1877f2;border-color:#1877f2}
+.founder-socials a.ig:hover{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);border-color:transparent}
+.founder-socials a.yt:hover{background:#ff0000;border-color:#ff0000}
+.founder-socials a.li:hover{background:#0a66c2;border-color:#0a66c2}
+
+/* ============ SOCIAL SECTION (footer + contact) ============ */
+.social-links{display:flex;gap:12px;flex-wrap:wrap}
+.social-links a{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--border);transition:all .3s;font-size:1.15rem;color:var(--muted)}
+.social-links a:hover{transform:translateY(-4px) scale(1.05);color:#fff}
+.social-links a.fb:hover{background:#1877f2;border-color:#1877f2}
+.social-links a.ig:hover{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);border-color:transparent}
+.social-links a.yt:hover{background:#ff0000;border-color:#ff0000}
+.social-links a.li:hover{background:#0a66c2;border-color:#0a66c2}
+.social-links a.wa:hover{background:#25d366;border-color:#25d366}
+
 .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:30px 26px;transition:all .35s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden}
 .card:hover{transform:translateY(-8px);border-color:rgba(0,229,255,.3);background:var(--surface2);box-shadow:0 24px 50px -24px rgba(0,0,0,.9)}
@@ -369,9 +408,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
 .footer-col a{font-size:.88rem;color:var(--muted);transition:color .25s}
 .footer-col a:hover{color:var(--cyan)}
 .footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:.82rem;color:var(--muted)}
-.social-links{display:flex;gap:12px}
-.social-links a{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--border);transition:all .3s;font-size:1.1rem}
-.social-links a:hover{transform:translateY(-4px) scale(1.05);border-color:var(--cyan)}
 
 .chat-fab{position:fixed;bottom:24px;right:24px;z-index:1001;width:60px;height:60px;border-radius:50%;cursor:pointer;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:1.5rem;box-shadow:0 10px 30px -8px rgba(0,229,255,.7);transition:all .3s;animation:fabPulse 2.5s ease-in-out infinite}
 .chat-fab:hover{transform:scale(1.1) rotate(6deg)}
@@ -506,6 +542,7 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   .kit-highlights-grid{justify-content:center}
   .kit-detail-actions{justify-content:center}
   .stem-packages{grid-template-columns:1fr;gap:24px}
+  .founders-grid{grid-template-columns:1fr;gap:24px}
 }
 @media(max-width:820px){
   .menu{position:fixed;top:0;right:-100%;width:min(320px,85vw);height:100vh;flex-direction:column;align-items:stretch;gap:6px;padding:90px 24px 30px;background:rgba(6,7,15,.98);backdrop-filter:blur(24px);border-left:1px solid var(--border);transition:right .4s cubic-bezier(.2,.8,.2,1);z-index:999}
@@ -551,6 +588,9 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   .stem-package-badge{top:16px;right:16px;font-size:.65rem}
   .back-top{bottom:78px;right:16px;width:44px;height:44px}
   .wa-float{bottom:16px;left:16px;width:48px;height:48px;font-size:1.4rem}
+  .founder-card{padding:30px 22px 24px}
+  .founder-img-wrap{width:120px;height:120px}
+  .founder-card h3{font-size:1.25rem}
 }
 @media(max-width:400px){
   .hero-btns .btn{width:100%}
@@ -581,6 +621,7 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
     <nav class="menu" id="menu">
       <a href="#home" class="active">Home</a>
       <a href="#about">About</a>
+      <a href="#founders">Founders</a>
       <a href="#programs">Programs</a>
       <a href="#kits">Kits</a>
       <a href="#stemlab">STEM Lab</a>
@@ -634,6 +675,57 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
       <div class="card reveal tilt-card"><div class="icon-wrap">📚</div><h3>STEAM Books</h3><p>Illustrated workbooks for Indian curriculum.</p></div>
       <div class="card reveal d1 tilt-card"><div class="icon-wrap">🏆</div><h3>Competition Prep</h3><p>Olympiads, science fairs &amp; hackathons.</p></div>
       <div class="card reveal d2 tilt-card"><div class="icon-wrap">💼</div><h3>Placement Support</h3><p>Resume, interviews &amp; internships for BTech/BCA/MCA.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOUNDERS SECTION ============ -->
+<section id="founders">
+  <div class="container">
+    <div class="center" style="margin-bottom:20px">
+      <span class="eyebrow reveal">Leadership</span>
+      <h2 class="section-title reveal d1">Meet Our <span class="grad-txt shimmer">Founders</span></h2>
+      <p class="section-sub reveal d2">The visionaries behind Aethelbotics — passionate about building India's next generation of innovators.</p>
+    </div>
+
+    <div class="founders-grid">
+      <!-- Founder: Atul Srivastav -->
+      <div class="founder-card reveal tilt-card">
+        <div class="founder-glow"></div>
+        <div class="founder-img-wrap">
+          <img src="assets/founder-atul.jpg" alt="Atul Srivastav — Founder" class="founder-img" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+          <div class="founder-img-fallback" style="display:none">👨‍💼</div>
+          <div class="founder-badge">🚀</div>
+        </div>
+        <span class="founder-role">Founder &amp; CEO</span>
+        <h3>Atul Srivastav</h3>
+        <p class="founder-bio">Visionary engineer and educator with a passion for making robotics &amp; STEAM education accessible to every Indian student. Atul leads the mission to bring hands-on innovation into classrooms across the country.</p>
+        <div class="founder-socials">
+          <a href="https://www.linkedin.com/in/atul-srivastav" target="_blank" rel="noopener" class="li" aria-label="LinkedIn">💼</a>
+          <a href="https://www.instagram.com/aethelbotics" target="_blank" rel="noopener" class="ig" aria-label="Instagram">📷</a>
+          <a href="https://www.facebook.com/aethelbotics" target="_blank" rel="noopener" class="fb" aria-label="Facebook">👍</a>
+          <a href="https://www.youtube.com/@aethelbotics" target="_blank" rel="noopener" class="yt" aria-label="YouTube">▶️</a>
+        </div>
+      </div>
+
+      <!-- Co-Founder: Shubham Srivastav -->
+      <div class="founder-card cofounder reveal d1 tilt-card">
+        <div class="founder-glow"></div>
+        <div class="founder-img-wrap">
+          <img src="assets/cofounder-shubham.jpg" alt="Shubham Srivastav — Co-Founder" class="founder-img" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+          <div class="founder-img-fallback" style="display:none">👨‍💻</div>
+          <div class="founder-badge">⚡</div>
+        </div>
+        <span class="founder-role">Co-Founder &amp; CTO</span>
+        <h3>Shubham Srivastav</h3>
+        <p class="founder-bio">Tech innovator and mentor who drives product development, curriculum design, and technical excellence at Aethelbotics. Shubham ensures every student gets industry-grade learning with real-world projects.</p>
+        <div class="founder-socials">
+          <a href="https://www.linkedin.com/in/shubham-srivastav" target="_blank" rel="noopener" class="li" aria-label="LinkedIn">💼</a>
+          <a href="https://www.instagram.com/aethelbotics" target="_blank" rel="noopener" class="ig" aria-label="Instagram">📷</a>
+          <a href="https://www.facebook.com/aethelbotics" target="_blank" rel="noopener" class="fb" aria-label="Facebook">👍</a>
+          <a href="https://www.youtube.com/@aethelbotics" target="_blank" rel="noopener" class="yt" aria-label="YouTube">▶️</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -790,9 +882,14 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
     </div>
     <div class="contact-grid">
       <div class="contact-info reveal">
-        <div class="contact-item"><div class="icon-wrap">📞</div><div><b>Phone / WhatsApp</b><span><a href="tel:+919999999999">+91 99999 99999</a></span></div></div>
-        <div class="contact-item"><div class="icon-wrap">📧</div><div><b>Email</b><span><a href="mailto:hello@aethelbotics.com">hello@aethelbotics.com</a></span></div></div>
-        <div class="contact-item"><div class="icon-wrap">📍</div><div><b>Address</b><span>Your City, India</span></div></div>
+        <div class="contact-item"><div class="icon-wrap">📞</div><div><b>Phone / WhatsApp</b><span><a href="tel:+919999999999">+91 9616881048</a></span></div></div>
+        <div class="contact-item"><div class="icon-wrap">📧</div><div><b>Email</b><span><a href="mailto:hello@aethelbotics.com">WWW.aethelbotics.com</a></span></div></div>
+        <div class="contact-item"><div class="icon-wrap">📍</div><div><b>Address</b><span>UP, India</span></div></div>
+        <div class="contact-item"><div class="icon-wrap">🌐</div><div><b>Follow Us</b><span style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+          <a href="https://www.facebook.com/share/1ACJkGqK2c/" target="_blank" rel="noopener" class="fb" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:40px;background:rgba(24,119,242,.12);border:1px solid rgba(24,119,242,.35);color:#4d9aff;font-size:.82rem;font-weight:600">👍 Facebook</a>
+          <a href="https://www.instagram.com/aethelbotics5331/" target="_blank" rel="noopener" class="ig" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:40px;background:rgba(220,39,67,.12);border:1px solid rgba(220,39,67,.35);color:#ff5a7a;font-size:.82rem;font-weight:600">📷 Instagram</a>
+          <a href="www.youtube.com/@Airoboticsbyatulsir" target="_blank" rel="noopener" class="yt" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:40px;background:rgba(255,0,0,.12);border:1px solid rgba(255,0,0,.35);color:#ff4d4d;font-size:.82rem;font-weight:600">▶️ YouTube</a>
+        </span></div></div>
       </div>
       <form class="form-card reveal d1" id="enquiryForm" novalidate>
         <div class="form-row">
@@ -828,16 +925,35 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
 <footer>
   <div class="container">
     <div class="footer-grid">
-      <div class="footer-brand"><a href="#home" class="logo"><span class="logo-mark">AE</span><span class="logo-txt">Aethel<em>botics</em></span></a><p>Robotics &amp; STEM learning across India.</p></div>
-      <div class="footer-col"><h5>Programs</h5><ul><li><a href="#programs">Class 1–5</a></li><li><a href="#programs">Class 6–8</a></li><li><a href="#programs">Class 9–12</a></li></ul></div>
-      <div class="footer-col"><h5>Company</h5><ul><li><a href="#about">About</a></li><li><a href="#kits">Kits</a></li><li><a href="#contact">Contact</a></li></ul></div>
-      <div class="footer-col"><h5>Follow</h5><div class="social-links"><a href="#">📷</a><a href="#">👍</a><a href="#">💼</a><a href="#">💬</a></div></div>
+      <div class="footer-brand">
+        <a href="#home" class="logo"><span class="logo-mark">AE</span><span class="logo-txt">Aethel<em>botics</em></span></a>
+        <p>Robotics &amp; STEM learning across India — building the next generation of innovators.</p>
+        <div class="social-links" style="margin-top:18px">
+          <a href="https://www.facebook.com/share/1ACJkGqK2c/" target="_blank" rel="noopener" class="fb" aria-label="Facebook">👍</a>
+          <a href="https://www.instagram.com/aethelbotics5331/" target="_blank" rel="noopener" class="ig" aria-label="Instagram">📷</a>
+          <a href="www.youtube.com/@Airoboticsbyatulsir" target="_blank" rel="noopener" class="yt" aria-label="YouTube">▶️</a>
+          <a href="https://www.linkedin.com/company/aethelbotics" target="_blank" rel="noopener" class="li" aria-label="LinkedIn">💼</a>
+          <a href="https://wa.me/9616881048" target="_blank" rel="noopener" class="wa" aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Programs</h5><ul><li><a href="#programs">Class 1–5</a></li><li><a href="#programs">Class 6–8</a></li><li><a href="#programs">Class 9–12</a></li><li><a href="#programs">BTech / BCA / MCA</a></li></ul></div>
+      <div class="footer-col"><h5>Company</h5><ul><li><a href="#about">About</a></li><li><a href="#founders">Founders</a></li><li><a href="#kits">Kits</a></li><li><a href="#stemlab">STEM Lab</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div class="footer-col"><h5>Follow Us</h5><ul>
+        <li><a href="https://www.facebook.com/share/1ACJkGqK2c/" target="_blank" rel="noopener">👍 Facebook</a></li>
+        <li><a href="https://www.instagram.com/aethelbotics5331/" target="_blank" rel="noopener">📷 Instagram</a></li>
+        <li><a href="https://www.youtube.com/@aethelbotics" target="_blank" rel="noopener">▶️ YouTube</a></li>
+        <li><a href="https://www.linkedin.com/company/aethelbotics" target="_blank" rel="noopener">💼 LinkedIn</a></li>
+        <li><a href="https://wa.me/9616881048" target="_blank" rel="noopener">💬 WhatsApp</a></li>
+      </ul></div>
     </div>
-    <div class="footer-bottom"><span>© <span id="year"></span> Aethelbotics. All rights reserved.</span><span>Made with ❤️ in India</span></div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Aethelbotics. All rights reserved.</span>
+      <span>Made with ❤️ in India</span>
+    </div>
   </div>
 </footer>
 
-<a href="https://wa.me/919999999999" class="wa-float" target="_blank" aria-label="WhatsApp">💬</a>
+<a href="https://wa.me/9616881048" class="wa-float" target="_blank" aria-label="WhatsApp">💬</a>
 <button class="back-top" id="backTop" aria-label="Top">🚀</button>
 
 <button class="chat-fab" id="chatFab" aria-label="Chat">💬<span class="notif">1</span></button>
@@ -1098,6 +1214,7 @@ enquiryForm?.addEventListener('submit', async e => {
     {k:['stem','lab','school'], a:'STEM Lab Basic ₹1.5 Lakh, Premium ₹2 Lakh (3D printer + 2-year curriculum).'},
     {k:['project','final','btech','bca','mca','year'], a:'Final year projects me code, circuit, live explanation, report, PPT & viva prep sab included. 🎓'},
     {k:['class','student'], a:'Class 1–5 (Junior), 6–8 (Foundation), 9–12 (Advanced IoT).'},
+    {k:['founder','atul','shubham'], a:'Our founders: Atul Srivastav (Founder & CEO) and Shubham Srivastav (Co-Founder & CTO). 🚀'},
     {k:['contact','call','phone'], a:'Call: +91 99999 99999 | Email: hello@aethelbotics.com'},
     {k:['hello','hi','hey'], a:'Namaste! 🙏 Kits, courses ya STEM Lab — kya jaanna hai?'}
   ];
