@@ -6,306 +6,360 @@
 <title>Aethelbotics — Robotics, STEAM, Kits & STEM Lab for Schools</title>
 <meta name="description" content="Aethelbotics — Robotics & STEAM learning for Class 1-12, BTech, BCA, MCA. Kits, Final Year Projects & STEM Lab setup in schools at just ₹2 Lakhs.">
 <meta name="theme-color" content="#04050d">
-<link rel="icon" href="assets/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- PAGE LOADER -->
 <div class="page-loader" id="pageLoader"><div class="loader-ring"></div></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
 
-<!-- (YAHAN PURANI FILE KA SVG SPRITE + scroll-progress + cursor-glow + bg-fx + navbar + hero + about + stats + included + programs + kits WALA PART WAISA HI RAKHO) -->
-
-<!-- ================= STEM LAB (COMPLETE) ================= -->
-<section id="stemlab">
-    <div class="container">
-        <div class="center" style="margin-bottom:50px">
-            <span class="eyebrow reveal">For Schools &amp; Institutes</span>
-            <h2 class="section-title reveal d1">We Provide <span class="grad-txt shimmer">STEM Labs</span> in Schools</h2>
-            <p class="section-sub reveal d2">Choose the perfect STEM lab package for your school — with complete hardware, curriculum, teacher training and continuous support.</p>
-        </div>
-
-        <div class="stem-packages">
-            <!-- BASIC -->
-            <div class="stem-package-card reveal tilt-card">
-                <span class="stem-package-badge">Basic</span>
-                <div class="stem-package-icon sp-basic"><svg class="icon"><use href="#i-flask"></use></svg></div>
-                <h3>STEM Lab — Basic</h3>
-                <p class="stem-package-desc">Perfect starter lab for schools introducing robotics &amp; STEM for the first time. Covers Class 6–10 with essential kits and curriculum.</p>
-                <div class="stem-package-price">
-                    <span class="price-currency">₹</span>
-                    <span class="price-amount">1,50,000</span>
-                </div>
-                <p class="price-note">+ GST · One-time setup</p>
-                <ul class="stem-package-features">
-                    <li><span class="check">✓</span> 20 Robotics &amp; IoT Kits</li>
-                    <li><span class="check">✓</span> 1 Year Curriculum (Class 6–10)</li>
-                    <li><span class="check">✓</span> Teacher Training (2 sessions)</li>
-                    <li><span class="check">✓</span> Illustrated Workbooks</li>
-                    <li><span class="check">✓</span> Online Mentor Support</li>
-                    <li><span class="check">✓</span> Annual Maintenance</li>
-                </ul>
-                <a href="#contact" class="btn btn-ghost btn-block">Get Quote</a>
-            </div>
-
-            <!-- PREMIUM -->
-            <div class="stem-package-card stem-package-premium reveal d1 tilt-card">
-                <span class="stem-package-badge premium-badge">Premium ⭐</span>
-                <div class="stem-package-icon sp-premium"><svg class="icon"><use href="#i-rocket"></use></svg></div>
-                <h3>STEM Lab — Premium</h3>
-                <p class="stem-package-desc">Complete advanced lab with AI, IoT, robotics and 3D printing — full curriculum for Class 6–12 with competition support.</p>
-                <div class="stem-package-price">
-                    <span class="price-currency">₹</span>
-                    <span class="price-amount">2,00,000</span>
-                </div>
-                <p class="price-note">+ GST · One-time setup</p>
-                <ul class="stem-package-features">
-                    <li><span class="check">✓</span> 40+ Robotics, IoT &amp; AI Kits</li>
-                    <li><span class="check">✓</span> 2 Year Curriculum (Class 6–12)</li>
-                    <li><span class="check">✓</span> 3D Printer + Filaments</li>
-                    <li><span class="check">✓</span> Teacher Training (5 sessions)</li>
-                    <li><span class="check">✓</span> Competition &amp; Olympiad Prep</li>
-                    <li><span class="check">✓</span> Dedicated Mentor + Priority Support</li>
-                    <li><span class="check">✓</span> Annual Maintenance (3 Years)</li>
-                </ul>
-                <a href="#contact" class="btn btn-grad btn-block">Book Free Demo</a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ================= FAQ ================= -->
-<section id="faq">
-    <div class="container">
-        <div class="center" style="margin-bottom:40px">
-            <span class="eyebrow reveal">FAQ</span>
-            <h2 class="section-title reveal d1">Common <span class="grad-txt shimmer">Questions</span></h2>
-            <p class="section-sub reveal d2">Everything you need to know before getting started.</p>
-        </div>
-        <div style="max-width:760px;margin:0 auto">
-            <div class="faq-item reveal">
-                <button class="faq-q">Kya main free demo le sakta hoon? <span class="plus">+</span></button>
-                <div class="faq-a"><p>Haan! Har course aur kit ke liye free demo session available hai. Contact form bharo — hum 24 hours me call karte hain.</p></div>
-            </div>
-            <div class="faq-item reveal d1">
-                <button class="faq-q">Kya kits me shipping free hai? <span class="plus">+</span></button>
-                <div class="faq-a"><p>Haan, poore India me free shipping. Delivery 5–7 working days me hoti hai.</p></div>
-            </div>
-            <div class="faq-item reveal d2">
-                <button class="faq-q">Final year project me kya include hota hai? <span class="plus">+</span></button>
-                <div class="faq-a"><p>Source code, circuit diagram, live 1-on-1 explanation, report, PPT aur viva preparation — sab kuch included hai.</p></div>
-            </div>
-            <div class="faq-item reveal d3">
-                <button class="faq-q">School STEM Lab kitne din me setup hota hai? <span class="plus">+</span></button>
-                <div class="faq-a"><p>Order ke baad 15–20 working days me complete setup aur teacher training ho jati hai.</p></div>
-            </div>
-            <div class="faq-item reveal d4">
-                <button class="faq-q">Kya certificate milta hai? <span class="plus">+</span></button>
-                <div class="faq-a"><p>Haan, har course aur kit ke completion par verified certificate milta hai.</p></div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ================= CTA BANNER ================= -->
-<section style="padding-top:0">
-    <div class="container">
-        <div class="cta-banner reveal">
-            <h2 class="section-title">Ready to Build the <span class="grad-txt shimmer">Future?</span></h2>
-            <p class="section-sub" style="margin-bottom:28px">Book your free demo session today — limited slots for this month.</p>
-            <a href="#contact" class="btn btn-grad btn-magnetic"><svg class="icon"><use href="#i-rocket"></use></svg> Book Free Demo</a>
-        </div>
-    </div>
-</section>
-
-<!-- ================= CONTACT ================= -->
-<section id="contact">
-    <div class="container">
-        <div class="center" style="margin-bottom:50px">
-            <span class="eyebrow reveal">Enquiry</span>
-            <h2 class="section-title reveal d1">Get in <span class="grad-txt shimmer">Touch</span></h2>
-            <p class="section-sub reveal d2">Fill the form and our team will reach out within 24 hours.</p>
-        </div>
-        <div class="contact-grid">
-            <div class="contact-info reveal">
-                <div class="contact-item"><div class="icon-wrap card" style="padding:0;margin:0"><svg class="icon"><use href="#i-phone"></use></svg></div><div><b>Phone / WhatsApp</b><span><a href="tel:+919999999999">+91 99999 99999</a></span></div></div>
-                <div class="contact-item"><div class="icon-wrap card" style="padding:0;margin:0"><svg class="icon"><use href="#i-mail"></use></svg></div><div><b>Email</b><span><a href="mailto:hello@aethelbotics.com">hello@aethelbotics.com</a></span></div></div>
-                <div class="contact-item"><div class="icon-wrap card" style="padding:0;margin:0"><svg class="icon"><use href="#i-pin"></use></svg></div><div><b>Address</b><span>Your City, India</span></div></div>
-                <div class="contact-item"><div class="icon-wrap card" style="padding:0;margin:0"><svg class="icon"><use href="#i-clock"></use></svg></div><div><b>Support Hours</b><span>Mon–Sat · 10 AM – 7 PM IST</span></div></div>
-            </div>
-
-            <form class="form-card reveal d1" id="enquiryForm" novalidate>
-                <div class="form-row">
-                    <div class="form-group"><label for="fName">Full Name *</label><input id="fName" name="name" type="text" required placeholder="Your name"></div>
-                    <div class="form-group"><label for="fPhone">Phone *</label><input id="fPhone" name="phone" type="tel" required placeholder="+91 99999 99999"></div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group"><label for="fEmail">Email *</label><input id="fEmail" name="email" type="email" required placeholder="you@email.com"></div>
-                    <div class="form-group"><label for="fProg">Program *</label>
-                        <select id="fProg" name="program" required>
-                            <option value="">Select program</option>
-                            <option>Junior Robotics (Class 1–5)</option>
-                            <option>Robotics Foundation (Class 6–8)</option>
-                            <option>Advanced Robotics & IoT (Class 9–12)</option>
-                            <option>BTech Final Year Project</option>
-                            <option>BCA Project</option>
-                            <option>MCA Project</option>
-                            <option>ESP32 IoT Kit</option>
-                            <option>Arduino IoT Kit</option>
-                            <option>STEM Lab — Basic</option>
-                            <option>STEM Lab — Premium</option>
-                            <option>Other Enquiry</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="form-group full" style="margin-bottom:16px"><label for="fMsg">Message</label><textarea id="fMsg" name="message" placeholder="Tell us about your requirement..."></textarea></div>
-                <button type="submit" class="btn btn-grad btn-block" id="submitBtn">
-                    <span class="btn-label">Send Enquiry</span>
-                    <span class="btn-loader"></span>
-                </button>
-                <p class="form-note"><svg class="icon"><use href="#i-shield"></use></svg> Your data is safe &amp; never shared.</p>
-            </form>
-        </div>
-    </div>
-</section>
-
-<!-- ================= FOOTER ================= -->
-<footer>
-    <div class="container">
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <a href="#home" class="logo"><span class="logo-mark">AE</span><span class="logo-txt">Aethel<em>botics</em></span></a>
-                <p>Robotics, STEAM learning and STEM lab solutions for schools &amp; colleges across India.</p>
-            </div>
-            <div class="footer-col"><h5>Programs</h5><ul>
-                <li><a href="#programs">Class 1–5</a></li><li><a href="#programs">Class 6–8</a></li>
-                <li><a href="#programs">Class 9–12</a></li><li><a href="#programs">BTech / BCA / MCA</a></li>
-            </ul></div>
-            <div class="footer-col"><h5>Company</h5><ul>
-                <li><a href="#about">About</a></li><li><a href="#kits">Kits</a></li>
-                <li><a href="#stemlab">STEM Lab</a></li><li><a href="#contact">Contact</a></li>
-            </ul></div>
-            <div class="footer-col"><h5>Follow</h5>
-                <div class="social-links">
-                    <a href="#" class="insta" aria-label="Instagram"><svg class="icon"><use href="#i-instagram"></use></svg></a>
-                    <a href="#" class="fb" aria-label="Facebook"><svg class="icon"><use href="#i-facebook"></use></svg></a>
-                    <a href="#" class="li" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"></use></svg></a>
-                    <a href="#" class="wa" aria-label="WhatsApp"><svg class="icon"><use href="#i-whatsapp"></use></svg></a>
-                </div>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <span>© <span id="year"></span> Aethelbotics. All rights reserved.</span>
-            <span>Made with ❤️ in India</span>
-        </div>
-    </div>
-</footer>
-
-<!-- FLOATING BUTTONS -->
-<a href="https://wa.me/919999999999" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="icon"><use href="#i-whatsapp"></use></svg></a>
-<button class="back-top" id="backTop" aria-label="Back to top"><svg class="icon"><use href="#i-rocket"></use></svg></button>
-
-<!-- CHATBOT -->
-<button class="chat-fab" id="chatFab" aria-label="Chat"><svg class="icon"><use href="#i-chat"></use></svg><span class="notif">1</span></button>
-<div class="chat-window" id="chatWindow">
-    <div class="chat-head">
-        <div class="bot-avatar"><svg class="icon"><use href="#i-robot"></use></svg></div>
-        <div class="bot-info"><b>Aethel Assistant</b><span>Online now</span></div>
-        <button class="chat-close" id="chatClose" aria-label="Close"><svg class="icon"><use href="#i-close"></use></svg></button>
-    </div>
-    <div class="chat-body" id="chatBody"></div>
-    <div class="chat-quick" id="chatQuick">
-        <button data-q="Kits price kya hai?">Kits price</button>
-        <button data-q="Free demo kaise book kare?">Free demo</button>
-        <button data-q="STEM Lab kitne ka hai?">STEM Lab</button>
-        <button data-q="Final year project chahiye">Final year project</button>
-    </div>
-    <div class="chat-foot">
-        <input id="chatInput" type="text" placeholder="Type a message..." aria-label="Message">
-        <button id="chatSend" aria-label="Send"><svg class="icon"><use href="#i-send"></use></svg></button>
-    </div>
+<div class="bg-fx">
+  <div class="grid"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 </div>
 
-<!-- ADMIN LOGIN MODAL -->
-<div class="modal-backdrop" id="loginModal">
-    <div class="admin-login-modal">
-        <button class="modal-close" id="loginClose" aria-label="Close"><svg class="icon"><use href="#i-close"></use></svg></button>
-        <div class="login-icon"><svg class="icon"><use href="#i-lock"></use></svg></div>
-        <h3>Admin Login</h3>
-        <p>Enter your credentials to access the dashboard</p>
-        <form id="loginForm" novalidate>
-            <div class="login-field">
-                <input id="loginUser" type="text" placeholder="Username" autocomplete="username" required>
-                <svg class="icon field-icon"><use href="#i-user"></use></svg>
-            </div>
-            <div class="login-field">
-                <input id="loginPass" type="password" placeholder="Password" autocomplete="current-password" required>
-                <svg class="icon field-icon"><use href="#i-lock"></use></svg>
-                <button type="button" class="toggle-pwd" id="togglePwd" aria-label="Show password"><svg class="icon"><use href="#i-eye"></use></svg></button>
-            </div>
-            <div class="login-options">
-                <label><input type="checkbox" id="rememberMe"> Remember me</label>
-                <a href="#contact">Forgot password?</a>
-            </div>
-            <button type="submit" class="btn btn-grad btn-block" id="loginBtn"><span class="btn-label">Login</span><span class="btn-loader"></span></button>
-            <div class="login-attempts" id="loginAttempts"></div>
-        </form>
-        <p class="login-secure"><svg class="icon"><use href="#i-shield"></use></svg> Secured admin access</p>
+<!-- NAVBAR -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#home" class="logo"><span class="logo-mark">AE</span><span class="logo-txt">Aethel<em>botics</em></span></a>
+    <nav class="menu" id="menu">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#programs">Programs</a>
+      <a href="#kits">Kits</a>
+      <a href="#stemlab">STEM Lab</a>
+      <a href="#contact">Enquiry</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="admin-btn" id="adminBtn" aria-label="Admin"><span class="icon">🔒</span><span class="admin-badge hidden" id="adminBadge">0</span></button>
+      <a href="#contact" class="btn btn-grad btn-sm nav-cta">Book Free Demo</a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
+  </div>
+</header>
+<div class="menu-backdrop" id="menuBackdrop"></div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <canvas id="heroCanvas"></canvas>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow reveal">Robotics • STEAM • Innovation</span>
+      <h1 class="reveal d1">Build the Future with <span class="grad-txt shimmer">Robotics &amp; STEAM</span> Learning</h1>
+      <p class="lead reveal d2">Hands-on training for <b>Class 1–12</b>, <b>BTech</b>, <b>BCA</b> &amp; <b>MCA</b> — Kits, Final Year Projects &amp; <b>STEM Lab at ₹2 Lakhs</b>.</p>
+      <div class="typed-line reveal d3" id="typed">Robotics for Class 1–12<span class="cur"></span></div>
+      <div class="hero-btns reveal d4">
+        <a href="#contact" class="btn btn-grad">🚀 Start Your Journey</a>
+        <a href="#kits" class="btn btn-ghost">📦 Explore Kits</a>
+      </div>
+      <div class="hero-trust reveal d5">
+        <div><b data-count="8500">8,500</b><span>Students Trained</span></div>
+        <div><b data-count="420">420</b><span>Projects Delivered</span></div>
+        <div><b data-count="98">98</b><span>% Satisfaction</span></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal d2">
+      <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+      <div class="hero-card tilt-card"><div class="chip">🧠</div><h4>STEAM Mastery Track</h4><p>Science • Tech • Engineering • Arts • Math</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="center" style="margin-bottom:50px">
+      <span class="eyebrow reveal">Why Aethelbotics</span>
+      <h2 class="section-title reveal d1">Learning That Actually <span class="grad-txt shimmer">Builds Things</span></h2>
+      <p class="section-sub reveal d2">Real hardware, real code, real projects — guided by expert mentors.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal tilt-card"><div class="icon-wrap">⚙️</div><h3>Hands-On STEAM Labs</h3><p>Assemble circuits, sensors, motors &amp; microcontrollers live.</p></div>
+      <div class="card reveal d1 tilt-card"><div class="icon-wrap">🤖</div><h3>1-on-1 Mentor Support</h3><p>Dedicated doubt sessions &amp; progress tracking.</p></div>
+      <div class="card reveal d2 tilt-card"><div class="icon-wrap">📄</div><h3>Final Year Projects</h3><p>Code, circuit, documentation, PPT &amp; live viva prep.</p></div>
+      <div class="card reveal tilt-card"><div class="icon-wrap">📚</div><h3>STEAM Books</h3><p>Illustrated workbooks for Indian curriculum.</p></div>
+      <div class="card reveal d1 tilt-card"><div class="icon-wrap">🏆</div><h3>Competition Prep</h3><p>Olympiads, science fairs &amp; hackathons.</p></div>
+      <div class="card reveal d2 tilt-card"><div class="icon-wrap">💼</div><h3>Placement Support</h3><p>Resume, interviews &amp; internships for BTech/BCA/MCA.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section style="padding-top:0">
+  <div class="container">
+    <div class="stats-strip reveal">
+      <div class="stat"><b data-count="8500">8,500</b><span>Students Trained</span></div>
+      <div class="stat"><b data-count="420">420</b><span>Projects Delivered</span></div>
+      <div class="stat"><b data-count="120">120</b><span>Partner Schools</span></div>
+      <div class="stat"><b data-count="35">35</b><span>Expert Mentors</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="container">
+    <div class="center" style="margin-bottom:50px">
+      <span class="eyebrow reveal">Our Programs</span>
+      <h2 class="section-title reveal d1">Courses for <span class="grad-txt shimmer">Every Level</span></h2>
+    </div>
+    <div class="grid-3">
+      <div class="card program-card reveal tilt-card"><span class="tag">Class 1–5</span><h3>Junior Robotics &amp; STEAM</h3><p>Playful intro to science, block coding &amp; creative building.</p></div>
+      <div class="card program-card reveal d1 tilt-card"><span class="tag">Class 6–8</span><h3>Robotics Foundation</h3><p>Arduino basics, sensors &amp; mini robot car.</p></div>
+      <div class="card program-card reveal d2 tilt-card"><span class="tag">Class 9–12</span><h3>Advanced Robotics &amp; IoT</h3><p>Python, ESP32 IoT &amp; AI basics.</p></div>
+      <div class="card program-card reveal tilt-card"><span class="tag">B.Tech</span><h3>BTech Final Year</h3><p>Embedded, IoT, AI/ML &amp; Robotics projects.</p></div>
+      <div class="card program-card reveal d1 tilt-card"><span class="tag">BCA</span><h3>BCA Project Program</h3><p>Web, mobile &amp; database projects.</p></div>
+      <div class="card program-card reveal d2 tilt-card"><span class="tag">MCA</span><h3>MCA Advanced Projects</h3><p>AI/ML, full-stack &amp; research guidance.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- KITS -->
+<section id="kits">
+  <div class="container">
+    <div class="center" style="margin-bottom:50px">
+      <span class="eyebrow reveal">Learning Kits</span>
+      <h2 class="section-title reveal d1">Kits With <span class="grad-txt shimmer">Everything You Need</span></h2>
+    </div>
+    <div class="kits-wrapper">
+      <div class="kit-showcase reveal">
+        <div class="kit-image-side">
+          <div class="kit-image-wrapper">
+            <div class="kit-image-glow"></div>
+            <img src="assets/esp32-kit.png" alt="ESP32 Kit" class="kit-image" loading="lazy" onerror="this.style.display='none'">
+            <div class="kit-float-badge badge-cyan">📡 IoT Ready</div>
+          </div>
+        </div>
+        <div class="kit-content-side">
+          <span class="kit-badge-tag">Best Seller</span>
+          <h3>ESP32 IoT Starter Kit</h3>
+          <p>17 components, 12+ projects — Wi-Fi + Bluetooth IoT learning.</p>
+          <div class="kit-highlights-grid">
+            <div class="kit-highlight-item">📦 17 Components</div>
+            <div class="kit-highlight-item">📖 12+ Projects</div>
+            <div class="kit-highlight-item">📶 Wi-Fi + BT</div>
+            <div class="kit-highlight-item">🎯 Beginner Friendly</div>
+          </div>
+          <div class="kit-detail-actions">
+            <a href="#contact" class="btn btn-grad">Order ESP32 Kit</a>
+            <a href="#contact" class="btn btn-ghost">Request Demo</a>
+          </div>
+        </div>
+      </div>
+      <div class="kit-showcase kit-showcase-reverse reveal d1">
+        <div class="kit-image-side">
+          <div class="kit-image-wrapper kit-image-wrapper-alt">
+            <div class="kit-image-glow glow-violet"></div>
+            <img src="assets/arduino-kit.png" alt="Arduino Kit" class="kit-image" loading="lazy" onerror="this.style.display='none'">
+            <div class="kit-float-badge badge-violet">💻 Beginner</div>
+          </div>
+        </div>
+        <div class="kit-content-side">
+          <span class="kit-badge-tag kit-tag-alt">Popular</span>
+          <h3>Arduino IoT Kit</h3>
+          <p>13 components, 12+ projects — Arduino Uno R3 fundamentals.</p>
+          <div class="kit-highlights-grid">
+            <div class="kit-highlight-item">📦 13 Components</div>
+            <div class="kit-highlight-item">📖 12+ Projects</div>
+            <div class="kit-highlight-item">🎯 Beginner Friendly</div>
+            <div class="kit-highlight-item">🇮🇳 Made in India</div>
+          </div>
+          <div class="kit-detail-actions">
+            <a href="#contact" class="btn btn-grad">Order Arduino Kit</a>
+            <a href="#contact" class="btn btn-ghost">Request Demo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEM LAB -->
+<section id="stemlab">
+  <div class="container">
+    <div class="center" style="margin-bottom:50px">
+      <span class="eyebrow reveal">For Schools</span>
+      <h2 class="section-title reveal d1">We Provide <span class="grad-txt shimmer">STEM Labs</span></h2>
+    </div>
+    <div class="stem-packages">
+      <div class="stem-package-card reveal tilt-card">
+        <span class="stem-package-badge">Basic</span>
+        <div class="stem-package-icon sp-basic">🧪</div>
+        <h3>STEM Lab — Basic</h3>
+        <p class="stem-package-desc">Starter lab for schools — Class 6–10 with essential kits.</p>
+        <div class="stem-package-price"><span class="price-currency">₹</span><span class="price-amount">1,50,000</span></div>
+        <p class="price-note">+ GST · One-time</p>
+        <ul class="stem-package-features">
+          <li><span class="check">✓</span> 20 Kits</li>
+          <li><span class="check">✓</span> 1 Year Curriculum</li>
+          <li><span class="check">✓</span> Teacher Training</li>
+          <li><span class="check">✓</span> Workbooks</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost btn-block">Get Quote</a>
+      </div>
+      <div class="stem-package-card stem-package-premium reveal d1 tilt-card">
+        <span class="stem-package-badge premium-badge">Premium ⭐</span>
+        <div class="stem-package-icon sp-premium">🚀</div>
+        <h3>STEM Lab — Premium</h3>
+        <p class="stem-package-desc">Full AI + IoT + Robotics + 3D printer lab with 2-year curriculum.</p>
+        <div class="stem-package-price"><span class="price-currency">₹</span><span class="price-amount">2,00,000</span></div>
+        <p class="price-note">+ GST · One-time</p>
+        <ul class="stem-package-features">
+          <li><span class="check">✓</span> 40+ Kits</li>
+          <li><span class="check">✓</span> 2 Year Curriculum</li>
+          <li><span class="check">✓</span> 3D Printer</li>
+          <li><span class="check">✓</span> Competition Prep</li>
+          <li><span class="check">✓</span> Dedicated Mentor</li>
+        </ul>
+        <a href="#contact" class="btn btn-grad btn-block">Book Free Demo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="center" style="margin-bottom:40px">
+      <span class="eyebrow reveal">FAQ</span>
+      <h2 class="section-title reveal d1">Common <span class="grad-txt shimmer">Questions</span></h2>
+    </div>
+    <div style="max-width:760px;margin:0 auto">
+      <div class="faq-item reveal"><button class="faq-q">Free demo le sakte hain? <span class="plus">+</span></button><div class="faq-a"><p>Haan! Contact form bharo — hum 24 hours me call karte hain.</p></div></div>
+      <div class="faq-item reveal d1"><button class="faq-q">Kits shipping free hai? <span class="plus">+</span></button><div class="faq-a"><p>Haan, poore India me free shipping.</p></div></div>
+      <div class="faq-item reveal d2"><button class="faq-q">Final year project me kya milta hai? <span class="plus">+</span></button><div class="faq-a"><p>Code, circuit, explanation, report, PPT &amp; viva prep.</p></div></div>
+      <div class="faq-item reveal d3"><button class="faq-q">STEM Lab setup time? <span class="plus">+</span></button><div class="faq-a"><p>15–20 working days.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="center" style="margin-bottom:50px">
+      <span class="eyebrow reveal">Enquiry</span>
+      <h2 class="section-title reveal d1">Get in <span class="grad-txt shimmer">Touch</span></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="contact-item"><div class="icon-wrap">📞</div><div><b>Phone / WhatsApp</b><span><a href="tel:+919999999999">+91 99999 99999</a></span></div></div>
+        <div class="contact-item"><div class="icon-wrap">📧</div><div><b>Email</b><span><a href="mailto:hello@aethelbotics.com">hello@aethelbotics.com</a></span></div></div>
+        <div class="contact-item"><div class="icon-wrap">📍</div><div><b>Address</b><span>Your City, India</span></div></div>
+      </div>
+      <form class="form-card reveal d1" id="enquiryForm" novalidate>
+        <div class="form-row">
+          <div class="form-group"><label>Full Name *</label><input id="fName" type="text" required placeholder="Your name"></div>
+          <div class="form-group"><label>Phone *</label><input id="fPhone" type="tel" required placeholder="+91 99999 99999"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Email *</label><input id="fEmail" type="email" required placeholder="you@email.com"></div>
+          <div class="form-group"><label>Program *</label>
+            <select id="fProg" required>
+              <option value="">Select program</option>
+              <option>Junior Robotics (Class 1–5)</option>
+              <option>Robotics Foundation (Class 6–8)</option>
+              <option>Advanced Robotics &amp; IoT (Class 9–12)</option>
+              <option>BTech Final Year Project</option>
+              <option>BCA Project</option>
+              <option>MCA Project</option>
+              <option>ESP32 IoT Kit</option>
+              <option>Arduino IoT Kit</option>
+              <option>STEM Lab — Basic</option>
+              <option>STEM Lab — Premium</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group full" style="margin-bottom:16px"><label>Message</label><textarea id="fMsg" placeholder="Tell us your requirement..."></textarea></div>
+        <button type="submit" class="btn btn-grad btn-block" id="submitBtn"><span class="btn-label">Send Enquiry</span><span class="btn-loader"></span></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><a href="#home" class="logo"><span class="logo-mark">AE</span><span class="logo-txt">Aethel<em>botics</em></span></a><p>Robotics &amp; STEM learning across India.</p></div>
+      <div class="footer-col"><h5>Programs</h5><ul><li><a href="#programs">Class 1–5</a></li><li><a href="#programs">Class 6–8</a></li><li><a href="#programs">Class 9–12</a></li></ul></div>
+      <div class="footer-col"><h5>Company</h5><ul><li><a href="#about">About</a></li><li><a href="#kits">Kits</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div class="footer-col"><h5>Follow</h5><div class="social-links"><a href="#">📷</a><a href="#">👍</a><a href="#">💼</a><a href="#">💬</a></div></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year"></span> Aethelbotics. All rights reserved.</span><span>Made with ❤️ in India</span></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/919999999999" class="wa-float" target="_blank" aria-label="WhatsApp">💬</a>
+<button class="back-top" id="backTop" aria-label="Top">🚀</button>
+
+<!-- CHATBOT -->
+<button class="chat-fab" id="chatFab" aria-label="Chat">💬<span class="notif">1</span></button>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-head"><div class="bot-avatar">🤖</div><div class="bot-info"><b>Aethel Assistant</b><span>Online now</span></div><button class="chat-close" id="chatClose">✕</button></div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-quick" id="chatQuick">
+    <button data-q="Kits price?">Kits price</button>
+    <button data-q="Free demo?">Free demo</button>
+    <button data-q="STEM Lab price?">STEM Lab</button>
+    <button data-q="Final year project?">Final year project</button>
+  </div>
+  <div class="chat-foot"><input id="chatInput" placeholder="Type..."><button id="chatSend">➤</button></div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-backdrop" id="loginModal">
+  <div class="admin-login-modal">
+    <button class="modal-close" id="loginClose">✕</button>
+    <div class="login-icon">🔒</div>
+    <h3>Admin Login</h3>
+    <p>Enter credentials</p>
+    <form id="loginForm" novalidate>
+      <div class="login-field"><input id="loginUser" placeholder="Username" autocomplete="username" required></div>
+      <div class="login-field"><input id="loginPass" type="password" placeholder="Password" autocomplete="current-password" required></div>
+      <button type="submit" class="btn btn-grad btn-block" id="loginBtn"><span class="btn-label">Login</span><span class="btn-loader"></span></button>
+      <div class="login-attempts" id="loginAttempts"></div>
+    </form>
+  </div>
 </div>
 
 <!-- ADMIN DASHBOARD -->
 <div class="admin-dashboard" id="adminDashboard">
-    <div class="admin-dash-inner">
-        <div class="admin-dash-header">
-            <div class="admin-dash-title">
-                <div class="admin-icon"><svg class="icon"><use href="#i-chart"></use></svg></div>
-                <div><h2>Admin Dashboard</h2><div class="admin-live"><i></i> Live enquiries</div></div>
-            </div>
-            <div class="admin-dash-actions">
-                <button class="btn btn-ghost btn-sm" id="exportBtn"><svg class="icon"><use href="#i-download"></use></svg> Export CSV</button>
-                <button class="btn btn-ghost btn-sm" id="logoutBtn"><svg class="icon"><use href="#i-logout"></use></svg> Logout</button>
-                <button class="admin-dash-close" id="dashClose" aria-label="Close"><svg class="icon"><use href="#i-close"></use></svg></button>
-            </div>
-        </div>
-        <div class="admin-stats-row">
-            <div class="admin-stat"><div class="admin-stat-icon si-1"><svg class="icon"><use href="#i-mail"></use></svg></div><div><b id="statTotal">0</b><span>Total Enquiries</span></div></div>
-            <div class="admin-stat"><div class="admin-stat-icon si-2"><svg class="icon"><use href="#i-sparkles"></use></svg></div><div><b id="statNew">0</b><span>New</span></div></div>
-            <div class="admin-stat"><div class="admin-stat-icon si-3"><svg class="icon"><use href="#i-check"></use></svg></div><div><b id="statContacted">0</b><span>Contacted</span></div></div>
-            <div class="admin-stat"><div class="admin-stat-icon si-4"><svg class="icon"><use href="#i-trophy"></use></svg></div><div><b id="statClosed">0</b><span>Closed</span></div></div>
-        </div>
-        <div class="admin-toolbar">
-            <div class="admin-search"><svg class="icon"><use href="#i-search"></use></svg><input id="searchInput" type="text" placeholder="Search by name, phone, email..."></div>
-            <select class="admin-filter" id="filterStatus">
-                <option value="all">All Status</option><option value="new">New</option>
-                <option value="contacted">Contacted</option><option value="closed">Closed</option>
-            </select>
-        </div>
-        <div class="admin-table-wrap">
-            <table class="admin-table">
-                <thead><tr>
-                    <th>#</th><th>Name</th><th>Contact</th><th>Program</th>
-                    <th>Message</th><th>Status</th><th>Date</th><th>Actions</th>
-                </tr></thead>
-                <tbody id="enquiryTableBody"></tbody>
-            </table>
-            <div class="admin-empty" id="adminEmpty">
-                <svg class="icon"><use href="#i-mail"></use></svg>
-                <h4>No enquiries yet</h4><p>New enquiries will appear here automatically.</p>
-            </div>
-        </div>
+  <div class="admin-dash-inner">
+    <div class="admin-dash-header">
+      <div class="admin-dash-title"><div class="admin-icon">📊</div><div><h2>Admin Dashboard</h2><div class="admin-live"><i></i> Live enquiries</div></div></div>
+      <div class="admin-dash-actions">
+        <button class="btn btn-ghost btn-sm" id="exportBtn">⬇ Export CSV</button>
+        <button class="btn btn-ghost btn-sm" id="logoutBtn">🚪 Logout</button>
+        <button class="admin-dash-close" id="dashClose">✕</button>
+      </div>
     </div>
+    <div class="admin-stats-row">
+      <div class="admin-stat"><div class="admin-stat-icon si-1">📧</div><div><b id="statTotal">0</b><span>Total</span></div></div>
+      <div class="admin-stat"><div class="admin-stat-icon si-2">✨</div><div><b id="statNew">0</b><span>New</span></div></div>
+      <div class="admin-stat"><div class="admin-stat-icon si-3">✓</div><div><b id="statContacted">0</b><span>Contacted</span></div></div>
+      <div class="admin-stat"><div class="admin-stat-icon si-4">🏆</div><div><b id="statClosed">0</b><span>Closed</span></div></div>
+    </div>
+    <div class="admin-toolbar">
+      <div class="admin-search"><input id="searchInput" placeholder="Search..."></div>
+      <select class="admin-filter" id="filterStatus"><option value="all">All</option><option value="new">New</option><option value="contacted">Contacted</option><option value="closed">Closed</option></select>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>#</th><th>Name</th><th>Contact</th><th>Program</th><th>Message</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+        <tbody id="enquiryTableBody"></tbody>
+      </table>
+      <div class="admin-empty" id="adminEmpty"><div style="font-size:3rem;opacity:.4">📭</div><h4>No enquiries yet</h4></div>
+    </div>
+  </div>
 </div>
 
-<!-- TOASTS -->
 <div class="toast-wrap" id="toastWrap"></div>
 
-<script src="js/canvas.js"></script>
-<script src="js/main.js"></script>
-<script src="js/chatbot.js"></script>
-<script src="js/admin.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
