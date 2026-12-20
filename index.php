@@ -1,143 +1,23 @@
 <?php
 // ============================================================
 // AETHELBOTICS — Single File App
-// HTML + CSS + JS + PHP + MySQL — SAB ISME
+// HTML + CSS + JS — SAB ISME
+// Formspree for enquiries (no database needed)
 // ============================================================
 
-// ⚠️ STEP 1: Ye 4 lines apne Hostinger DB details se replace karo ⚠️
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'u123456789_aethel');
-define('DB_USER', 'u123456789_aethel');
-define('DB_PASS', 'YOUR_DB_PASSWORD');
+// ⚠️ STEP 1: Apna Formspree Form ID yahan daalo ⚠️
+// Formspree pe account banao → New Form → ID copy karo
+// Example: https://formspree.io/f/xyzabc123
+// Sirf "xyzabc123" part yahan daalo:
+define('FORMSPREE_ID', 'xgavywjr');
 
-// ============ BACKEND LOGIC ============
-session_start();
-
-function pdo(){
-  static $p = null;
-  if(!$p){
-    try{
-      $p = new PDO('mysql:host='.DB_HOST.';dbname='.DB_NAME.';charset=utf8mb4', DB_USER, DB_PASS, [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-      ]);
-    } catch(PDOException $e){
-      http_response_code(500);
-      header('Content-Type: application/json');
-      echo json_encode(['success'=>false,'message'=>'DB connection failed']);
-      exit;
-    }
-  }
-  return $p;
-}
-
-function out($data, $code=200){
-  http_response_code($code);
-  header('Content-Type: application/json');
-  echo json_encode($data);
-  exit;
-}
-
-function input(){
-  $raw = file_get_contents('php://input');
-  $j = json_decode($raw, true);
-  return $j ?: $_POST;
-}
-
-function isAdmin(){ return !empty($_SESSION['aethel_admin']); }
-
-function ensureTables(){
-  $p = pdo();
-  $p->exec("CREATE TABLE IF NOT EXISTS enquiries (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(120) NOT NULL,
-    phone VARCHAR(20) NOT NULL,
-    email VARCHAR(160) NOT NULL,
-    program VARCHAR(120) NOT NULL,
-    message TEXT,
-    status ENUM('new','contacted','closed') DEFAULT 'new',
-    ip VARCHAR(45),
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    INDEX idx_status (status),
-    INDEX idx_created (created_at)
-  )");
-  $p->exec("CREATE TABLE IF NOT EXISTS admins (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(60) UNIQUE NOT NULL,
-    password_hash VARCHAR(255) NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-  )");
-  $count = $p->query("SELECT COUNT(*) FROM admins")->fetchColumn();
-  if($count == 0){
-    $hash = password_hash('Admin@123', PASSWORD_DEFAULT);
-    $stmt = $p->prepare("INSERT INTO admins (username, password_hash) VALUES (?,?)");
-    $stmt->execute(['admin', $hash]);
-  }
-}
-
-$action = $_GET['action'] ?? '';
-if($action !== ''){
-  ensureTables();
-  switch($action){
-    case 'submit':
-      if($_SERVER['REQUEST_METHOD'] !== 'POST') out(['success'=>false,'message'=>'POST only'],405);
-      $in = input();
-      $name = trim($in['name'] ?? '');
-      $phone = trim($in['phone'] ?? '');
-      $email = trim($in['email'] ?? '');
-      $program = trim($in['program'] ?? '');
-      $message = trim($in['message'] ?? '');
-      if(!$name || !$phone || !$email || !$program) out(['success'=>false,'message'=>'All fields required'],400);
-      if(!filter_var($email, FILTER_VALIDATE_EMAIL)) out(['success'=>false,'message'=>'Invalid email'],400);
-      if(!preg_match('/^[0-9+\-\s]{8,15}$/', $phone)) out(['success'=>false,'message'=>'Invalid phone'],400);
-      $stmt = pdo()->prepare("INSERT INTO enquiries (name, phone, email, program, message, ip) VALUES (?,?,?,?,?,?)");
-      $stmt->execute([$name,$phone,$email,$program,$message,$_SERVER['REMOTE_ADDR'] ?? null]);
-      out(['success'=>true,'message'=>'Enquiry submitted','id'=>pdo()->lastInsertId()]);
-
-    case 'login':
-      $in = input();
-      $u = trim($in['username'] ?? '');
-      $pw = $in['password'] ?? '';
-      if(!$u || !$pw) out(['success'=>false,'message'=>'Missing credentials'],400);
-      $stmt = pdo()->prepare("SELECT * FROM admins WHERE username=?");
-      $stmt->execute([$u]);
-      $admin = $stmt->fetch();
-      if($admin && password_verify($pw, $admin['password_hash'])){
-        $_SESSION['aethel_admin'] = $admin['id'];
-        out(['success'=>true,'user'=>$admin['username']]);
-      }
-      out(['success'=>false,'message'=>'Invalid credentials'],401);
-
-    case 'logout':
-      unset($_SESSION['aethel_admin']);
-      out(['success'=>true]);
-
-    case 'get-enquiries':
-      if(!isAdmin()) out(['success'=>false,'message'=>'Unauthorized'],401);
-      $rows = pdo()->query("SELECT * FROM enquiries ORDER BY created_at DESC")->fetchAll();
-      out(['success'=>true,'data'=>$rows]);
-
-    case 'update-status':
-      if(!isAdmin()) out(['success'=>false,'message'=>'Unauthorized'],401);
-      $in = input();
-      $id = (int)($in['id'] ?? 0);
-      $s = $in['status'] ?? '';
-      if(!in_array($s, ['new','contacted','closed'])) out(['success'=>false,'message'=>'Bad status'],400);
-      pdo()->prepare("UPDATE enquiries SET status=? WHERE id=?")->execute([$s,$id]);
-      out(['success'=>true]);
-
-    case 'delete':
-      if(!isAdmin()) out(['success'=>false,'message'=>'Unauthorized'],401);
-      $in = input();
-      $id = (int)($in['id'] ?? 0);
-      if(!$id) out(['success'=>false],400);
-      pdo()->prepare("DELETE FROM enquiries WHERE id=?")->execute([$id]);
-      out(['success'=>true]);
-
-    default:
-      out(['success'=>false,'message'=>'Unknown action'],400);
-  }
-}
+// Social links (centralized — easy to update)
+define('SOCIAL_INSTAGRAM', 'https://www.instagram.com/aethelbotics5331/');
+define('SOCIAL_FACEBOOK', 'https://www.facebook.com/share/1ACJkGqK2c/');
+define('SOCIAL_YOUTUBE', 'https://www.youtube.com/@Airoboticsbyatulsir');
+define('SOCIAL_WHATSAPP', 'https://wa.me/919999999999');
+define('CONTACT_PHONE', '+91 99999 99999');
+define('CONTACT_EMAIL', 'atulsrivastava1246@gmail.com');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -276,7 +156,6 @@ section{padding:90px 0;position:relative}
 .stat b{display:block;font-family:var(--display);font-size:clamp(1.7rem,3vw,2.4rem);font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;margin-bottom:4px}
 .stat span{font-size:.85rem;color:var(--muted)}
 
-/* ============ FOUNDER SECTION ============ */
 .founders-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:40px;max-width:900px;margin-left:auto;margin-right:auto}
 .founder-card{position:relative;padding:36px 30px 30px;border-radius:26px;background:linear-gradient(160deg,rgba(20,25,50,.7),rgba(10,12,24,.6));border:1px solid var(--border);backdrop-filter:blur(14px);text-align:center;transition:all .4s cubic-bezier(.2,.8,.2,1);overflow:hidden;isolation:isolate}
 .founder-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad);opacity:.8;z-index:2}
@@ -286,7 +165,6 @@ section{padding:90px 0;position:relative}
 .founder-glow{position:absolute;top:-50%;right:-50%;width:240px;height:240px;background:radial-gradient(circle,rgba(0,229,255,.22),transparent 70%);border-radius:50%;opacity:0;transition:opacity .5s;z-index:0;pointer-events:none}
 .founder-card:hover .founder-glow{opacity:1}
 .founder-card.cofounder .founder-glow{background:radial-gradient(circle,rgba(168,85,247,.25),transparent 70%)}
-
 .founder-img-wrap{position:relative;width:150px;height:150px;margin:0 auto 22px;border-radius:50%;padding:4px;background:var(--grad);z-index:1;transition:transform .4s}
 .founder-card:hover .founder-img-wrap{transform:scale(1.05) rotate(-3deg)}
 .founder-card.cofounder .founder-img-wrap{background:linear-gradient(135deg,#a855f7,#ff2e93,#ffc93c)}
@@ -294,27 +172,25 @@ section{padding:90px 0;position:relative}
 .founder-img-fallback{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;font-size:3.5rem;background:linear-gradient(135deg,rgba(0,229,255,.15),rgba(168,85,247,.15));color:var(--cyan)}
 .founder-badge{position:absolute;bottom:0;right:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:1.1rem;background:var(--grad);color:#fff;border:3px solid #0a0c18;box-shadow:0 4px 12px rgba(0,229,255,.5);z-index:2}
 .founder-card.cofounder .founder-badge{background:linear-gradient(135deg,#a855f7,#ff2e93)}
-
 .founder-role{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3);padding:5px 14px;border-radius:40px;margin-bottom:12px;position:relative;z-index:1}
 .founder-card.cofounder .founder-role{color:var(--violet);background:rgba(168,85,247,.1);border-color:rgba(168,85,247,.3)}
 .founder-card h3{font-size:1.5rem;margin-bottom:6px;position:relative;z-index:1;color:#fff}
 .founder-bio{font-size:.9rem;color:var(--muted);line-height:1.7;margin:14px 0 20px;position:relative;z-index:1}
 .founder-socials{display:flex;justify-content:center;gap:10px;position:relative;z-index:1}
-.founder-socials a{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted);transition:all .3s;font-size:1rem}
+.founder-socials a{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted);transition:all .3s}
+.founder-socials a svg{width:18px;height:18px;fill:currentColor}
 .founder-socials a:hover{transform:translateY(-3px) scale(1.05);color:#fff}
 .founder-socials a.fb:hover{background:#1877f2;border-color:#1877f2}
 .founder-socials a.ig:hover{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);border-color:transparent}
 .founder-socials a.yt:hover{background:#ff0000;border-color:#ff0000}
-.founder-socials a.li:hover{background:#0a66c2;border-color:#0a66c2}
 
-/* ============ SOCIAL SECTION (footer + contact) ============ */
 .social-links{display:flex;gap:12px;flex-wrap:wrap}
-.social-links a{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--border);transition:all .3s;font-size:1.15rem;color:var(--muted)}
+.social-links a{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--border);transition:all .3s;color:var(--muted)}
+.social-links a svg{width:20px;height:20px;fill:currentColor}
 .social-links a:hover{transform:translateY(-4px) scale(1.05);color:#fff}
 .social-links a.fb:hover{background:#1877f2;border-color:#1877f2}
 .social-links a.ig:hover{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);border-color:transparent}
 .social-links a.yt:hover{background:#ff0000;border-color:#ff0000}
-.social-links a.li:hover{background:#0a66c2;border-color:#0a66c2}
 .social-links a.wa:hover{background:#25d366;border-color:#25d366}
 
 .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
@@ -399,6 +275,10 @@ section{padding:90px 0;position:relative}
 .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.12)}
 .form-group textarea{resize:vertical;min-height:100px}
 .form-note{font-size:.78rem;color:var(--muted);margin-top:14px;text-align:center}
+.form-status{padding:10px 14px;border-radius:10px;font-size:.85rem;margin-top:14px;display:none;text-align:center}
+.form-status.show{display:block}
+.form-status.success{background:rgba(34,230,166,.12);border:1px solid rgba(34,230,166,.4);color:var(--green)}
+.form-status.error{background:rgba(255,77,109,.12);border:1px solid rgba(255,77,109,.4);color:var(--red)}
 
 footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,0,0,.25)}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
@@ -443,73 +323,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
 .chat-foot button{width:42px;height:42px;border-radius:50%;cursor:pointer;background:var(--grad);color:#fff;display:grid;place-items:center;transition:.25s;flex-shrink:0}
 .chat-foot button:hover{transform:scale(1.08)}
 
-.modal-backdrop{position:fixed;inset:0;z-index:2000;background:rgba(4,5,13,.88);backdrop-filter:blur(16px);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
-.modal-backdrop.open{opacity:1;pointer-events:auto}
-.admin-login-modal{position:relative;width:min(440px,100%);background:linear-gradient(160deg,rgba(20,25,50,.95),rgba(8,10,22,.95));border:1px solid rgba(0,229,255,.3);border-radius:28px;padding:48px 38px 38px;text-align:center;box-shadow:0 30px 90px -20px rgba(0,0,0,.95);transform:translateY(20px) scale(.95);transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow:hidden}
-.modal-backdrop.open .admin-login-modal{transform:translateY(0) scale(1)}
-.admin-login-modal .modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:10px;cursor:pointer;display:grid;place-items:center;color:var(--muted);transition:.25s;z-index:3}
-.admin-login-modal .modal-close:hover{background:rgba(255,77,109,.15);color:var(--red);transform:rotate(90deg)}
-.login-icon{position:relative;width:76px;height:76px;margin:0 auto 22px;border-radius:22px;display:grid;place-items:center;font-size:2rem;color:#fff;background:var(--grad);box-shadow:0 12px 40px -8px rgba(0,229,255,.7);z-index:2}
-.admin-login-modal h3{position:relative;font-size:1.6rem;margin-bottom:8px;z-index:2}
-.admin-login-modal>p{position:relative;color:var(--muted);font-size:.95rem;margin-bottom:28px;z-index:2}
-.login-field{position:relative;margin-bottom:16px;z-index:2}
-.login-field input{width:100%;padding:15px 16px;border-radius:14px;font-size:.95rem;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--txt);transition:all .25s}
-.login-field input:focus{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(0,229,255,.14)}
-.login-attempts{position:relative;z-index:2;font-size:.78rem;color:var(--red);margin-top:14px;min-height:1.2em}
-
-.admin-dashboard{position:fixed;inset:0;z-index:2000;background:rgba(4,5,13,.97);backdrop-filter:blur(20px);opacity:0;pointer-events:none;transition:opacity .35s;display:flex;flex-direction:column;overflow:hidden}
-.admin-dashboard.open{opacity:1;pointer-events:auto}
-.admin-dash-inner{width:100%;height:100%;padding:24px;display:flex;flex-direction:column;gap:20px;overflow:hidden;max-width:1400px;margin:0 auto}
-.admin-dash-header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--border)}
-.admin-dash-title{display:flex;align-items:center;gap:14px}
-.admin-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;color:#fff;background:var(--grad)}
-.admin-dash-title h2{font-size:1.4rem;margin:0}
-.admin-live{font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:6px}
-.admin-live i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:blink 2s infinite}
-.admin-dash-actions{display:flex;gap:10px;align-items:center}
-.admin-dash-close{width:42px;height:42px;border-radius:12px;cursor:pointer;display:grid;place-items:center;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid var(--border);transition:.25s}
-.admin-dash-close:hover{background:rgba(255,77,109,.15);border-color:var(--red);color:var(--red);transform:rotate(90deg)}
-.admin-stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.admin-stat{display:flex;align-items:center;gap:14px;padding:18px 20px;background:var(--surface);border:1px solid var(--border);border-radius:18px}
-.admin-stat:hover{transform:translateY(-3px);border-color:rgba(0,229,255,.3)}
-.admin-stat-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.2rem;flex-shrink:0}
-.si-1{background:rgba(0,229,255,.12);color:var(--cyan);border:1px solid rgba(0,229,255,.3)}
-.si-2{background:rgba(255,46,147,.12);color:var(--pink);border:1px solid rgba(255,46,147,.3)}
-.si-3{background:rgba(34,230,166,.12);color:var(--green);border:1px solid rgba(34,230,166,.3)}
-.si-4{background:rgba(255,201,60,.12);color:var(--gold);border:1px solid rgba(255,201,60,.3)}
-.admin-stat b{display:block;font-family:var(--display);font-size:1.5rem;font-weight:700;line-height:1.2}
-.admin-stat span{font-size:.8rem;color:var(--muted)}
-.admin-toolbar{display:flex;gap:12px;flex-wrap:wrap}
-.admin-search{flex:1;min-width:240px;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:40px;background:var(--surface);border:1px solid var(--border)}
-.admin-search:focus-within{border-color:var(--cyan)}
-.admin-search input{flex:1;background:none;border:none;font-size:.92rem;color:var(--txt)}
-.admin-filter{padding:12px 18px;border-radius:40px;font-size:.9rem;cursor:pointer;background:var(--surface);border:1px solid var(--border);color:var(--txt)}
-.admin-filter option{background:#0a0c18;color:var(--txt)}
-.admin-table-wrap{flex:1;overflow:auto;border-radius:18px;background:var(--surface);border:1px solid var(--border);position:relative}
-.admin-table{width:100%;border-collapse:collapse;font-size:.88rem}
-.admin-table thead{position:sticky;top:0;z-index:2;background:rgba(10,12,24,.98)}
-.admin-table thead th{padding:14px 16px;text-align:left;font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap}
-.admin-table tbody tr{border-bottom:1px solid rgba(255,255,255,.04);transition:background .25s}
-.admin-table tbody tr:hover{background:rgba(0,229,255,.04)}
-.admin-table tbody td{padding:14px 16px;color:var(--txt);vertical-align:top}
-.admin-table td.col-msg{max-width:220px;color:var(--muted);font-size:.85rem}
-.admin-table td.col-date{color:var(--muted);font-size:.82rem;white-space:nowrap}
-.admin-table td.col-idx{color:var(--muted);font-weight:600}
-.admin-table td.col-contact a{color:var(--cyan);display:block;font-size:.85rem}
-.status-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:30px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
-.status-new{background:rgba(255,46,147,.15);color:var(--pink);border:1px solid rgba(255,46,147,.35)}
-.status-contacted{background:rgba(34,230,166,.15);color:var(--green);border:1px solid rgba(34,230,166,.35)}
-.status-closed{background:rgba(139,147,171,.15);color:var(--muted);border:1px solid rgba(139,147,171,.35)}
-.row-actions{display:flex;gap:6px;flex-wrap:wrap}
-.row-action{width:32px;height:32px;border-radius:8px;cursor:pointer;display:grid;place-items:center;font-size:.9rem;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted);transition:.25s}
-.row-action:hover{transform:translateY(-2px)}
-.row-action.act-contact:hover{background:rgba(34,230,166,.15);border-color:var(--green);color:var(--green)}
-.row-action.act-close:hover{background:rgba(139,147,171,.15);border-color:var(--muted);color:var(--txt)}
-.row-action.act-del:hover{background:rgba(255,77,109,.15);border-color:var(--red);color:var(--red)}
-.admin-empty{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--muted);padding:40px}
-.admin-empty.show{display:flex}
-.admin-empty h4{color:var(--txt);font-size:1.15rem;margin-bottom:6px}
-
 .toast-wrap{position:fixed;top:90px;right:24px;z-index:3000;display:flex;flex-direction:column;gap:10px;pointer-events:none}
 .toast{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:14px;min-width:260px;max-width:380px;background:rgba(10,12,24,.98);border:1px solid var(--border);box-shadow:0 20px 50px -12px rgba(0,0,0,.9);pointer-events:auto;animation:toastIn .4s cubic-bezier(.2,.8,.2,1) backwards;font-size:.9rem;color:var(--txt)}
 .toast.removing{animation:toastOut .3s forwards}
@@ -525,7 +338,8 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
 .back-top{position:fixed;bottom:96px;right:24px;width:48px;height:48px;border-radius:14px;background:var(--surface2);border:1px solid var(--border);color:var(--cyan);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:all .3s;z-index:999}
 .back-top.show{opacity:1;pointer-events:auto}
 .back-top:hover{transform:translateY(-4px);border-color:var(--cyan)}
-.wa-float{position:fixed;bottom:24px;left:24px;width:54px;height:54px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:1.6rem;z-index:999;box-shadow:0 10px 30px -8px rgba(37,211,102,.7);transition:.3s;text-decoration:none}
+.wa-float{position:fixed;bottom:24px;left:24px;width:54px;height:54px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;z-index:999;box-shadow:0 10px 30px -8px rgba(37,211,102,.7);transition:.3s;text-decoration:none}
+.wa-float svg{width:26px;height:26px;fill:#fff}
 .wa-float:hover{transform:scale(1.1)}
 
 @media(max-width:1024px){
@@ -535,7 +349,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   .hero-visual{height:360px;order:-1}
   .contact-grid{grid-template-columns:1fr;gap:40px}
   .footer-grid{grid-template-columns:1fr 1fr}
-  .admin-stats-row{grid-template-columns:repeat(2,1fr)}
   .nav-cta{display:none}
   .kit-showcase{grid-template-columns:1fr;gap:40px;text-align:center}
   .kit-showcase-reverse{direction:ltr}
@@ -552,9 +365,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   .stats-strip{grid-template-columns:repeat(2,1fr);padding:28px 20px;gap:24px 14px}
   .stat:nth-child(3)::before{display:none}
   section{padding:70px 0}
-  .admin-dash-header{flex-direction:column;align-items:flex-start}
-  .admin-dash-actions{width:100%;justify-content:space-between}
-  .admin-table thead th:nth-child(5),.admin-table tbody td.col-msg{display:none}
 }
 @media(max-width:600px){
   .hero{padding:140px 0 60px}
@@ -569,13 +379,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   .stats-strip{padding:24px 18px;gap:14px}
   .chat-fab{bottom:16px;right:16px;width:54px;height:54px;font-size:1.3rem}
   .chat-window{bottom:82px;right:16px;left:16px;width:auto}
-  .admin-dash-inner{padding:14px}
-  .admin-stats-row{grid-template-columns:1fr 1fr;gap:10px}
-  .admin-stat{padding:12px 14px}
-  .admin-stat b{font-size:1.2rem}
-  .admin-table thead th:nth-child(2),.admin-table tbody td.col-name,.admin-table thead th:nth-child(4),.admin-table tbody td.col-prog{display:none}
-  .admin-login-modal{padding:38px 24px 30px}
-  .admin-dash-title h2{font-size:1.15rem}
   .toast-wrap{top:78px;right:12px;left:12px}
   .toast{min-width:auto;max-width:none}
   .kit-image-wrapper{padding:24px}
@@ -587,7 +390,8 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   .stem-package-card h3{font-size:1.35rem}
   .stem-package-badge{top:16px;right:16px;font-size:.65rem}
   .back-top{bottom:78px;right:16px;width:44px;height:44px}
-  .wa-float{bottom:16px;left:16px;width:48px;height:48px;font-size:1.4rem}
+  .wa-float{bottom:16px;left:16px;width:48px;height:48px}
+  .wa-float svg{width:22px;height:22px}
   .founder-card{padding:30px 22px 24px}
   .founder-img-wrap{width:120px;height:120px}
   .founder-card h3{font-size:1.25rem}
@@ -595,7 +399,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
 @media(max-width:400px){
   .hero-btns .btn{width:100%}
   .btn{padding:13px 24px;font-size:.92rem}
-  .admin-stats-row{grid-template-columns:1fr}
   .stat+.stat::before{display:none}
 }
 @media(prefers-reduced-motion:reduce){
@@ -605,6 +408,26 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
 </style>
 </head>
 <body>
+
+<!-- ============ SVG BRAND ICONS (original) ============ -->
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <!-- Facebook -->
+  <symbol id="ic-fb" viewBox="0 0 24 24">
+    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+  </symbol>
+  <!-- Instagram -->
+  <symbol id="ic-ig" viewBox="0 0 24 24">
+    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+  </symbol>
+  <!-- YouTube -->
+  <symbol id="ic-yt" viewBox="0 0 24 24">
+    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+  </symbol>
+  <!-- WhatsApp -->
+  <symbol id="ic-wa" viewBox="0 0 24 24">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </symbol>
+</svg>
 
 <div class="page-loader" id="pageLoader"><div class="loader-ring"></div></div>
 <div class="scroll-progress" id="scrollProgress"></div>
@@ -628,7 +451,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
       <a href="#contact">Enquiry</a>
     </nav>
     <div class="nav-actions">
-      <button class="admin-btn" id="adminBtn" aria-label="Admin">🔒<span class="admin-badge hidden" id="adminBadge">0</span></button>
       <a href="#contact" class="btn btn-grad btn-sm nav-cta">Book Free Demo</a>
       <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
@@ -679,7 +501,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
-<!-- ============ FOUNDERS SECTION ============ -->
 <section id="founders">
   <div class="container">
     <div class="center" style="margin-bottom:20px">
@@ -701,10 +522,9 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
         <h3>Atul Srivastav</h3>
         <p class="founder-bio">Visionary engineer and educator with a passion for making robotics &amp; STEAM education accessible to every Indian student. Atul leads the mission to bring hands-on innovation into classrooms across the country.</p>
         <div class="founder-socials">
-          <a href="https://www.linkedin.com/in/atul-srivastav" target="_blank" rel="noopener" class="li" aria-label="LinkedIn">💼</a>
-          <a href="https://www.instagram.com/aethelbotics" target="_blank" rel="noopener" class="ig" aria-label="Instagram">📷</a>
-          <a href="https://www.facebook.com/aethelbotics" target="_blank" rel="noopener" class="fb" aria-label="Facebook">👍</a>
-          <a href="https://www.youtube.com/@aethelbotics" target="_blank" rel="noopener" class="yt" aria-label="YouTube">▶️</a>
+          <a href="<?= SOCIAL_INSTAGRAM ?>" target="_blank" rel="noopener" class="ig" aria-label="Instagram"><svg><use href="#ic-ig"/></svg></a>
+          <a href="<?= SOCIAL_FACEBOOK ?>" target="_blank" rel="noopener" class="fb" aria-label="Facebook"><svg><use href="#ic-fb"/></svg></a>
+          <a href="<?= SOCIAL_YOUTUBE ?>" target="_blank" rel="noopener" class="yt" aria-label="YouTube"><svg><use href="#ic-yt"/></svg></a>
         </div>
       </div>
 
@@ -720,10 +540,9 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
         <h3>Shubham Srivastav</h3>
         <p class="founder-bio">Tech innovator and mentor who drives product development, curriculum design, and technical excellence at Aethelbotics. Shubham ensures every student gets industry-grade learning with real-world projects.</p>
         <div class="founder-socials">
-          <a href="https://www.linkedin.com/in/shubham-srivastav" target="_blank" rel="noopener" class="li" aria-label="LinkedIn">💼</a>
-          <a href="https://www.instagram.com/aethelbotics" target="_blank" rel="noopener" class="ig" aria-label="Instagram">📷</a>
-          <a href="https://www.facebook.com/aethelbotics" target="_blank" rel="noopener" class="fb" aria-label="Facebook">👍</a>
-          <a href="https://www.youtube.com/@aethelbotics" target="_blank" rel="noopener" class="yt" aria-label="YouTube">▶️</a>
+          <a href="<?= SOCIAL_INSTAGRAM ?>" target="_blank" rel="noopener" class="ig" aria-label="Instagram"><svg><use href="#ic-ig"/></svg></a>
+          <a href="<?= SOCIAL_FACEBOOK ?>" target="_blank" rel="noopener" class="fb" aria-label="Facebook"><svg><use href="#ic-fb"/></svg></a>
+          <a href="<?= SOCIAL_YOUTUBE ?>" target="_blank" rel="noopener" class="yt" aria-label="YouTube"><svg><use href="#ic-yt"/></svg></a>
         </div>
       </div>
     </div>
@@ -882,24 +701,26 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
     </div>
     <div class="contact-grid">
       <div class="contact-info reveal">
-        <div class="contact-item"><div class="icon-wrap">📞</div><div><b>Phone / WhatsApp</b><span><a href="tel:+919999999999">+91 9616881048</a></span></div></div>
-        <div class="contact-item"><div class="icon-wrap">📧</div><div><b>Email</b><span><a href="mailto:hello@aethelbotics.com">WWW.aethelbotics.com</a></span></div></div>
-        <div class="contact-item"><div class="icon-wrap">📍</div><div><b>Address</b><span>UP, India</span></div></div>
+        <div class="contact-item"><div class="icon-wrap">📞</div><div><b>Phone / WhatsApp</b><span><a href="tel:<?= CONTACT_PHONE ?>"><?= CONTACT_PHONE ?></a></span></div></div>
+        <div class="contact-item"><div class="icon-wrap">📧</div><div><b>Email</b><span><a href="mailto:<?= CONTACT_EMAIL ?>"><?= CONTACT_EMAIL ?></a></span></div></div>
+        <div class="contact-item"><div class="icon-wrap">📍</div><div><b>Address</b><span>Your City, India</span></div></div>
         <div class="contact-item"><div class="icon-wrap">🌐</div><div><b>Follow Us</b><span style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
-          <a href="https://www.facebook.com/share/1ACJkGqK2c/" target="_blank" rel="noopener" class="fb" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:40px;background:rgba(24,119,242,.12);border:1px solid rgba(24,119,242,.35);color:#4d9aff;font-size:.82rem;font-weight:600">👍 Facebook</a>
-          <a href="https://www.instagram.com/aethelbotics5331/" target="_blank" rel="noopener" class="ig" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:40px;background:rgba(220,39,67,.12);border:1px solid rgba(220,39,67,.35);color:#ff5a7a;font-size:.82rem;font-weight:600">📷 Instagram</a>
-          <a href="www.youtube.com/@Airoboticsbyatulsir" target="_blank" rel="noopener" class="yt" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:40px;background:rgba(255,0,0,.12);border:1px solid rgba(255,0,0,.35);color:#ff4d4d;font-size:.82rem;font-weight:600">▶️ YouTube</a>
+          <a href="<?= SOCIAL_FACEBOOK ?>" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:40px;background:rgba(24,119,242,.12);border:1px solid rgba(24,119,242,.35);color:#4d9aff;font-size:.82rem;font-weight:600;text-decoration:none"><svg style="width:16px;height:16px;fill:#4d9aff"><use href="#ic-fb"/></svg> Facebook</a>
+          <a href="<?= SOCIAL_INSTAGRAM ?>" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:40px;background:rgba(220,39,67,.12);border:1px solid rgba(220,39,67,.35);color:#ff5a7a;font-size:.82rem;font-weight:600;text-decoration:none"><svg style="width:16px;height:16px;fill:#ff5a7a"><use href="#ic-ig"/></svg> Instagram</a>
+          <a href="<?= SOCIAL_YOUTUBE ?>" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:40px;background:rgba(255,0,0,.12);border:1px solid rgba(255,0,0,.35);color:#ff4d4d;font-size:.82rem;font-weight:600;text-decoration:none"><svg style="width:16px;height:16px;fill:#ff4d4d"><use href="#ic-yt"/></svg> YouTube</a>
         </span></div></div>
       </div>
-      <form class="form-card reveal d1" id="enquiryForm" novalidate>
+
+      <!-- FORMSPREE FORM -->
+      <form class="form-card reveal d1" id="enquiryForm" action="https://formspree.io/f/<?= FORMSPREE_ID ?>" method="POST">
         <div class="form-row">
-          <div class="form-group"><label>Full Name *</label><input id="fName" type="text" required placeholder="Your name"></div>
-          <div class="form-group"><label>Phone *</label><input id="fPhone" type="tel" required placeholder="+91 99999 99999"></div>
+          <div class="form-group"><label>Full Name *</label><input name="name" type="text" required placeholder="Your name"></div>
+          <div class="form-group"><label>Phone *</label><input name="phone" type="tel" required placeholder="+91 99999 99999"></div>
         </div>
         <div class="form-row">
-          <div class="form-group"><label>Email *</label><input id="fEmail" type="email" required placeholder="you@email.com"></div>
+          <div class="form-group"><label>Email *</label><input name="email" type="email" required placeholder="you@email.com"></div>
           <div class="form-group"><label>Program *</label>
-            <select id="fProg" required>
+            <select name="program" required>
               <option value="">Select program</option>
               <option>Junior Robotics (Class 1–5)</option>
               <option>Robotics Foundation (Class 6–8)</option>
@@ -915,8 +736,10 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
             </select>
           </div>
         </div>
-        <div class="form-group full" style="margin-bottom:16px"><label>Message</label><textarea id="fMsg" placeholder="Tell us your requirement..."></textarea></div>
+        <div class="form-group full" style="margin-bottom:16px"><label>Message</label><textarea name="message" placeholder="Tell us your requirement..."></textarea></div>
         <button type="submit" class="btn btn-grad btn-block" id="submitBtn"><span class="btn-label">Send Enquiry</span><span class="btn-loader"></span></button>
+        <div class="form-status" id="formStatus"></div>
+        <p class="form-note">Powered by Formspree · Secure submission</p>
       </form>
     </div>
   </div>
@@ -929,21 +752,19 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
         <a href="#home" class="logo"><span class="logo-mark">AE</span><span class="logo-txt">Aethel<em>botics</em></span></a>
         <p>Robotics &amp; STEM learning across India — building the next generation of innovators.</p>
         <div class="social-links" style="margin-top:18px">
-          <a href="https://www.facebook.com/share/1ACJkGqK2c/" target="_blank" rel="noopener" class="fb" aria-label="Facebook">👍</a>
-          <a href="https://www.instagram.com/aethelbotics5331/" target="_blank" rel="noopener" class="ig" aria-label="Instagram">📷</a>
-          <a href="www.youtube.com/@Airoboticsbyatulsir" target="_blank" rel="noopener" class="yt" aria-label="YouTube">▶️</a>
-          <a href="https://www.linkedin.com/company/aethelbotics" target="_blank" rel="noopener" class="li" aria-label="LinkedIn">💼</a>
-          <a href="https://wa.me/9616881048" target="_blank" rel="noopener" class="wa" aria-label="WhatsApp">💬</a>
+          <a href="<?= SOCIAL_FACEBOOK ?>" target="_blank" rel="noopener" class="fb" aria-label="Facebook"><svg><use href="#ic-fb"/></svg></a>
+          <a href="<?= SOCIAL_INSTAGRAM ?>" target="_blank" rel="noopener" class="ig" aria-label="Instagram"><svg><use href="#ic-ig"/></svg></a>
+          <a href="<?= SOCIAL_YOUTUBE ?>" target="_blank" rel="noopener" class="yt" aria-label="YouTube"><svg><use href="#ic-yt"/></svg></a>
+          <a href="<?= SOCIAL_WHATSAPP ?>" target="_blank" rel="noopener" class="wa" aria-label="WhatsApp"><svg><use href="#ic-wa"/></svg></a>
         </div>
       </div>
       <div class="footer-col"><h5>Programs</h5><ul><li><a href="#programs">Class 1–5</a></li><li><a href="#programs">Class 6–8</a></li><li><a href="#programs">Class 9–12</a></li><li><a href="#programs">BTech / BCA / MCA</a></li></ul></div>
       <div class="footer-col"><h5>Company</h5><ul><li><a href="#about">About</a></li><li><a href="#founders">Founders</a></li><li><a href="#kits">Kits</a></li><li><a href="#stemlab">STEM Lab</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div class="footer-col"><h5>Follow Us</h5><ul>
-        <li><a href="https://www.facebook.com/share/1ACJkGqK2c/" target="_blank" rel="noopener">👍 Facebook</a></li>
-        <li><a href="https://www.instagram.com/aethelbotics5331/" target="_blank" rel="noopener">📷 Instagram</a></li>
-        <li><a href="https://www.youtube.com/@aethelbotics" target="_blank" rel="noopener">▶️ YouTube</a></li>
-        <li><a href="https://www.linkedin.com/company/aethelbotics" target="_blank" rel="noopener">💼 LinkedIn</a></li>
-        <li><a href="https://wa.me/9616881048" target="_blank" rel="noopener">💬 WhatsApp</a></li>
+        <li><a href="<?= SOCIAL_FACEBOOK ?>" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="<?= SOCIAL_INSTAGRAM ?>" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="<?= SOCIAL_YOUTUBE ?>" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="<?= SOCIAL_WHATSAPP ?>" target="_blank" rel="noopener">WhatsApp</a></li>
       </ul></div>
     </div>
     <div class="footer-bottom">
@@ -953,7 +774,7 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </footer>
 
-<a href="https://wa.me/9616881048" class="wa-float" target="_blank" aria-label="WhatsApp">💬</a>
+<a href="<?= SOCIAL_WHATSAPP ?>" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#ic-wa"/></svg></a>
 <button class="back-top" id="backTop" aria-label="Top">🚀</button>
 
 <button class="chat-fab" id="chatFab" aria-label="Chat">💬<span class="notif">1</span></button>
@@ -969,56 +790,11 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   <div class="chat-foot"><input id="chatInput" placeholder="Type..."><button id="chatSend">➤</button></div>
 </div>
 
-<div class="modal-backdrop" id="loginModal">
-  <div class="admin-login-modal">
-    <button class="modal-close" id="loginClose">✕</button>
-    <div class="login-icon">🔒</div>
-    <h3>Admin Login</h3>
-    <p>Enter credentials</p>
-    <form id="loginForm" novalidate>
-      <div class="login-field"><input id="loginUser" placeholder="Username" autocomplete="username" required></div>
-      <div class="login-field"><input id="loginPass" type="password" placeholder="Password" autocomplete="current-password" required></div>
-      <button type="submit" class="btn btn-grad btn-block" id="loginBtn"><span class="btn-label">Login</span><span class="btn-loader"></span></button>
-      <div class="login-attempts" id="loginAttempts"></div>
-    </form>
-  </div>
-</div>
-
-<div class="admin-dashboard" id="adminDashboard">
-  <div class="admin-dash-inner">
-    <div class="admin-dash-header">
-      <div class="admin-dash-title"><div class="admin-icon">📊</div><div><h2>Admin Dashboard</h2><div class="admin-live"><i></i> Live enquiries</div></div></div>
-      <div class="admin-dash-actions">
-        <button class="btn btn-ghost btn-sm" id="exportBtn">⬇ Export CSV</button>
-        <button class="btn btn-ghost btn-sm" id="logoutBtn">🚪 Logout</button>
-        <button class="admin-dash-close" id="dashClose">✕</button>
-      </div>
-    </div>
-    <div class="admin-stats-row">
-      <div class="admin-stat"><div class="admin-stat-icon si-1">📧</div><div><b id="statTotal">0</b><span>Total</span></div></div>
-      <div class="admin-stat"><div class="admin-stat-icon si-2">✨</div><div><b id="statNew">0</b><span>New</span></div></div>
-      <div class="admin-stat"><div class="admin-stat-icon si-3">✓</div><div><b id="statContacted">0</b><span>Contacted</span></div></div>
-      <div class="admin-stat"><div class="admin-stat-icon si-4">🏆</div><div><b id="statClosed">0</b><span>Closed</span></div></div>
-    </div>
-    <div class="admin-toolbar">
-      <div class="admin-search"><input id="searchInput" placeholder="Search..."></div>
-      <select class="admin-filter" id="filterStatus"><option value="all">All</option><option value="new">New</option><option value="contacted">Contacted</option><option value="closed">Closed</option></select>
-    </div>
-    <div class="admin-table-wrap">
-      <table class="admin-table">
-        <thead><tr><th>#</th><th>Name</th><th>Contact</th><th>Program</th><th>Message</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
-        <tbody id="enquiryTableBody"></tbody>
-      </table>
-      <div class="admin-empty" id="adminEmpty"><div style="font-size:3rem;opacity:.4">📭</div><h4>No enquiries yet</h4></div>
-    </div>
-  </div>
-</div>
-
 <div class="toast-wrap" id="toastWrap"></div>
 
 <script>
 'use strict';
-const API = 'index.php?action=';
+const FORMSPREE_URL = 'https://formspree.io/f/<?= FORMSPREE_ID ?>';
 
 window.addEventListener('load', () => setTimeout(() => document.getElementById('pageLoader')?.classList.add('hide'), 400));
 document.getElementById('year').textContent = new Date().getFullYear();
@@ -1176,26 +952,48 @@ window.toast = function(msg, type='info'){
   setTimeout(() => { div.classList.add('removing'); setTimeout(()=>div.remove(), 300); }, 4000);
 };
 
+/* ============ FORMSPREE SUBMIT ============ */
 const enquiryForm = document.getElementById('enquiryForm');
 const submitBtn = document.getElementById('submitBtn');
+const formStatus = document.getElementById('formStatus');
 enquiryForm?.addEventListener('submit', async e => {
   e.preventDefault();
-  const data = {
-    name: document.getElementById('fName').value.trim(),
-    phone: document.getElementById('fPhone').value.trim(),
-    email: document.getElementById('fEmail').value.trim(),
-    program: document.getElementById('fProg').value,
-    message: document.getElementById('fMsg').value.trim()
-  };
-  if(!data.name || !data.phone || !data.email || !data.program) return toast('Please fill all required fields', 'error');
+  formStatus.className = 'form-status';
+  formStatus.textContent = '';
+
+  const data = new FormData(enquiryForm);
+  // basic validation
+  if(!data.get('name') || !data.get('phone') || !data.get('email') || !data.get('program')){
+    formStatus.className = 'form-status error show';
+    formStatus.textContent = 'Please fill all required fields';
+    return;
+  }
+
   submitBtn.classList.add('loading');
   try{
-    const res = await fetch(API + 'submit', {method:'POST', headers:{'Content-Type':'application/json'}, credentials:'include', body:JSON.stringify(data)});
-    const out = await res.json();
-    if(out.success){ toast('Enquiry submitted!', 'success'); enquiryForm.reset(); }
-    else toast(out.message || 'Something went wrong', 'error');
-  } catch(err){ toast('Network error', 'error'); }
-  finally { submitBtn.classList.remove('loading'); }
+    const res = await fetch(FORMSPREE_URL, {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    });
+    if(res.ok){
+      formStatus.className = 'form-status success show';
+      formStatus.textContent = '✓ Enquiry sent! We will contact you soon.';
+      enquiryForm.reset();
+      toast('Enquiry submitted!', 'success');
+    } else {
+      const err = await res.json().catch(()=>({}));
+      formStatus.className = 'form-status error show';
+      formStatus.textContent = err.error || 'Submission failed. Please try again.';
+      toast('Submission failed', 'error');
+    }
+  } catch(err){
+    formStatus.className = 'form-status error show';
+    formStatus.textContent = 'Network error. Please try again.';
+    toast('Network error', 'error');
+  } finally {
+    submitBtn.classList.remove('loading');
+  }
 });
 
 (function(){
@@ -1215,7 +1013,8 @@ enquiryForm?.addEventListener('submit', async e => {
     {k:['project','final','btech','bca','mca','year'], a:'Final year projects me code, circuit, live explanation, report, PPT & viva prep sab included. 🎓'},
     {k:['class','student'], a:'Class 1–5 (Junior), 6–8 (Foundation), 9–12 (Advanced IoT).'},
     {k:['founder','atul','shubham'], a:'Our founders: Atul Srivastav (Founder & CEO) and Shubham Srivastav (Co-Founder & CTO). 🚀'},
-    {k:['contact','call','phone'], a:'Call: +91 99999 99999 | Email: hello@aethelbotics.com'},
+    {k:['contact','call','phone'], a:'Call: <?= CONTACT_PHONE ?> | Email: <?= CONTACT_EMAIL ?>'},
+    {k:['youtube','instagram','facebook','social'], a:'YouTube: @Airoboticsbyatulsir | Instagram: @aethelbotics5331 | Facebook: Aethelbotics'},
     {k:['hello','hi','hey'], a:'Namaste! 🙏 Kits, courses ya STEM Lab — kya jaanna hai?'}
   ];
   function addMsg(text, who='bot'){
@@ -1232,7 +1031,7 @@ enquiryForm?.addEventListener('submit', async e => {
   }
   function reply(text){
     const t = text.toLowerCase();
-    let found = replies.find(r => r.k.some(k => t.includes(k))) || {a:'Contact form bharo ya +91 99999 99999 par call karein. 😊'};
+    let found = replies.find(r => r.k.some(k => t.includes(k))) || {a:'Contact form bharo ya <?= CONTACT_PHONE ?> par call karein. 😊'};
     const typ = showTyping();
     setTimeout(() => { typ.remove(); addMsg(found.a, 'bot'); }, 800);
   }
@@ -1252,143 +1051,6 @@ enquiryForm?.addEventListener('submit', async e => {
   sendBtn.addEventListener('click', () => send());
   input.addEventListener('keydown', e => { if(e.key === 'Enter') send(); });
   quick.querySelectorAll('button').forEach(b => b.addEventListener('click', () => send(b.dataset.q)));
-})();
-
-(function(){
-  const adminBtn = document.getElementById('adminBtn');
-  const adminBadge = document.getElementById('adminBadge');
-  const loginModal = document.getElementById('loginModal');
-  const loginClose = document.getElementById('loginClose');
-  const loginForm = document.getElementById('loginForm');
-  const loginBtn = document.getElementById('loginBtn');
-  const loginAttempts = document.getElementById('loginAttempts');
-  const dashboard = document.getElementById('adminDashboard');
-  const dashClose = document.getElementById('dashClose');
-  const logoutBtn = document.getElementById('logoutBtn');
-  const exportBtn = document.getElementById('exportBtn');
-  const tbody = document.getElementById('enquiryTableBody');
-  const empty = document.getElementById('adminEmpty');
-  const search = document.getElementById('searchInput');
-  const filter = document.getElementById('filterStatus');
-
-  let enquiries = [];
-  let isAuthed = false;
-  let attempts = 0;
-
-  async function checkAuth(){
-    try{
-      const r = await fetch(API + 'get-enquiries', {credentials:'include'});
-      const out = await r.json();
-      if(out.success){ isAuthed = true; enquiries = out.data; render(); }
-    }catch(e){}
-  }
-  checkAuth();
-
-  adminBtn?.addEventListener('click', () => {
-    if(isAuthed){ dashboard.classList.add('open'); loadEnquiries(); }
-    else loginModal.classList.add('open');
-  });
-  loginClose?.addEventListener('click', () => loginModal.classList.remove('open'));
-  loginModal?.addEventListener('click', e => { if(e.target === loginModal) loginModal.classList.remove('open'); });
-
-  loginForm?.addEventListener('submit', async e => {
-    e.preventDefault();
-    const username = document.getElementById('loginUser').value.trim();
-    const password = document.getElementById('loginPass').value;
-    if(!username || !password) return;
-    if(attempts >= 5){ loginAttempts.textContent = 'Too many attempts'; return; }
-    loginBtn.classList.add('loading');
-    try{
-      const r = await fetch(API + 'login', {method:'POST', headers:{'Content-Type':'application/json'}, credentials:'include', body:JSON.stringify({username, password})});
-      const out = await r.json();
-      if(out.success){ isAuthed = true; loginModal.classList.remove('open'); dashboard.classList.add('open'); loadEnquiries(); }
-      else { attempts++; loginAttempts.textContent = `Invalid credentials (${attempts}/5)`; }
-    } catch(err){ loginAttempts.textContent = 'Server error'; }
-    finally { loginBtn.classList.remove('loading'); }
-  });
-
-  dashClose?.addEventListener('click', () => dashboard.classList.remove('open'));
-  logoutBtn?.addEventListener('click', async () => {
-    await fetch(API + 'logout', {credentials:'include'});
-    isAuthed = false; dashboard.classList.remove('open'); toast('Logged out', 'info');
-  });
-
-  async function loadEnquiries(){
-    try{
-      const r = await fetch(API + 'get-enquiries', {credentials:'include'});
-      const out = await r.json();
-      if(out.success){ enquiries = out.data; render(); }
-    }catch(e){ toast('Load failed', 'error'); }
-  }
-
-  function render(){
-    const q = (search?.value || '').toLowerCase();
-    const st = filter?.value || 'all';
-    const filtered = enquiries.filter(x => {
-      const matchQ = !q || (x.name+' '+x.phone+' '+x.email+' '+x.program).toLowerCase().includes(q);
-      const matchS = st === 'all' || x.status === st;
-      return matchQ && matchS;
-    });
-    document.getElementById('statTotal').textContent = enquiries.length;
-    document.getElementById('statNew').textContent = enquiries.filter(x=>x.status==='new').length;
-    document.getElementById('statContacted').textContent = enquiries.filter(x=>x.status==='contacted').length;
-    document.getElementById('statClosed').textContent = enquiries.filter(x=>x.status==='closed').length;
-    const newCount = enquiries.filter(x=>x.status==='new').length;
-    adminBadge.textContent = newCount;
-    adminBadge.classList.toggle('hidden', newCount === 0);
-
-    tbody.innerHTML = '';
-    if(filtered.length === 0){ empty.classList.add('show'); return; }
-    empty.classList.remove('show');
-
-    filtered.forEach((x, i) => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td class="col-idx">${i+1}</td>
-        <td class="col-name"><b>${esc(x.name)}</b></td>
-        <td class="col-contact"><a href="tel:${esc(x.phone)}">${esc(x.phone)}</a><a href="mailto:${esc(x.email)}">${esc(x.email)}</a></td>
-        <td class="col-prog">${esc(x.program)}</td>
-        <td class="col-msg">${esc(x.message||'—')}</td>
-        <td><span class="status-pill status-${x.status}">${x.status}</span></td>
-        <td class="col-date">${new Date(x.created_at).toLocaleDateString('en-IN')}</td>
-        <td><div class="row-actions">
-          <button class="row-action act-contact" data-id="${x.id}" data-act="contacted">✓</button>
-          <button class="row-action act-close" data-id="${x.id}" data-act="closed">✓✓</button>
-          <button class="row-action act-del" data-id="${x.id}" data-act="delete">✕</button>
-        </div></td>`;
-      tbody.appendChild(tr);
-    });
-    tbody.querySelectorAll('.row-action').forEach(b => b.addEventListener('click', handleAction));
-  }
-
-  async function handleAction(e){
-    const id = e.currentTarget.dataset.id;
-    const act = e.currentTarget.dataset.act;
-    if(act === 'delete' && !confirm('Delete this enquiry?')) return;
-    try{
-      const url = API + (act === 'delete' ? 'delete' : 'update-status');
-      const body = act === 'delete' ? {id} : {id, status:act};
-      const r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, credentials:'include', body:JSON.stringify(body)});
-      const out = await r.json();
-      if(out.success){ loadEnquiries(); toast('Updated', 'success'); }
-    }catch(e){ toast('Failed', 'error'); }
-  }
-
-  search?.addEventListener('input', render);
-  filter?.addEventListener('change', render);
-
-  exportBtn?.addEventListener('click', () => {
-    const rows = [['Name','Phone','Email','Program','Message','Status','Date']];
-    enquiries.forEach(x => rows.push([x.name,x.phone,x.email,x.program,x.message||'',x.status,new Date(x.created_at).toLocaleString('en-IN')]));
-    const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
-    const blob = new Blob([csv], {type:'text/csv'});
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'enquiries-' + Date.now() + '.csv';
-    a.click();
-  });
-
-  function esc(s){ return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 })();
 </script>
 </body>
