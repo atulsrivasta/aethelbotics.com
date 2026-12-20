@@ -15,8 +15,8 @@ define('FORMSPREE_ID', 'xgavywjr');
 define('SOCIAL_INSTAGRAM', 'https://www.instagram.com/aethelbotics5331/');
 define('SOCIAL_FACEBOOK', 'https://www.facebook.com/share/1ACJkGqK2c/');
 define('SOCIAL_YOUTUBE', 'https://www.youtube.com/@Airoboticsbyatulsir');
-define('SOCIAL_WHATSAPP', 'https://wa.me/919999999999');
-define('CONTACT_PHONE', '+91 99999 99999');
+define('SOCIAL_WHATSAPP', 'https://wa.me/9616881048');
+define('CONTACT_PHONE', '+91 9616881048');
 define('CONTACT_EMAIL', 'atulsrivastava1246@gmail.com');
 ?>
 <!DOCTYPE html>
