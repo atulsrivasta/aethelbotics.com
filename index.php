@@ -1,23 +1,20 @@
 <?php
 // ============================================================
-// AETHELBOTICS — Single File App
-// HTML + CSS + JS — SAB ISME
-// Formspree for enquiries (no database needed)
+// AETHELBOTICS — Professional Single File Website
+// HTML + CSS + JS + Formspree — SAB ISME
 // ============================================================
 
-// ⚠️ STEP 1: Apna Formspree Form ID yahan daalo ⚠️
-// Formspree pe account banao → New Form → ID copy karo
-// Example: https://formspree.io/f/xyzabc123
-// Sirf "xyzabc123" part yahan daalo:
-define('FORMSPREE_ID', 'xgavywjr');
+// ⚠️ STEP 1: Apna Formspree Form ID yahan daalo (line 9) ⚠️
+define('FORMSPREE_ID', 'YOUR_FORM_ID_HERE');
 
-// Social links (centralized — easy to update)
+// Social links
 define('SOCIAL_INSTAGRAM', 'https://www.instagram.com/aethelbotics5331/');
 define('SOCIAL_FACEBOOK', 'https://www.facebook.com/share/1ACJkGqK2c/');
 define('SOCIAL_YOUTUBE', 'https://www.youtube.com/@Airoboticsbyatulsir');
-define('SOCIAL_WHATSAPP', 'https://wa.me/9616881048');
-define('CONTACT_PHONE', '+91 9616881048');
-define('CONTACT_EMAIL', 'atulsrivastava1246@gmail.com');
+define('SOCIAL_WHATSAPP', 'https://wa.me/919616881048');
+define('CONTACT_PHONE', '+91 96168 81048');
+define('CONTACT_PHONE_RAW', '919616881048');
+define('CONTACT_EMAIL', 'hello@aethelbotics.com');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -25,7 +22,7 @@ define('CONTACT_EMAIL', 'atulsrivastava1246@gmail.com');
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Aethelbotics — Robotics, STEAM, Kits & STEM Lab for Schools</title>
-<meta name="description" content="Aethelbotics — Robotics & STEAM learning for Class 1-12, BTech, BCA, MCA. Kits, Final Year Projects & STEM Lab setup in schools at just ₹2 Lakhs.">
+<meta name="description" content="Aethelbotics — Robotics & STEAM learning for Class 1-12, BTech, BCA, MCA. ESP32 Kit ₹3,499, Arduino Kit ₹2,999, Final Year Projects & STEM Lab setup in schools at just ₹2 Lakhs.">
 <meta name="theme-color" content="#04050d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,10 +104,6 @@ section{padding:90px 0;position:relative}
 .menu a{padding:9px 16px;border-radius:40px;font-size:.92rem;font-weight:500;color:var(--muted);transition:all .25s}
 .menu a:hover,.menu a.active{color:var(--txt);background:rgba(255,255,255,.06)}
 .nav-actions{display:flex;align-items:center;gap:10px}
-.admin-btn{width:42px;height:42px;border-radius:12px;cursor:pointer;position:relative;background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.3);color:var(--cyan);display:grid;place-items:center;font-size:1.1rem;transition:all .3s}
-.admin-btn:hover{background:rgba(0,229,255,.18);transform:translateY(-2px)}
-.admin-badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;background:var(--pink);color:#fff;border-radius:30px;font-size:.68rem;font-weight:800;display:grid;place-items:center;border:2px solid var(--bg)}
-.admin-badge.hidden{display:none}
 .burger{display:none;flex-direction:column;gap:5px;padding:10px;cursor:pointer;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--border)}
 .burger span{width:22px;height:2px;background:var(--txt);border-radius:3px;transition:.3s}
 .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -202,28 +195,65 @@ section{padding:90px 0;position:relative}
 .card p{font-size:.93rem;color:var(--muted)}
 .program-card .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.25);padding:4px 12px;border-radius:40px;margin-bottom:14px}
 
-.kits-wrapper{display:flex;flex-direction:column;gap:80px;margin-top:40px}
-.kit-showcase{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+/* ============ KIT SHOWCASE ============ */
+.kits-wrapper{display:flex;flex-direction:column;gap:90px;margin-top:50px}
+.kit-showcase{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
 .kit-showcase-reverse{direction:rtl}
 .kit-showcase-reverse>*{direction:ltr}
-.kit-image-wrapper{position:relative;padding:40px;border-radius:30px;background:linear-gradient(135deg,rgba(0,229,255,.08),rgba(168,85,247,.08));border:1px solid rgba(0,229,255,.2);transition:transform .5s cubic-bezier(.2,.8,.2,1);min-height:260px;display:grid;place-items:center}
+.kit-image-wrapper{position:relative;padding:40px;border-radius:30px;background:linear-gradient(135deg,rgba(0,229,255,.08),rgba(168,85,247,.08));border:1px solid rgba(0,229,255,.2);transition:transform .5s cubic-bezier(.2,.8,.2,1);min-height:320px;display:grid;place-items:center}
 .kit-image-wrapper-alt{background:linear-gradient(135deg,rgba(168,85,247,.08),rgba(255,46,147,.08));border-color:rgba(168,85,247,.2)}
 .kit-image-wrapper:hover{transform:translateY(-10px) scale(1.02)}
 .kit-image-glow{position:absolute;inset:-30px;background:radial-gradient(circle,rgba(0,229,255,.25),transparent 65%);border-radius:50%;filter:blur(60px);z-index:-1;animation:pulseGlow 4s ease-in-out infinite}
 .kit-image-glow.glow-violet{background:radial-gradient(circle,rgba(168,85,247,.3),transparent 65%)}
 @keyframes pulseGlow{0%,100%{opacity:.6}50%{opacity:1}}
+.kit-emoji{font-size:7rem;animation:kitFloat 6s ease-in-out infinite;filter:drop-shadow(0 20px 40px rgba(0,229,255,.3))}
+@keyframes kitFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-15px) rotate(3deg)}}
 .kit-float-badge{position:absolute;display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:40px;font-size:.78rem;font-weight:600;background:rgba(10,12,24,.92);backdrop-filter:blur(10px);border:1px solid var(--border);color:var(--txt);animation:badgeFloat 4s ease-in-out infinite;z-index:5;white-space:nowrap}
 .kit-float-badge.badge-cyan{border-color:rgba(0,229,255,.4);color:var(--cyan);top:5%;right:-10px}
 .kit-float-badge.badge-violet{border-color:rgba(168,85,247,.4);color:var(--violet);bottom:15%;left:-15px;animation-delay:-1.5s}
+.kit-float-badge.badge-pink{border-color:rgba(255,46,147,.4);color:var(--pink);bottom:-10px;right:15%;animation-delay:-3s}
 @keyframes badgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
 .kit-content-side h3{font-size:clamp(1.6rem,3vw,2.2rem);margin:10px 0 16px;color:#fff}
-.kit-content-side>p{font-size:1rem;color:var(--muted);line-height:1.7;margin-bottom:24px}
+.kit-content-side>p{font-size:1rem;color:var(--muted);line-height:1.7;margin-bottom:20px}
 .kit-badge-tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3);padding:6px 16px;border-radius:40px}
 .kit-badge-tag.kit-tag-alt{color:var(--violet);background:rgba(168,85,247,.1);border-color:rgba(168,85,247,.3)}
-.kit-highlights-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px}
-.kit-highlight-item{display:flex;align-items:center;gap:10px;padding:12px 16px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;font-size:.85rem;color:var(--txt);font-weight:500;transition:all .3s}
+
+.kit-price-row{display:flex;align-items:baseline;gap:8px;margin:18px 0 8px;font-family:var(--display)}
+.kit-price{font-size:clamp(2rem,4vw,2.6rem);font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.kit-mrp{font-size:1.1rem;color:var(--muted);text-decoration:line-through;font-weight:500}
+.kit-discount{font-size:.78rem;font-weight:700;color:var(--green);background:rgba(34,230,166,.12);border:1px solid rgba(34,230,166,.35);padding:4px 10px;border-radius:30px}
+.kit-price-note{font-size:.82rem;color:var(--muted);margin-bottom:22px}
+
+.kit-highlights-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.kit-highlight-item{display:flex;align-items:center;gap:10px;padding:11px 14px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;font-size:.84rem;color:var(--txt);font-weight:500;transition:all .3s}
 .kit-highlight-item:hover{border-color:rgba(0,229,255,.4);background:rgba(0,229,255,.06);transform:translateY(-3px)}
-.kit-detail-actions{display:flex;gap:14px;flex-wrap:wrap}
+
+/* ============ COMPONENTS ACCORDION ============ */
+.components-toggle{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:40px;font-weight:600;font-size:.92rem;cursor:pointer;background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.35);color:var(--cyan);transition:all .3s;margin-bottom:18px}
+.components-toggle:hover{background:rgba(0,229,255,.15);transform:translateY(-2px)}
+.components-toggle .arrow{transition:transform .3s;display:inline-block}
+.components-toggle.open .arrow{transform:rotate(180deg)}
+
+.components-panel{max-height:0;overflow:hidden;transition:max-height .6s cubic-bezier(.2,.8,.2,1);margin-bottom:20px}
+.components-panel.open{max-height:2000px}
+.components-inner{padding:20px 0 4px}
+
+.comp-sequence{margin-bottom:18px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--border);overflow:hidden;transition:all .3s}
+.comp-sequence:hover{border-color:rgba(0,229,255,.3);background:rgba(0,229,255,.03)}
+.comp-seq-head{display:flex;align-items:center;gap:12px;padding:14px 18px;background:linear-gradient(90deg,rgba(0,229,255,.1),rgba(168,85,247,.08));border-bottom:1px solid var(--border)}
+.comp-seq-icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:1.1rem;background:var(--grad-soft);border:1px solid rgba(0,229,255,.25);color:var(--cyan);flex-shrink:0}
+.comp-seq-title{font-weight:700;font-size:.92rem;color:#fff}
+.comp-seq-count{margin-left:auto;font-size:.72rem;font-weight:700;color:var(--cyan);background:rgba(0,229,255,.12);border:1px solid rgba(0,229,255,.3);padding:3px 10px;border-radius:30px}
+
+.comp-items{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px}
+.comp-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);font-size:.84rem;color:var(--txt);transition:all .25s}
+.comp-item:hover{background:rgba(0,229,255,.06);border-color:rgba(0,229,255,.3);transform:translateX(4px)}
+.comp-item-num{font-family:var(--display);font-size:.72rem;font-weight:800;color:var(--cyan);opacity:.8;min-width:20px}
+.comp-item-emoji{font-size:1rem;flex-shrink:0}
+
+.kit-detail-actions{display:flex;gap:12px;flex-wrap:wrap}
+.kit-footer-note{margin-top:50px;color:var(--muted);font-size:.9rem;text-align:center}
 
 .stem-packages{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:30px}
 .stem-package-card{position:relative;padding:42px 34px 36px;border-radius:26px;background:linear-gradient(160deg,rgba(20,25,50,.7),rgba(10,12,24,.6));border:1px solid var(--border);backdrop-filter:blur(14px);transition:all .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;overflow:hidden}
@@ -381,7 +411,8 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   .chat-window{bottom:82px;right:16px;left:16px;width:auto}
   .toast-wrap{top:78px;right:12px;left:12px}
   .toast{min-width:auto;max-width:none}
-  .kit-image-wrapper{padding:24px}
+  .kit-image-wrapper{padding:24px;min-height:240px}
+  .kit-emoji{font-size:5rem}
   .kit-float-badge{font-size:.68rem;padding:6px 10px}
   .kit-highlights-grid{grid-template-columns:1fr}
   .kit-detail-actions{flex-direction:column}
@@ -395,6 +426,9 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   .founder-card{padding:30px 22px 24px}
   .founder-img-wrap{width:120px;height:120px}
   .founder-card h3{font-size:1.25rem}
+  .comp-items{grid-template-columns:1fr}
+  .comp-seq-head{padding:12px 14px}
+  .comp-seq-title{font-size:.85rem}
 }
 @media(max-width:400px){
   .hero-btns .btn{width:100%}
@@ -409,21 +443,17 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
 </head>
 <body>
 
-<!-- ============ SVG BRAND ICONS (original) ============ -->
+<!-- ============ SVG BRAND ICONS ============ -->
 <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
-  <!-- Facebook -->
   <symbol id="ic-fb" viewBox="0 0 24 24">
     <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
   </symbol>
-  <!-- Instagram -->
   <symbol id="ic-ig" viewBox="0 0 24 24">
     <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
   </symbol>
-  <!-- YouTube -->
   <symbol id="ic-yt" viewBox="0 0 24 24">
     <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
   </symbol>
-  <!-- WhatsApp -->
   <symbol id="ic-wa" viewBox="0 0 24 24">
     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
   </symbol>
@@ -458,6 +488,7 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
 </header>
 <div class="menu-backdrop" id="menuBackdrop"></div>
 
+<!-- ============ HERO ============ -->
 <section class="hero" id="home">
   <canvas id="heroCanvas"></canvas>
   <div class="container hero-grid">
@@ -483,6 +514,7 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
+<!-- ============ ABOUT ============ -->
 <section id="about">
   <div class="container">
     <div class="center" style="margin-bottom:50px">
@@ -501,6 +533,7 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
+<!-- ============ FOUNDERS ============ -->
 <section id="founders">
   <div class="container">
     <div class="center" style="margin-bottom:20px">
@@ -508,9 +541,7 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
       <h2 class="section-title reveal d1">Meet Our <span class="grad-txt shimmer">Founders</span></h2>
       <p class="section-sub reveal d2">The visionaries behind Aethelbotics — passionate about building India's next generation of innovators.</p>
     </div>
-
     <div class="founders-grid">
-      <!-- Founder: Atul Srivastav -->
       <div class="founder-card reveal tilt-card">
         <div class="founder-glow"></div>
         <div class="founder-img-wrap">
@@ -527,8 +558,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
           <a href="<?= SOCIAL_YOUTUBE ?>" target="_blank" rel="noopener" class="yt" aria-label="YouTube"><svg><use href="#ic-yt"/></svg></a>
         </div>
       </div>
-
-      <!-- Co-Founder: Shubham Srivastav -->
       <div class="founder-card cofounder reveal d1 tilt-card">
         <div class="founder-glow"></div>
         <div class="founder-img-wrap">
@@ -549,6 +578,7 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
+<!-- ============ STATS ============ -->
 <section style="padding-top:0">
   <div class="container">
     <div class="stats-strip reveal">
@@ -560,6 +590,7 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
+<!-- ============ PROGRAMS ============ -->
 <section id="programs">
   <div class="container">
     <div class="center" style="margin-bottom:50px">
@@ -577,65 +608,212 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
+<!-- ============ KITS WITH COMPONENTS ============ -->
 <section id="kits">
   <div class="container">
     <div class="center" style="margin-bottom:50px">
       <span class="eyebrow reveal">Learning Kits</span>
       <h2 class="section-title reveal d1">Kits With <span class="grad-txt shimmer">Everything You Need</span></h2>
+      <p class="section-sub reveal d2">Click "View Components" to see the complete component list with sequence-wise breakdown.</p>
     </div>
+
     <div class="kits-wrapper">
+
+      <!-- ===== ESP32 KIT ===== -->
       <div class="kit-showcase reveal">
         <div class="kit-image-side">
           <div class="kit-image-wrapper">
             <div class="kit-image-glow"></div>
-            <div style="font-size:6rem">📡</div>
+            <div class="kit-emoji">📡</div>
             <div class="kit-float-badge badge-cyan">📡 IoT Ready</div>
+            <div class="kit-float-badge badge-violet">⚡ Wi-Fi + BT</div>
+            <div class="kit-float-badge badge-pink">🔧 16 Components</div>
           </div>
         </div>
+
         <div class="kit-content-side">
           <span class="kit-badge-tag">Best Seller</span>
           <h3>ESP32 IoT Starter Kit</h3>
-          <p>17 components, 12+ projects — Wi-Fi + Bluetooth IoT learning.</p>
+          <p>Perfect for beginners to learn IoT, Wi-Fi and Bluetooth projects with ESP32. Build 12+ real-world projects including Smart Home, Weather Station, Motion Detection and more.</p>
+
+          <div class="kit-price-row">
+            <span class="kit-price">₹3,499</span>
+            <span class="kit-mrp">₹4,999</span>
+            <span class="kit-discount">30% OFF</span>
+          </div>
+          <p class="kit-price-note">Free shipping · Certificate included · Lifetime support</p>
+
           <div class="kit-highlights-grid">
-            <div class="kit-highlight-item">📦 17 Components</div>
-            <div class="kit-highlight-item">📖 12+ Projects</div>
-            <div class="kit-highlight-item">📶 Wi-Fi + BT</div>
+            <div class="kit-highlight-item">📦 16 Components</div>
+            <div class="kit-highlight-item">📖 12+ Projects Guide</div>
+            <div class="kit-highlight-item">📶 Wi-Fi + Bluetooth</div>
             <div class="kit-highlight-item">🎯 Beginner Friendly</div>
           </div>
+
+          <button class="components-toggle" data-target="esp32-comp">
+            <span>🔍 View All Components</span>
+            <span class="arrow">▼</span>
+          </button>
+
+          <div class="components-panel" id="esp32-comp">
+            <div class="components-inner">
+              <div class="comp-sequence">
+                <div class="comp-seq-head"><div class="comp-seq-icon">🧠</div><div class="comp-seq-title">Sequence 1: Main Controller</div><span class="comp-seq-count">1 Item</span></div>
+                <div class="comp-items">
+                  <div class="comp-item"><span class="comp-item-num">01</span><span class="comp-item-emoji">🔲</span>ESP32 Development Board</div>
+                </div>
+              </div>
+              <div class="comp-sequence">
+                <div class="comp-seq-head"><div class="comp-seq-icon">📊</div><div class="comp-seq-title">Sequence 2: Sensors</div><span class="comp-seq-count">6 Items</span></div>
+                <div class="comp-items">
+                  <div class="comp-item"><span class="comp-item-num">02</span><span class="comp-item-emoji">🌡️</span>DHT22 Temp &amp; Humidity Sensor</div>
+                  <div class="comp-item"><span class="comp-item-num">03</span><span class="comp-item-emoji">📏</span>HC-SR04 Ultrasonic Sensor</div>
+                  <div class="comp-item"><span class="comp-item-num">04</span><span class="comp-item-emoji">👁️</span>PIR Motion Sensor</div>
+                  <div class="comp-item"><span class="comp-item-num">05</span><span class="comp-item-emoji">💨</span>MQ-2 Gas Sensor</div>
+                  <div class="comp-item"><span class="comp-item-num">06</span><span class="comp-item-emoji">💡</span>LDR Light Sensor</div>
+                  <div class="comp-item"><span class="comp-item-num">07</span><span class="comp-item-emoji">🌱</span>Soil Moisture Sensor</div>
+                </div>
+              </div>
+              <div class="comp-sequence">
+                <div class="comp-seq-head"><div class="comp-seq-icon">⚡</div><div class="comp-seq-title">Sequence 3: Output Devices / Actuators</div><span class="comp-seq-count">4 Items</span></div>
+                <div class="comp-items">
+                  <div class="comp-item"><span class="comp-item-num">08</span><span class="comp-item-emoji">⚙️</span>SG90 Servo Motor</div>
+                  <div class="comp-item"><span class="comp-item-num">09</span><span class="comp-item-emoji">🔌</span>2-Channel Relay Module</div>
+                  <div class="comp-item"><span class="comp-item-num">10</span><span class="comp-item-emoji">🔔</span>Buzzer</div>
+                  <div class="comp-item"><span class="comp-item-num">11</span><span class="comp-item-emoji">💡</span>LEDs</div>
+                </div>
+              </div>
+              <div class="comp-sequence">
+                <div class="comp-seq-head"><div class="comp-seq-icon">📺</div><div class="comp-seq-title">Sequence 4: Display</div><span class="comp-seq-count">1 Item</span></div>
+                <div class="comp-items">
+                  <div class="comp-item"><span class="comp-item-num">12</span><span class="comp-item-emoji">🖥️</span>0.96-inch OLED Display</div>
+                </div>
+              </div>
+              <div class="comp-sequence">
+                <div class="comp-seq-head"><div class="comp-seq-icon">🔧</div><div class="comp-seq-title">Sequence 5: Basic Electronics</div><span class="comp-seq-count">4 Items</span></div>
+                <div class="comp-items">
+                  <div class="comp-item"><span class="comp-item-num">13</span><span class="comp-item-emoji">🔴</span>Resistors</div>
+                  <div class="comp-item"><span class="comp-item-num">14</span><span class="comp-item-emoji">🔘</span>Push Buttons</div>
+                  <div class="comp-item"><span class="comp-item-num">15</span><span class="comp-item-emoji">📋</span>Breadboard</div>
+                  <div class="comp-item"><span class="comp-item-num">16</span><span class="comp-item-emoji">🔗</span>Jumper Wires</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="kit-detail-actions">
             <a href="#contact" class="btn btn-grad">Order ESP32 Kit</a>
-            <a href="#contact" class="btn btn-ghost">Request Demo</a>
+            <a href="https://wa.me/<?= CONTACT_PHONE_RAW ?>?text=Hi%20Aethelbotics%2C%20I%20want%20to%20order%20ESP32%20IoT%20Starter%20Kit%20(%E2%82%B93%2C499)" target="_blank" rel="noopener" class="btn btn-ghost">💬 WhatsApp Order</a>
           </div>
         </div>
       </div>
+
+      <!-- ===== ARDUINO KIT ===== -->
       <div class="kit-showcase kit-showcase-reverse reveal d1">
         <div class="kit-image-side">
           <div class="kit-image-wrapper kit-image-wrapper-alt">
             <div class="kit-image-glow glow-violet"></div>
-            <div style="font-size:6rem">🤖</div>
+            <div class="kit-emoji">🤖</div>
             <div class="kit-float-badge badge-violet">💻 Beginner</div>
+            <div class="kit-float-badge badge-cyan">🇮🇳 Made in India</div>
+            <div class="kit-float-badge badge-pink">🔧 21 Components</div>
           </div>
         </div>
+
         <div class="kit-content-side">
           <span class="kit-badge-tag kit-tag-alt">Popular</span>
-          <h3>Arduino IoT Kit</h3>
-          <p>13 components, 12+ projects — Arduino Uno R3 fundamentals.</p>
+          <h3>Arduino IoT Starter Kit</h3>
+          <p>Learn electronics and programming fundamentals with Arduino Uno R3. Ideal for students starting their robotics and IoT journey. Build 12+ hands-on projects.</p>
+
+          <div class="kit-price-row">
+            <span class="kit-price">₹2,999</span>
+            <span class="kit-mrp">₹4,499</span>
+            <span class="kit-discount">33% OFF</span>
+          </div>
+          <p class="kit-price-note">Free shipping · Certificate included · Lifetime support</p>
+
           <div class="kit-highlights-grid">
-            <div class="kit-highlight-item">📦 13 Components</div>
-            <div class="kit-highlight-item">📖 12+ Projects</div>
-            <div class="kit-highlight-item">🎯 Beginner Friendly</div>
+            <div class="kit-highlight-item">📦 21 Components</div>
+            <div class="kit-highlight-item">📖 12+ Projects Guide</div>
+            <div class="kit-highlight-item">🎯 Perfect for Beginners</div>
             <div class="kit-highlight-item">🇮🇳 Made in India</div>
           </div>
+
+          <button class="components-toggle" data-target="arduino-comp">
+            <span>🔍 View All Components</span>
+            <span class="arrow">▼</span>
+          </button>
+
+          <div class="components-panel" id="arduino-comp">
+            <div class="components-inner">
+              <div class="comp-sequence">
+                <div class="comp-seq-head"><div class="comp-seq-icon">🧠</div><div class="comp-seq-title">Sequence 1: Main Controller</div><span class="comp-seq-count">1 Item</span></div>
+                <div class="comp-items">
+                  <div class="comp-item"><span class="comp-item-num">01</span><span class="comp-item-emoji">🔲</span>Arduino UNO Board</div>
+                </div>
+              </div>
+              <div class="comp-sequence">
+                <div class="comp-seq-head"><div class="comp-seq-icon">📊</div><div class="comp-seq-title">Sequence 2: Sensors</div><span class="comp-seq-count">7 Items</span></div>
+                <div class="comp-items">
+                  <div class="comp-item"><span class="comp-item-num">02</span><span class="comp-item-emoji">🌡️</span>DHT11 Temp &amp; Humidity Sensor</div>
+                  <div class="comp-item"><span class="comp-item-num">03</span><span class="comp-item-emoji">📏</span>HC-SR04 Ultrasonic Sensor</div>
+                  <div class="comp-item"><span class="comp-item-num">04</span><span class="comp-item-emoji">👁️</span>PIR Motion Sensor</div>
+                  <div class="comp-item"><span class="comp-item-num">05</span><span class="comp-item-emoji">💨</span>MQ-2 Gas Sensor</div>
+                  <div class="comp-item"><span class="comp-item-num">06</span><span class="comp-item-emoji">💡</span>LDR Light Sensor</div>
+                  <div class="comp-item"><span class="comp-item-num">07</span><span class="comp-item-emoji">🌱</span>Soil Moisture Sensor</div>
+                  <div class="comp-item"><span class="comp-item-num">08</span><span class="comp-item-emoji">🔍</span>IR Sensor Module</div>
+                </div>
+              </div>
+              <div class="comp-sequence">
+                <div class="comp-seq-head"><div class="comp-seq-icon">⚡</div><div class="comp-seq-title">Sequence 3: Output Devices / Actuators</div><span class="comp-seq-count">4 Items</span></div>
+                <div class="comp-items">
+                  <div class="comp-item"><span class="comp-item-num">09</span><span class="comp-item-emoji">⚙️</span>SG90 Servo Motor</div>
+                  <div class="comp-item"><span class="comp-item-num">10</span><span class="comp-item-emoji">🔌</span>2-Channel Relay Module</div>
+                  <div class="comp-item"><span class="comp-item-num">11</span><span class="comp-item-emoji">🔔</span>Buzzer</div>
+                  <div class="comp-item"><span class="comp-item-num">12</span><span class="comp-item-emoji">💡</span>LEDs</div>
+                </div>
+              </div>
+              <div class="comp-sequence">
+                <div class="comp-seq-head"><div class="comp-seq-icon">📺</div><div class="comp-seq-title">Sequence 4: Display</div><span class="comp-seq-count">2 Items</span></div>
+                <div class="comp-items">
+                  <div class="comp-item"><span class="comp-item-num">13</span><span class="comp-item-emoji">🖥️</span>16×2 LCD Display</div>
+                  <div class="comp-item"><span class="comp-item-num">14</span><span class="comp-item-emoji">🔌</span>I2C LCD Module</div>
+                </div>
+              </div>
+              <div class="comp-sequence">
+                <div class="comp-seq-head"><div class="comp-seq-icon">🔧</div><div class="comp-seq-title">Sequence 5: Basic Electronics</div><span class="comp-seq-count">5 Items</span></div>
+                <div class="comp-items">
+                  <div class="comp-item"><span class="comp-item-num">15</span><span class="comp-item-emoji">🔴</span>Resistors</div>
+                  <div class="comp-item"><span class="comp-item-num">16</span><span class="comp-item-emoji">🔘</span>Push Buttons</div>
+                  <div class="comp-item"><span class="comp-item-num">17</span><span class="comp-item-emoji">🎚️</span>Potentiometer</div>
+                  <div class="comp-item"><span class="comp-item-num">18</span><span class="comp-item-emoji">📋</span>Breadboard</div>
+                  <div class="comp-item"><span class="comp-item-num">19</span><span class="comp-item-emoji">🔗</span>Jumper Wires</div>
+                </div>
+              </div>
+              <div class="comp-sequence">
+                <div class="comp-seq-head"><div class="comp-seq-icon">🔋</div><div class="comp-seq-title">Sequence 6: Power &amp; Connectivity</div><span class="comp-seq-count">2 Items</span></div>
+                <div class="comp-items">
+                  <div class="comp-item"><span class="comp-item-num">20</span><span class="comp-item-emoji">🔌</span>USB Cable</div>
+                  <div class="comp-item"><span class="comp-item-num">21</span><span class="comp-item-emoji">🔋</span>9V Battery Connector</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="kit-detail-actions">
             <a href="#contact" class="btn btn-grad">Order Arduino Kit</a>
-            <a href="#contact" class="btn btn-ghost">Request Demo</a>
+            <a href="https://wa.me/<?= CONTACT_PHONE_RAW ?>?text=Hi%20Aethelbotics%2C%20I%20want%20to%20order%20Arduino%20IoT%20Starter%20Kit%20(%E2%82%B92%2C999)" target="_blank" rel="noopener" class="btn btn-ghost">💬 WhatsApp Order</a>
           </div>
         </div>
       </div>
+
     </div>
+
+    <p class="kit-footer-note">📦 Free shipping across India · 🎓 Certificate on completion · 📞 Lifetime mentor support</p>
   </div>
 </section>
 
+<!-- ============ STEM LAB ============ -->
 <section id="stemlab">
   <div class="container">
     <div class="center" style="margin-bottom:50px">
@@ -678,6 +856,7 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
+<!-- ============ FAQ ============ -->
 <section id="faq">
   <div class="container">
     <div class="center" style="margin-bottom:40px">
@@ -689,10 +868,12 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
       <div class="faq-item reveal d1"><button class="faq-q">Kits shipping free hai? <span class="plus">+</span></button><div class="faq-a"><p>Haan, poore India me free shipping.</p></div></div>
       <div class="faq-item reveal d2"><button class="faq-q">Final year project me kya milta hai? <span class="plus">+</span></button><div class="faq-a"><p>Code, circuit, explanation, report, PPT &amp; viva prep.</p></div></div>
       <div class="faq-item reveal d3"><button class="faq-q">STEM Lab setup time? <span class="plus">+</span></button><div class="faq-a"><p>15–20 working days.</p></div></div>
+      <div class="faq-item reveal d4"><button class="faq-q">ESP32 vs Arduino kit — kaunsa lein? <span class="plus">+</span></button><div class="faq-a"><p>ESP32 kit (₹3,499) me Wi-Fi/Bluetooth + OLED + DHT22 hai — IoT projects ke liye best. Arduino kit (₹2,999) me LCD + IR + potentiometer hai — beginners ke liye best.</p></div></div>
     </div>
   </div>
 </section>
 
+<!-- ============ CONTACT ============ -->
 <section id="contact">
   <div class="container">
     <div class="center" style="margin-bottom:50px">
@@ -701,7 +882,7 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
     </div>
     <div class="contact-grid">
       <div class="contact-info reveal">
-        <div class="contact-item"><div class="icon-wrap">📞</div><div><b>Phone / WhatsApp</b><span><a href="tel:<?= CONTACT_PHONE ?>"><?= CONTACT_PHONE ?></a></span></div></div>
+        <div class="contact-item"><div class="icon-wrap">📞</div><div><b>Phone / WhatsApp</b><span><a href="tel:+<?= CONTACT_PHONE_RAW ?>"><?= CONTACT_PHONE ?></a></span></div></div>
         <div class="contact-item"><div class="icon-wrap">📧</div><div><b>Email</b><span><a href="mailto:<?= CONTACT_EMAIL ?>"><?= CONTACT_EMAIL ?></a></span></div></div>
         <div class="contact-item"><div class="icon-wrap">📍</div><div><b>Address</b><span>Your City, India</span></div></div>
         <div class="contact-item"><div class="icon-wrap">🌐</div><div><b>Follow Us</b><span style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
@@ -711,11 +892,10 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
         </span></div></div>
       </div>
 
-      <!-- FORMSPREE FORM -->
       <form class="form-card reveal d1" id="enquiryForm" action="https://formspree.io/f/<?= FORMSPREE_ID ?>" method="POST">
         <div class="form-row">
           <div class="form-group"><label>Full Name *</label><input name="name" type="text" required placeholder="Your name"></div>
-          <div class="form-group"><label>Phone *</label><input name="phone" type="tel" required placeholder="+91 99999 99999"></div>
+          <div class="form-group"><label>Phone *</label><input name="phone" type="tel" required placeholder="+91 96168 81048"></div>
         </div>
         <div class="form-row">
           <div class="form-group"><label>Email *</label><input name="email" type="email" required placeholder="you@email.com"></div>
@@ -728,8 +908,8 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
               <option>BTech Final Year Project</option>
               <option>BCA Project</option>
               <option>MCA Project</option>
-              <option>ESP32 IoT Kit</option>
-              <option>Arduino IoT Kit</option>
+              <option>ESP32 IoT Kit — ₹3,499</option>
+              <option>Arduino IoT Kit — ₹2,999</option>
               <option>STEM Lab — Basic</option>
               <option>STEM Lab — Premium</option>
               <option>Other</option>
@@ -745,6 +925,7 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
+<!-- ============ FOOTER ============ -->
 <footer>
   <div class="container">
     <div class="footer-grid">
@@ -782,10 +963,10 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   <div class="chat-head"><div class="bot-avatar">🤖</div><div class="bot-info"><b>Aethel Assistant</b><span>Online now</span></div><button class="chat-close" id="chatClose">✕</button></div>
   <div class="chat-body" id="chatBody"></div>
   <div class="chat-quick" id="chatQuick">
-    <button data-q="Kits price?">Kits price</button>
+    <button data-q="ESP32 kit price?">ESP32 Kit</button>
+    <button data-q="Arduino kit price?">Arduino Kit</button>
     <button data-q="Free demo?">Free demo</button>
     <button data-q="STEM Lab price?">STEM Lab</button>
-    <button data-q="Final year project?">Final year project</button>
   </div>
   <div class="chat-foot"><input id="chatInput" placeholder="Type..."><button id="chatSend">➤</button></div>
 </div>
@@ -911,6 +1092,19 @@ document.querySelectorAll('.btn').forEach(btn => {
   });
 });
 
+/* ============ COMPONENTS TOGGLE ============ */
+document.querySelectorAll('.components-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = document.getElementById(btn.dataset.target);
+    if(!target) return;
+    const isOpen = btn.classList.contains('open');
+    btn.classList.toggle('open');
+    target.classList.toggle('open');
+    btn.querySelector('span:first-child').textContent = isOpen ? '🔍 View All Components' : '🔼 Hide Components';
+  });
+});
+
+/* ============ HERO CANVAS ============ */
 (function(){
   const canvas = document.getElementById('heroCanvas');
   if(!canvas) return;
@@ -962,7 +1156,6 @@ enquiryForm?.addEventListener('submit', async e => {
   formStatus.textContent = '';
 
   const data = new FormData(enquiryForm);
-  // basic validation
   if(!data.get('name') || !data.get('phone') || !data.get('email') || !data.get('program')){
     formStatus.className = 'form-status error show';
     formStatus.textContent = 'Please fill all required fields';
@@ -996,6 +1189,7 @@ enquiryForm?.addEventListener('submit', async e => {
   }
 });
 
+/* ============ CHATBOT ============ */
 (function(){
   const fab = document.getElementById('chatFab');
   const win = document.getElementById('chatWindow');
@@ -1007,13 +1201,15 @@ enquiryForm?.addEventListener('submit', async e => {
   if(!fab) return;
 
   const replies = [
-    {k:['price','kit','cost','rate','kitna'], a:'ESP32 aur Arduino kits available hain! Exact price ke liye contact form bharo. Free shipping poore India me. 🚚'},
+    {k:['esp32','esp'], a:'ESP32 IoT Starter Kit — ₹3,499 (16 components, 12+ projects, Wi-Fi + Bluetooth, OLED display). Free shipping! 📡'},
+    {k:['arduino','uno'], a:'Arduino IoT Starter Kit — ₹2,999 (21 components, 12+ projects, LCD + IR + potentiometer). Free shipping! 🤖'},
+    {k:['price','kit','cost','rate','kitna'], a:'ESP32 Kit ₹3,499 | Arduino Kit ₹2,999. Dono me free shipping + certificate + lifetime support. 🚚'},
     {k:['demo','free','trial'], a:'Free demo ke liye Contact section me form bharo — hum 24 hours me call karenge. 📞'},
-    {k:['stem','lab','school'], a:'STEM Lab Basic ₹1.5 Lakh, Premium ₹2 Lakh (3D printer + 2-year curriculum).'},
+    {k:['stem','lab','school'], a:'STEM Lab Basic ₹1.5 Lakh, Premium ₹2 Lakh (3D printer + 2-year curriculum + competition prep).'},
     {k:['project','final','btech','bca','mca','year'], a:'Final year projects me code, circuit, live explanation, report, PPT & viva prep sab included. 🎓'},
     {k:['class','student'], a:'Class 1–5 (Junior), 6–8 (Foundation), 9–12 (Advanced IoT).'},
     {k:['founder','atul','shubham'], a:'Our founders: Atul Srivastav (Founder & CEO) and Shubham Srivastav (Co-Founder & CTO). 🚀'},
-    {k:['contact','call','phone'], a:'Call: <?= CONTACT_PHONE ?> | Email: <?= CONTACT_EMAIL ?>'},
+    {k:['contact','call','phone','whatsapp'], a:'Call/WhatsApp: <?= CONTACT_PHONE ?> | Email: <?= CONTACT_EMAIL ?>'},
     {k:['youtube','instagram','facebook','social'], a:'YouTube: @Airoboticsbyatulsir | Instagram: @aethelbotics5331 | Facebook: Aethelbotics'},
     {k:['hello','hi','hey'], a:'Namaste! 🙏 Kits, courses ya STEM Lab — kya jaanna hai?'}
   ];
