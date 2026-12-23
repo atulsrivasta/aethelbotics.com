@@ -16,7 +16,8 @@ define('CONTACT_PHONE', '+91 96168 81048');
 define('CONTACT_PHONE_RAW', '919616881048');
 define('CONTACT_EMAIL', 'hello@aethelbotics.com');
 define('SITE_URL', 'https://aethelbotics.com');
-define('GA_ID', 'G-XXXXXXXXXX'); // Google Analytics ID
+define('GA_ID', 'G-XXXXXXXXXX');
+define('YT_VIDEO_ID', '_uvcnq4WHoI'); // ← Aapka YouTube video ID
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -30,7 +31,6 @@ define('GA_ID', 'G-XXXXXXXXXX'); // Google Analytics ID
 <meta name="theme-color" content="#04050d">
 <link rel="canonical" href="<?= SITE_URL ?>">
 
-<!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Aethelbotics — Robotics, STEAM, ESP32 & Arduino Kits">
 <meta property="og:description" content="ESP32 Kit ₹3,499 | Arduino Kit ₹2,999 | STEM Lab for Schools | Final Year Projects">
@@ -38,13 +38,11 @@ define('GA_ID', 'G-XXXXXXXXXX'); // Google Analytics ID
 <meta property="og:url" content="<?= SITE_URL ?>">
 <meta property="og:site_name" content="Aethelbotics">
 
-<!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Aethelbotics — Robotics & STEAM Learning">
 <meta name="twitter:description" content="ESP32 Kit ₹3,499 | Arduino Kit ₹2,999 | STEM Lab for Schools">
 <meta name="twitter:image" content="<?= SITE_URL ?>/assets/og-image.jpg">
 
-<!-- Schema.org -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -88,7 +86,6 @@ define('GA_ID', 'G-XXXXXXXXXX'); // Google Analytics ID
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-<!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=<?= GA_ID ?>"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -182,7 +179,6 @@ section{padding:90px 0;position:relative}
 .menu-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:998;opacity:0;pointer-events:none;transition:.3s}
 .menu-backdrop.show{opacity:1;pointer-events:auto}
 
-/* ============ OFFER BANNER ============ */
 .offer-banner{position:sticky;top:0;z-index:1001;padding:10px 20px;background:linear-gradient(90deg,#ff2e93,#a855f7,#00e5ff);color:#fff;font-weight:700;font-size:.88rem;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;text-align:center;box-shadow:0 4px 20px rgba(168,85,247,.4)}
 .offer-banner .countdown{background:rgba(0,0,0,.35);padding:4px 14px;border-radius:30px;font-family:var(--display);font-weight:700;letter-spacing:.05em}
 .offer-banner .close-offer{background:rgba(0,0,0,.25);width:26px;height:26px;border-radius:50%;cursor:pointer;display:grid;place-items:center;font-size:.85rem;transition:.25s}
@@ -231,7 +227,36 @@ section{padding:90px 0;position:relative}
 .stat b{display:block;font-family:var(--display);font-size:clamp(1.7rem,3vw,2.4rem);font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;margin-bottom:4px}
 .stat span{font-size:.85rem;color:var(--muted)}
 
-/* ============ HOW IT WORKS ============ */
+/* ============ VIDEO SECTION — ENHANCED ============ */
+.video-card{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--border);background:linear-gradient(135deg,rgba(0,229,255,.08),rgba(168,85,247,.08));max-width:860px;margin:40px auto 0;aspect-ratio:16/9;transition:all .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 20px 60px -20px rgba(0,0,0,.8)}
+.video-card:hover{transform:translateY(-6px) scale(1.01);border-color:rgba(0,229,255,.4);box-shadow:0 30px 80px -20px rgba(0,229,255,.4)}
+.video-card::before{content:'';position:absolute;inset:-2px;border-radius:26px;background:conic-gradient(from 0deg,transparent,rgba(0,229,255,.4),transparent 30%,rgba(168,85,247,.4),transparent 60%,rgba(255,46,147,.4),transparent 90%);animation:videoGlowSpin 6s linear infinite;z-index:-1;opacity:0;transition:opacity .4s}
+.video-card:hover::before{opacity:1}
+@keyframes videoGlowSpin{to{transform:rotate(360deg)}}
+.video-card iframe{width:100%;height:100%;border:0;border-radius:24px}
+.video-placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;cursor:pointer;transition:all .4s;background:radial-gradient(circle at 50% 50%,rgba(0,229,255,.06),rgba(4,5,13,.6))}
+.video-placeholder:hover{background:radial-gradient(circle at 50% 50%,rgba(0,229,255,.12),rgba(4,5,13,.4))}
+.video-placeholder .play-btn{width:90px;height:90px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:2.2rem;cursor:pointer;transition:all .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 15px 40px -10px rgba(0,229,255,.6);animation:playPulse 2s infinite;position:relative;z-index:2}
+.video-placeholder .play-btn:hover{transform:scale(1.15);box-shadow:0 20px 50px -10px rgba(168,85,247,.7)}
+.video-placeholder .play-btn::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(0,229,255,.5);animation:playRing 2s ease-out infinite}
+.video-placeholder .play-btn::before{content:'';position:absolute;inset:-16px;border-radius:50%;border:2px solid rgba(168,85,247,.4);animation:playRing 2s ease-out infinite 0.5s}
+@keyframes playPulse{0%,100%{box-shadow:0 15px 40px -10px rgba(0,229,255,.6),0 0 0 0 rgba(0,229,255,.4)}50%{box-shadow:0 15px 40px -10px rgba(168,85,247,.6),0 0 0 20px rgba(168,85,247,0)}}
+@keyframes playRing{0%{transform:scale(1);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.video-placeholder h4{font-size:1.25rem;margin-top:20px;color:#fff;position:relative;z-index:2}
+.video-placeholder p{font-size:.88rem;color:var(--muted);position:relative;z-index:2;margin-top:4px}
+.video-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:24px}
+.video-particle{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--cyan);opacity:.6;animation:videoParticleFloat 6s ease-in-out infinite;filter:blur(1px)}
+.video-particle:nth-child(1){top:15%;left:10%;animation-delay:0s;background:var(--cyan)}
+.video-particle:nth-child(2){top:70%;left:85%;animation-delay:-1.5s;background:var(--violet);width:6px;height:6px}
+.video-particle:nth-child(3){top:25%;left:80%;animation-delay:-3s;background:var(--pink);width:10px;height:10px}
+.video-particle:nth-child(4){top:80%;left:15%;animation-delay:-4.5s;background:var(--gold);width:7px;height:7px}
+.video-particle:nth-child(5){top:50%;left:5%;animation-delay:-2s;background:var(--green);width:5px;height:5px}
+.video-particle:nth-child(6){top:40%;left:92%;animation-delay:-3.5s;background:var(--cyan);width:9px;height:9px}
+@keyframes videoParticleFloat{0%,100%{transform:translate(0,0) scale(1);opacity:.6}33%{transform:translate(20px,-30px) scale(1.4);opacity:.9}66%{transform:translate(-15px,20px) scale(.8);opacity:.4}}
+.video-badge{position:absolute;top:16px;right:16px;padding:7px 14px;border-radius:40px;background:rgba(255,0,0,.15);border:1px solid rgba(255,0,0,.45);color:#ff4d4d;font-size:.78rem;font-weight:700;display:inline-flex;align-items:center;gap:6px;z-index:3;animation:livePulse 2s ease-in-out infinite}
+.video-badge::before{content:'';width:8px;height:8px;border-radius:50%;background:#ff0000;animation:blink 1.2s infinite}
+@keyframes livePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
 .steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:50px}
 .step{position:relative;padding:34px 26px;border-radius:22px;background:linear-gradient(160deg,rgba(20,25,50,.55),rgba(10,12,24,.55));border:1px solid var(--border);transition:all .4s cubic-bezier(.2,.8,.2,1);overflow:hidden;isolation:isolate;text-align:center}
 .step::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);opacity:.6;transition:opacity .3s}
@@ -241,7 +266,6 @@ section{padding:90px 0;position:relative}
 .step h4{font-size:1.1rem;margin-bottom:8px;color:#fff}
 .step p{font-size:.88rem;color:var(--muted);line-height:1.6}
 
-/* ============ TESTIMONIALS ============ */
 .testimonial-card{display:flex;flex-direction:column;gap:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;transition:all .35s}
 .testimonial-card:hover{transform:translateY(-6px);border-color:rgba(0,229,255,.3);background:var(--surface2)}
 .stars{color:var(--gold);font-size:.95rem;letter-spacing:2px}
@@ -251,7 +275,6 @@ section{padding:90px 0;position:relative}
 .testimonial-author b{display:block;font-size:.92rem}
 .testimonial-author span{font-size:.78rem;color:var(--muted)}
 
-/* ============ GALLERY ============ */
 .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:40px}
 .gallery-item{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;cursor:pointer;border:1px solid var(--border);transition:all .4s cubic-bezier(.2,.8,.2,1)}
 .gallery-item:hover{transform:translateY(-6px);border-color:rgba(0,229,255,.4);box-shadow:0 20px 40px -20px rgba(0,229,255,.5)}
@@ -263,7 +286,6 @@ section{padding:90px 0;position:relative}
 .gallery-overlay b{font-size:.95rem;color:#fff;margin-bottom:3px}
 .gallery-overlay span{font-size:.78rem;color:var(--cyan)}
 
-/* ============ COMPARISON TABLE ============ */
 .compare-table{width:100%;border-collapse:collapse;margin-top:40px;border-radius:20px;overflow:hidden;background:var(--surface);border:1px solid var(--border);font-size:.92rem}
 .compare-table th,.compare-table td{padding:16px 20px;text-align:left;border-bottom:1px solid rgba(255,255,255,.06)}
 .compare-table thead{background:linear-gradient(135deg,rgba(0,229,255,.12),rgba(168,85,247,.12))}
@@ -275,23 +297,11 @@ section{padding:90px 0;position:relative}
 .compare-table .no{color:var(--red);font-weight:700}
 .compare-wrap{overflow-x:auto;border-radius:20px}
 
-/* ============ VIDEO ============ */
-.video-card{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--border);background:linear-gradient(135deg,rgba(0,229,255,.08),rgba(168,85,247,.08));max-width:800px;margin:40px auto 0;aspect-ratio:16/9}
-.video-card iframe{width:100%;height:100%;border:0}
-.video-placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px}
-.video-placeholder .play-btn{width:80px;height:80px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:2rem;cursor:pointer;transition:all .3s;box-shadow:0 15px 40px -10px rgba(0,229,255,.6);animation:playPulse 2s infinite}
-.video-placeholder .play-btn:hover{transform:scale(1.15)}
-@keyframes playPulse{0%,100%{box-shadow:0 15px 40px -10px rgba(0,229,255,.6),0 0 0 0 rgba(0,229,255,.4)}50%{box-shadow:0 15px 40px -10px rgba(168,85,247,.6),0 0 0 20px rgba(168,85,247,0)}}
-.video-placeholder h4{font-size:1.2rem;margin-top:16px;color:#fff}
-.video-placeholder p{font-size:.88rem;color:var(--muted)}
-
-/* ============ PAYMENT STRIP ============ */
 .payment-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;padding:28px 20px;border-radius:20px;background:var(--surface);border:1px solid var(--border);margin-top:40px}
 .payment-strip span{font-size:.88rem;color:var(--muted);font-weight:600}
 .payment-badge{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--border);font-size:.82rem;font-weight:600;color:var(--txt);transition:.3s}
 .payment-badge:hover{border-color:rgba(0,229,255,.4);transform:translateY(-2px)}
 
-/* ============ FOUNDERS ============ */
 .founders-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:40px;max-width:900px;margin-left:auto;margin-right:auto}
 .founder-card{position:relative;padding:36px 30px 30px;border-radius:26px;background:linear-gradient(160deg,rgba(20,25,50,.7),rgba(10,12,24,.6));border:1px solid var(--border);backdrop-filter:blur(14px);text-align:center;transition:all .4s cubic-bezier(.2,.8,.2,1);overflow:hidden;isolation:isolate}
 .founder-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad);opacity:.8;z-index:2}
@@ -338,7 +348,6 @@ section{padding:90px 0;position:relative}
 .card p{font-size:.93rem;color:var(--muted)}
 .program-card .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.25);padding:4px 12px;border-radius:40px;margin-bottom:14px}
 
-/* ============ KITS ============ */
 .kits-wrapper{display:flex;flex-direction:column;gap:90px;margin-top:50px}
 .kit-showcase{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
 .kit-showcase-reverse{direction:rtl}
@@ -368,7 +377,6 @@ section{padding:90px 0;position:relative}
 .kit-highlights-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
 .kit-highlight-item{display:flex;align-items:center;gap:10px;padding:11px 14px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;font-size:.84rem;color:var(--txt);font-weight:500;transition:all .3s}
 .kit-highlight-item:hover{border-color:rgba(0,229,255,.4);background:rgba(0,229,255,.06);transform:translateY(-3px)}
-
 .components-toggle{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:40px;font-weight:600;font-size:.92rem;cursor:pointer;background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.35);color:var(--cyan);transition:all .3s;margin-bottom:18px}
 .components-toggle:hover{background:rgba(0,229,255,.15);transform:translateY(-2px)}
 .components-toggle .arrow{transition:transform .3s;display:inline-block}
@@ -390,7 +398,6 @@ section{padding:90px 0;position:relative}
 .kit-detail-actions{display:flex;gap:12px;flex-wrap:wrap}
 .kit-footer-note{margin-top:50px;color:var(--muted);font-size:.9rem;text-align:center}
 
-/* ============ STEM LAB ============ */
 .stem-packages{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:30px}
 .stem-package-card{position:relative;padding:42px 34px 36px;border-radius:26px;background:linear-gradient(160deg,rgba(20,25,50,.7),rgba(10,12,24,.6));border:1px solid var(--border);backdrop-filter:blur(14px);transition:all .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;overflow:hidden}
 .stem-package-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#00e5ff,#00a8ff);opacity:.8}
@@ -416,7 +423,6 @@ section{padding:90px 0;position:relative}
 .stem-package-features .check{width:22px;height:22px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-size:.7rem;color:#fff;font-weight:800;background:linear-gradient(135deg,#00e5ff,#a855f7)}
 .stem-package-premium .stem-package-features .check{background:linear-gradient(135deg,#a855f7,#ff2e93)}
 
-/* ============ FAQ ============ */
 .faq-item{background:var(--surface);border:1px solid var(--border);border-radius:16px;margin-bottom:12px;overflow:hidden}
 .faq-item.open{border-color:rgba(0,229,255,.35)}
 .faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;padding:20px 24px;cursor:pointer;font-weight:600;text-align:left;font-size:.98rem}
@@ -425,7 +431,6 @@ section{padding:90px 0;position:relative}
 .faq-a{max-height:0;overflow:hidden;transition:max-height .4s;padding:0 24px;color:var(--muted);font-size:.92rem}
 .faq-item.open .faq-a{max-height:400px;padding-bottom:20px}
 
-/* ============ CONTACT ============ */
 .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:start}
 .contact-info{display:flex;flex-direction:column;gap:22px}
 .contact-item{display:flex;gap:16px;align-items:flex-start}
@@ -448,12 +453,10 @@ section{padding:90px 0;position:relative}
 .form-status.success{background:rgba(34,230,166,.12);border:1px solid rgba(34,230,166,.4);color:var(--green)}
 .form-status.error{background:rgba(255,77,109,.12);border:1px solid rgba(255,77,109,.4);color:var(--red)}
 
-/* ============ SCHOOL FORM ============ */
 .school-form-card{background:linear-gradient(160deg,rgba(40,20,60,.7),rgba(15,8,30,.6));border:1px solid rgba(168,85,247,.35);border-radius:26px;padding:34px;backdrop-filter:blur(14px)}
 .school-form-card h3{font-size:1.4rem;margin-bottom:8px;color:#fff}
 .school-form-card>p{font-size:.9rem;color:var(--muted);margin-bottom:22px}
 
-/* ============ NEWSLETTER ============ */
 .newsletter-card{max-width:600px;margin:0 auto;text-align:center;padding:50px 34px;border-radius:28px;background:linear-gradient(135deg,rgba(0,229,255,.1),rgba(168,85,247,.1),rgba(255,46,147,.08));border:1px solid rgba(0,229,255,.25);position:relative;overflow:hidden}
 .newsletter-card::before{content:'';position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,rgba(0,229,255,.1),transparent 30%);animation:spinRing 8s linear infinite;pointer-events:none}
 .newsletter-card>*{position:relative;z-index:2}
@@ -463,7 +466,6 @@ section{padding:90px 0;position:relative}
 .newsletter-form input{flex:1;min-width:220px;padding:14px 18px;border-radius:40px;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--txt);font-size:.93rem}
 .newsletter-form input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.12)}
 
-/* ============ CERTIFICATE PREVIEW ============ */
 .cert-preview{max-width:640px;margin:40px auto 0;padding:40px;border-radius:24px;background:linear-gradient(135deg,rgba(255,201,60,.08),rgba(255,46,147,.05));border:2px solid rgba(255,201,60,.35);text-align:center;position:relative;overflow:hidden}
 .cert-preview::before{content:'';position:absolute;inset:12px;border:1px solid rgba(255,201,60,.25);border-radius:16px;pointer-events:none}
 .cert-preview .cert-icon{font-size:3rem;margin-bottom:14px}
@@ -473,7 +475,6 @@ section{padding:90px 0;position:relative}
 .cert-preview .cert-line{font-size:.82rem;color:var(--muted)}
 .cert-preview .cert-seal{display:inline-flex;align-items:center;gap:6px;margin-top:18px;padding:8px 18px;border-radius:40px;background:rgba(255,201,60,.12);border:1px solid rgba(255,201,60,.35);font-size:.8rem;font-weight:700;color:var(--gold)}
 
-/* ============ FOOTER ============ */
 footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,0,0,.25)}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
 .footer-brand p{font-size:.88rem;color:var(--muted);margin-top:16px;max-width:300px}
@@ -483,7 +484,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
 .footer-col a:hover{color:var(--cyan)}
 .footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:.82rem;color:var(--muted)}
 
-/* ============ CHATBOT ============ */
 .chat-fab{position:fixed;bottom:24px;right:24px;z-index:1001;width:60px;height:60px;border-radius:50%;cursor:pointer;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:1.5rem;box-shadow:0 10px 30px -8px rgba(0,229,255,.7);transition:all .3s;animation:fabPulse 2.5s ease-in-out infinite}
 .chat-fab:hover{transform:scale(1.1) rotate(6deg)}
 .chat-fab .notif{position:absolute;top:-4px;right:-4px;width:20px;height:20px;background:var(--pink);border-radius:50%;font-size:.7rem;font-weight:700;display:grid;place-items:center;color:#fff;border:2px solid var(--bg)}
@@ -604,6 +604,8 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   .cert-preview .cert-name{font-size:1.4rem}
   .compare-table{font-size:.8rem}
   .compare-table th,.compare-table td{padding:12px 10px}
+  .video-placeholder .play-btn{width:70px;height:70px;font-size:1.8rem}
+  .video-placeholder h4{font-size:1rem}
 }
 @media(max-width:400px){
   .hero-btns .btn{width:100%}
@@ -643,14 +645,12 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 </div>
 
-<!-- ============ OFFER BANNER ============ -->
 <div class="offer-banner" id="offerBanner">
   <span>🔥 Limited Offer: Free Shipping + 30% OFF on All Kits</span>
   <span class="countdown" id="countdown">Ends in: 23:59:59</span>
   <button class="close-offer" id="closeOffer" aria-label="Close">✕</button>
 </div>
 
-<!-- ============ NAVBAR ============ -->
 <header class="nav" id="nav">
   <div class="container nav-inner">
     <a href="#home" class="logo"><span class="logo-mark">AE</span><span class="logo-txt">Aethel<em>botics</em></span></a>
@@ -658,7 +658,7 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
       <a href="#home" class="active">Home</a>
       <a href="#about">About</a>
       <a href="#kits">Kits</a>
-      <a href="#stemlab">STEM Lab</a>
+      <a href="#video">Video</a>
       <a href="#gallery">Gallery</a>
       <a href="#founders">Founders</a>
       <a href="#faq">FAQ</a>
@@ -672,7 +672,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
 </header>
 <div class="menu-backdrop" id="menuBackdrop"></div>
 
-<!-- ============ HERO ============ -->
 <section class="hero" id="home">
   <canvas id="heroCanvas"></canvas>
   <div class="container hero-grid">
@@ -698,7 +697,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
-<!-- ============ TRUST BADGES ============ -->
 <section style="padding:20px 0 0">
   <div class="container">
     <div class="trust-badges reveal">
@@ -712,7 +710,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
-<!-- ============ ABOUT ============ -->
 <section id="about">
   <div class="container">
     <div class="center" style="margin-bottom:50px">
@@ -731,7 +728,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
-<!-- ============ HOW IT WORKS ============ -->
 <section id="how">
   <div class="container">
     <div class="center" style="margin-bottom:20px">
@@ -748,7 +744,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
-<!-- ============ STATS ============ -->
 <section style="padding-top:0">
   <div class="container">
     <div class="stats-strip reveal">
@@ -760,7 +755,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
-<!-- ============ PROGRAMS ============ -->
 <section id="programs">
   <div class="container">
     <div class="center" style="margin-bottom:50px">
@@ -778,7 +772,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
-<!-- ============ KITS ============ -->
 <section id="kits">
   <div class="container">
     <div class="center" style="margin-bottom:50px">
@@ -786,9 +779,7 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
       <h2 class="section-title reveal d1">Kits With <span class="grad-txt shimmer">Everything You Need</span></h2>
       <p class="section-sub reveal d2">Click "View Components" to see the complete component list with sequence-wise breakdown.</p>
     </div>
-
     <div class="kits-wrapper">
-      <!-- ESP32 KIT -->
       <div class="kit-showcase reveal">
         <div class="kit-image-side">
           <div class="kit-image-wrapper">
@@ -867,8 +858,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
           </div>
         </div>
       </div>
-
-      <!-- ARDUINO KIT -->
       <div class="kit-showcase kit-showcase-reverse reveal d1">
         <div class="kit-image-side">
           <div class="kit-image-wrapper kit-image-wrapper-alt">
@@ -962,7 +951,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
-<!-- ============ COMPARISON TABLE ============ -->
 <section id="compare" style="padding-top:0">
   <div class="container">
     <div class="center" style="margin-bottom:20px">
@@ -989,7 +977,7 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
-<!-- ============ VIDEO DEMO ============ -->
+<!-- ============ VIDEO SECTION — ENHANCED ============ -->
 <section id="video" style="padding-top:0">
   <div class="container">
     <div class="center" style="margin-bottom:20px">
@@ -998,10 +986,19 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
       <p class="section-sub reveal d2">Watch how our kits work — real projects built by real students.</p>
     </div>
     <div class="video-card reveal d1">
+      <div class="video-particles">
+        <span class="video-particle"></span>
+        <span class="video-particle"></span>
+        <span class="video-particle"></span>
+        <span class="video-particle"></span>
+        <span class="video-particle"></span>
+        <span class="video-particle"></span>
+      </div>
+      <div class="video-badge">LIVE DEMO</div>
       <div class="video-placeholder" id="videoPlaceholder">
         <div>
           <div class="play-btn" id="playVideo">▶️</div>
-          <h4>ESP32 IoT Kit — Unboxing &amp; Demo</h4>
+          <h4>Aethelbotics — Robotics &amp; IoT Kit Demo</h4>
           <p>Click to watch on YouTube</p>
         </div>
       </div>
@@ -1009,7 +1006,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
-<!-- ============ GALLERY ============ -->
 <section id="gallery">
   <div class="container">
     <div class="center" style="margin-bottom:50px">
@@ -1028,7 +1024,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
-<!-- ============ TESTIMONIALS ============ -->
 <section id="testimonials">
   <div class="container">
     <div class="center" style="margin-bottom:50px">
@@ -1071,7 +1066,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
-<!-- ============ CERTIFICATE PREVIEW ============ -->
 <section id="certificate">
   <div class="container">
     <div class="center" style="margin-bottom:20px">
@@ -1090,7 +1084,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
-<!-- ============ FOUNDERS ============ -->
 <section id="founders">
   <div class="container">
     <div class="center" style="margin-bottom:20px">
@@ -1135,7 +1128,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
-<!-- ============ STEM LAB ============ -->
 <section id="stemlab">
   <div class="container">
     <div class="center" style="margin-bottom:50px">
@@ -1178,7 +1170,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
-<!-- ============ FAQ (Expanded) ============ -->
 <section id="faq">
   <div class="container">
     <div class="center" style="margin-bottom:40px">
@@ -1202,7 +1193,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
-<!-- ============ PAYMENT OPTIONS ============ -->
 <section style="padding-top:0">
   <div class="container">
     <div class="payment-strip reveal">
@@ -1218,7 +1208,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
-<!-- ============ CONTACT ============ -->
 <section id="contact">
   <div class="container">
     <div class="center" style="margin-bottom:50px">
@@ -1236,7 +1225,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
           <a href="<?= SOCIAL_YOUTUBE ?>" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:40px;background:rgba(255,0,0,.12);border:1px solid rgba(255,0,0,.35);color:#ff4d4d;font-size:.82rem;font-weight:600;text-decoration:none"><svg style="width:16px;height:16px;fill:#ff4d4d"><use href="#ic-yt"/></svg> YouTube</a>
         </span></div></div>
       </div>
-
       <form class="form-card reveal d1" id="enquiryForm" action="https://formspree.io/f/<?= FORMSPREE_ID ?>" method="POST">
         <div class="form-row">
           <div class="form-group"><label>Full Name *</label><input name="name" type="text" required placeholder="Your name"></div>
@@ -1267,8 +1255,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
         <p class="form-note">Powered by Formspree · Secure submission</p>
       </form>
     </div>
-
-    <!-- SCHOOL / BULK FORM -->
     <div style="margin-top:50px" class="reveal">
       <div class="school-form-card">
         <h3>🏫 School / Bulk Enquiry</h3>
@@ -1292,7 +1278,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
-<!-- ============ NEWSLETTER ============ -->
 <section id="newsletter" style="padding-top:0">
   <div class="container">
     <div class="newsletter-card reveal">
@@ -1308,7 +1293,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
-<!-- ============ FOOTER ============ -->
 <footer>
   <div class="container">
     <div class="footer-grid">
@@ -1338,12 +1322,10 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </footer>
 
-<!-- FLOATING BUTTONS -->
 <a href="<?= SOCIAL_WHATSAPP ?>" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#ic-wa"/></svg></a>
 <a href="tel:+<?= CONTACT_PHONE_RAW ?>" class="call-float" aria-label="Call Now">📞</a>
 <button class="back-top" id="backTop" aria-label="Top">🚀</button>
 
-<!-- CHATBOT -->
 <button class="chat-fab" id="chatFab" aria-label="Chat">💬<span class="notif">1</span></button>
 <div class="chat-window" id="chatWindow">
   <div class="chat-head"><div class="bot-avatar">🤖</div><div class="bot-info"><b>Aethel Assistant</b><span>Online now</span></div><button class="chat-close" id="chatClose">✕</button></div>
@@ -1362,6 +1344,7 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
 <script>
 'use strict';
 const FORMSPREE_URL = 'https://formspree.io/f/<?= FORMSPREE_ID ?>';
+const YT_VIDEO_ID = '<?= YT_VIDEO_ID ?>';
 
 window.addEventListener('load', () => setTimeout(() => document.getElementById('pageLoader')?.classList.add('hide'), 400));
 document.getElementById('year').textContent = new Date().getFullYear();
@@ -1478,7 +1461,6 @@ document.querySelectorAll('.btn').forEach(btn => {
   });
 });
 
-/* ============ COMPONENTS TOGGLE ============ */
 document.querySelectorAll('.components-toggle').forEach(btn => {
   btn.addEventListener('click', () => {
     const target = document.getElementById(btn.dataset.target);
@@ -1490,12 +1472,10 @@ document.querySelectorAll('.components-toggle').forEach(btn => {
   });
 });
 
-/* ============ OFFER BANNER ============ */
 const offerBanner = document.getElementById('offerBanner');
 const closeOffer = document.getElementById('closeOffer');
 closeOffer?.addEventListener('click', () => offerBanner.classList.add('hide'));
 
-// Countdown timer — resets at midnight
 function updateCountdown(){
   const now = new Date();
   const end = new Date(now);
@@ -1509,14 +1489,14 @@ function updateCountdown(){
 }
 if(offerBanner) { updateCountdown(); setInterval(updateCountdown, 1000); }
 
-/* ============ VIDEO PLACEHOLDER ============ */
+/* ============ VIDEO — YOUTUBE EMBED ============ */
 const playVideo = document.getElementById('playVideo');
 const videoPlaceholder = document.getElementById('videoPlaceholder');
 playVideo?.addEventListener('click', () => {
-  videoPlaceholder.innerHTML = '<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+  const placeholder = document.getElementById('videoPlaceholder');
+  placeholder.innerHTML = `<iframe src="https://www.youtube.com/embed/${YT_VIDEO_ID}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
 });
 
-/* ============ HERO CANVAS ============ */
 (function(){
   const canvas = document.getElementById('heroCanvas');
   if(!canvas) return;
@@ -1558,7 +1538,6 @@ window.toast = function(msg, type='info'){
   setTimeout(() => { div.classList.add('removing'); setTimeout(()=>div.remove(), 300); }, 4000);
 };
 
-/* ============ FORMSPREE SUBMIT (reusable) ============ */
 async function submitFormspree(form, btn, statusEl, successMsg){
   statusEl.className = 'form-status';
   statusEl.textContent = '';
@@ -1592,7 +1571,6 @@ async function submitFormspree(form, btn, statusEl, successMsg){
   }
 }
 
-/* Enquiry form */
 const enquiryForm = document.getElementById('enquiryForm');
 const submitBtn = document.getElementById('submitBtn');
 const formStatus = document.getElementById('formStatus');
@@ -1601,7 +1579,6 @@ enquiryForm?.addEventListener('submit', e => {
   submitFormspree(enquiryForm, submitBtn, formStatus, '✓ Enquiry sent! We will contact you soon.');
 });
 
-/* School form */
 const schoolForm = document.getElementById('schoolForm');
 const schoolSubmitBtn = document.getElementById('schoolSubmitBtn');
 const schoolFormStatus = document.getElementById('schoolFormStatus');
@@ -1636,7 +1613,6 @@ schoolForm?.addEventListener('submit', e => {
     .finally(() => schoolSubmitBtn.classList.remove('loading'));
 });
 
-/* Newsletter form */
 const newsletterForm = document.getElementById('newsletterForm');
 const newsletterStatus = document.getElementById('newsletterStatus');
 newsletterForm?.addEventListener('submit', e => {
@@ -1669,7 +1645,6 @@ newsletterForm?.addEventListener('submit', e => {
     .finally(() => btn.classList.remove('loading'));
 });
 
-/* ============ CHATBOT ============ */
 (function(){
   const fab = document.getElementById('chatFab');
   const win = document.getElementById('chatWindow');
