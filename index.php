@@ -15,18 +15,88 @@ define('SOCIAL_WHATSAPP', 'https://wa.me/919616881048');
 define('CONTACT_PHONE', '+91 96168 81048');
 define('CONTACT_PHONE_RAW', '919616881048');
 define('CONTACT_EMAIL', 'hello@aethelbotics.com');
+define('SITE_URL', 'https://aethelbotics.com');
+define('GA_ID', 'G-XXXXXXXXXX'); // Google Analytics ID
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Aethelbotics — Robotics, STEAM, Kits & STEM Lab for Schools</title>
+<title>Aethelbotics — Robotics, STEAM, ESP32 & Arduino Kits | STEM Lab for Schools</title>
 <meta name="description" content="Aethelbotics — Robotics & STEAM learning for Class 1-12, BTech, BCA, MCA. ESP32 Kit ₹3,499, Arduino Kit ₹2,999, Final Year Projects & STEM Lab setup in schools at just ₹2 Lakhs.">
+<meta name="keywords" content="robotics, ESP32 kit, Arduino kit, STEM lab, IoT projects, final year projects, BTech projects, robotics for schools, Aethelbotics">
+<meta name="author" content="Aethelbotics">
 <meta name="theme-color" content="#04050d">
+<link rel="canonical" href="<?= SITE_URL ?>">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aethelbotics — Robotics, STEAM, ESP32 & Arduino Kits">
+<meta property="og:description" content="ESP32 Kit ₹3,499 | Arduino Kit ₹2,999 | STEM Lab for Schools | Final Year Projects">
+<meta property="og:image" content="<?= SITE_URL ?>/assets/og-image.jpg">
+<meta property="og:url" content="<?= SITE_URL ?>">
+<meta property="og:site_name" content="Aethelbotics">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aethelbotics — Robotics & STEAM Learning">
+<meta name="twitter:description" content="ESP32 Kit ₹3,499 | Arduino Kit ₹2,999 | STEM Lab for Schools">
+<meta name="twitter:image" content="<?= SITE_URL ?>/assets/og-image.jpg">
+
+<!-- Schema.org -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Aethelbotics",
+  "url": "<?= SITE_URL ?>",
+  "logo": "<?= SITE_URL ?>/assets/logo.png",
+  "description": "Robotics & STEAM learning for Class 1-12, BTech, BCA, MCA students across India",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+91-96168-81048",
+    "contactType": "sales",
+    "areaServed": "IN",
+    "availableLanguage": ["English", "Hindi"]
+  },
+  "sameAs": [
+    "<?= SOCIAL_INSTAGRAM ?>",
+    "<?= SOCIAL_FACEBOOK ?>",
+    "<?= SOCIAL_YOUTUBE ?>"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "ESP32 IoT Starter Kit",
+  "description": "16 components, 12+ projects — Wi-Fi + Bluetooth IoT learning kit",
+  "brand": {"@type": "Brand", "name": "Aethelbotics"},
+  "offers": {
+    "@type": "Offer",
+    "price": "3499",
+    "priceCurrency": "INR",
+    "availability": "https://schema.org/InStock",
+    "url": "<?= SITE_URL ?>/#kits"
+  }
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=<?= GA_ID ?>"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '<?= GA_ID ?>');
+</script>
+
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -100,8 +170,8 @@ section{padding:90px 0;position:relative}
 .logo-mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--grad);color:#fff;font-size:.95rem;font-weight:800;box-shadow:0 0 25px rgba(0,229,255,.4);animation:logoPulse 3s ease-in-out infinite}
 @keyframes logoPulse{0%,100%{box-shadow:0 0 25px rgba(0,229,255,.4)}50%{box-shadow:0 0 40px rgba(168,85,247,.6)}}
 .logo-txt em{font-style:normal;color:var(--cyan)}
-.menu{display:flex;align-items:center;gap:6px}
-.menu a{padding:9px 16px;border-radius:40px;font-size:.92rem;font-weight:500;color:var(--muted);transition:all .25s}
+.menu{display:flex;align-items:center;gap:4px}
+.menu a{padding:8px 14px;border-radius:40px;font-size:.88rem;font-weight:500;color:var(--muted);transition:all .25s}
 .menu a:hover,.menu a.active{color:var(--txt);background:rgba(255,255,255,.06)}
 .nav-actions{display:flex;align-items:center;gap:10px}
 .burger{display:none;flex-direction:column;gap:5px;padding:10px;cursor:pointer;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--border)}
@@ -112,7 +182,14 @@ section{padding:90px 0;position:relative}
 .menu-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:998;opacity:0;pointer-events:none;transition:.3s}
 .menu-backdrop.show{opacity:1;pointer-events:auto}
 
-.hero{padding:170px 0 90px;position:relative;overflow:hidden}
+/* ============ OFFER BANNER ============ */
+.offer-banner{position:sticky;top:0;z-index:1001;padding:10px 20px;background:linear-gradient(90deg,#ff2e93,#a855f7,#00e5ff);color:#fff;font-weight:700;font-size:.88rem;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;text-align:center;box-shadow:0 4px 20px rgba(168,85,247,.4)}
+.offer-banner .countdown{background:rgba(0,0,0,.35);padding:4px 14px;border-radius:30px;font-family:var(--display);font-weight:700;letter-spacing:.05em}
+.offer-banner .close-offer{background:rgba(0,0,0,.25);width:26px;height:26px;border-radius:50%;cursor:pointer;display:grid;place-items:center;font-size:.85rem;transition:.25s}
+.offer-banner .close-offer:hover{background:rgba(0,0,0,.5);transform:scale(1.1)}
+.offer-banner.hide{display:none}
+
+.hero{padding:160px 0 90px;position:relative;overflow:hidden}
 #heroCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55;z-index:0}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center;position:relative;z-index:2}
 .hero-copy h1{font-size:clamp(2.2rem,5.5vw,3.9rem);margin-bottom:22px}
@@ -137,6 +214,11 @@ section{padding:90px 0;position:relative}
 .hero-card h4{font-size:1.2rem;margin-bottom:6px}
 .hero-card p{font-size:.88rem;color:var(--muted)}
 
+.trust-badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:36px}
+.trust-badge{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:40px;background:rgba(255,255,255,.04);border:1px solid var(--border);font-size:.8rem;font-weight:600;color:var(--txt);transition:all .3s}
+.trust-badge:hover{border-color:rgba(0,229,255,.4);background:rgba(0,229,255,.06);transform:translateY(-2px)}
+.trust-badge .tb-ico{font-size:1rem}
+
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:translateY(0)}
 .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
@@ -149,6 +231,67 @@ section{padding:90px 0;position:relative}
 .stat b{display:block;font-family:var(--display);font-size:clamp(1.7rem,3vw,2.4rem);font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;margin-bottom:4px}
 .stat span{font-size:.85rem;color:var(--muted)}
 
+/* ============ HOW IT WORKS ============ */
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:50px}
+.step{position:relative;padding:34px 26px;border-radius:22px;background:linear-gradient(160deg,rgba(20,25,50,.55),rgba(10,12,24,.55));border:1px solid var(--border);transition:all .4s cubic-bezier(.2,.8,.2,1);overflow:hidden;isolation:isolate;text-align:center}
+.step::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);opacity:.6;transition:opacity .3s}
+.step:hover::before{opacity:1}
+.step:hover{transform:translateY(-8px);border-color:rgba(0,229,255,.4);box-shadow:0 20px 50px -25px rgba(0,229,255,.5)}
+.step-num{font-family:var(--display);font-size:2.6rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:12px}
+.step h4{font-size:1.1rem;margin-bottom:8px;color:#fff}
+.step p{font-size:.88rem;color:var(--muted);line-height:1.6}
+
+/* ============ TESTIMONIALS ============ */
+.testimonial-card{display:flex;flex-direction:column;gap:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;transition:all .35s}
+.testimonial-card:hover{transform:translateY(-6px);border-color:rgba(0,229,255,.3);background:var(--surface2)}
+.stars{color:var(--gold);font-size:.95rem;letter-spacing:2px}
+.testimonial-card blockquote{font-size:.95rem;color:var(--muted);font-style:italic;line-height:1.7}
+.testimonial-author{display:flex;align-items:center;gap:12px;margin-top:auto}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.9rem;background:var(--grad);color:#fff;flex-shrink:0}
+.testimonial-author b{display:block;font-size:.92rem}
+.testimonial-author span{font-size:.78rem;color:var(--muted)}
+
+/* ============ GALLERY ============ */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:40px}
+.gallery-item{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;cursor:pointer;border:1px solid var(--border);transition:all .4s cubic-bezier(.2,.8,.2,1)}
+.gallery-item:hover{transform:translateY(-6px);border-color:rgba(0,229,255,.4);box-shadow:0 20px 40px -20px rgba(0,229,255,.5)}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gallery-item:hover img{transform:scale(1.1)}
+.gallery-placeholder{width:100%;height:100%;display:grid;place-items:center;font-size:4rem;background:linear-gradient(135deg,rgba(0,229,255,.12),rgba(168,85,247,.12))}
+.gallery-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(4,5,13,.95));display:flex;flex-direction:column;justify-content:flex-end;padding:18px;opacity:0;transition:opacity .35s}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-overlay b{font-size:.95rem;color:#fff;margin-bottom:3px}
+.gallery-overlay span{font-size:.78rem;color:var(--cyan)}
+
+/* ============ COMPARISON TABLE ============ */
+.compare-table{width:100%;border-collapse:collapse;margin-top:40px;border-radius:20px;overflow:hidden;background:var(--surface);border:1px solid var(--border);font-size:.92rem}
+.compare-table th,.compare-table td{padding:16px 20px;text-align:left;border-bottom:1px solid rgba(255,255,255,.06)}
+.compare-table thead{background:linear-gradient(135deg,rgba(0,229,255,.12),rgba(168,85,247,.12))}
+.compare-table thead th{font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:#fff}
+.compare-table thead th:nth-child(2){color:var(--cyan)}
+.compare-table tbody tr:hover{background:rgba(0,229,255,.04)}
+.compare-table td:first-child{font-weight:600;color:var(--txt)}
+.compare-table .yes{color:var(--green);font-weight:700}
+.compare-table .no{color:var(--red);font-weight:700}
+.compare-wrap{overflow-x:auto;border-radius:20px}
+
+/* ============ VIDEO ============ */
+.video-card{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--border);background:linear-gradient(135deg,rgba(0,229,255,.08),rgba(168,85,247,.08));max-width:800px;margin:40px auto 0;aspect-ratio:16/9}
+.video-card iframe{width:100%;height:100%;border:0}
+.video-placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px}
+.video-placeholder .play-btn{width:80px;height:80px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:2rem;cursor:pointer;transition:all .3s;box-shadow:0 15px 40px -10px rgba(0,229,255,.6);animation:playPulse 2s infinite}
+.video-placeholder .play-btn:hover{transform:scale(1.15)}
+@keyframes playPulse{0%,100%{box-shadow:0 15px 40px -10px rgba(0,229,255,.6),0 0 0 0 rgba(0,229,255,.4)}50%{box-shadow:0 15px 40px -10px rgba(168,85,247,.6),0 0 0 20px rgba(168,85,247,0)}}
+.video-placeholder h4{font-size:1.2rem;margin-top:16px;color:#fff}
+.video-placeholder p{font-size:.88rem;color:var(--muted)}
+
+/* ============ PAYMENT STRIP ============ */
+.payment-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;padding:28px 20px;border-radius:20px;background:var(--surface);border:1px solid var(--border);margin-top:40px}
+.payment-strip span{font-size:.88rem;color:var(--muted);font-weight:600}
+.payment-badge{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--border);font-size:.82rem;font-weight:600;color:var(--txt);transition:.3s}
+.payment-badge:hover{border-color:rgba(0,229,255,.4);transform:translateY(-2px)}
+
+/* ============ FOUNDERS ============ */
 .founders-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:40px;max-width:900px;margin-left:auto;margin-right:auto}
 .founder-card{position:relative;padding:36px 30px 30px;border-radius:26px;background:linear-gradient(160deg,rgba(20,25,50,.7),rgba(10,12,24,.6));border:1px solid var(--border);backdrop-filter:blur(14px);text-align:center;transition:all .4s cubic-bezier(.2,.8,.2,1);overflow:hidden;isolation:isolate}
 .founder-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad);opacity:.8;z-index:2}
@@ -195,7 +338,7 @@ section{padding:90px 0;position:relative}
 .card p{font-size:.93rem;color:var(--muted)}
 .program-card .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.25);padding:4px 12px;border-radius:40px;margin-bottom:14px}
 
-/* ============ KIT SHOWCASE ============ */
+/* ============ KITS ============ */
 .kits-wrapper{display:flex;flex-direction:column;gap:90px;margin-top:50px}
 .kit-showcase{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
 .kit-showcase-reverse{direction:rtl}
@@ -213,48 +356,41 @@ section{padding:90px 0;position:relative}
 .kit-float-badge.badge-violet{border-color:rgba(168,85,247,.4);color:var(--violet);bottom:15%;left:-15px;animation-delay:-1.5s}
 .kit-float-badge.badge-pink{border-color:rgba(255,46,147,.4);color:var(--pink);bottom:-10px;right:15%;animation-delay:-3s}
 @keyframes badgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-
 .kit-content-side h3{font-size:clamp(1.6rem,3vw,2.2rem);margin:10px 0 16px;color:#fff}
 .kit-content-side>p{font-size:1rem;color:var(--muted);line-height:1.7;margin-bottom:20px}
 .kit-badge-tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3);padding:6px 16px;border-radius:40px}
 .kit-badge-tag.kit-tag-alt{color:var(--violet);background:rgba(168,85,247,.1);border-color:rgba(168,85,247,.3)}
-
 .kit-price-row{display:flex;align-items:baseline;gap:8px;margin:18px 0 8px;font-family:var(--display)}
 .kit-price{font-size:clamp(2rem,4vw,2.6rem);font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
 .kit-mrp{font-size:1.1rem;color:var(--muted);text-decoration:line-through;font-weight:500}
 .kit-discount{font-size:.78rem;font-weight:700;color:var(--green);background:rgba(34,230,166,.12);border:1px solid rgba(34,230,166,.35);padding:4px 10px;border-radius:30px}
 .kit-price-note{font-size:.82rem;color:var(--muted);margin-bottom:22px}
-
 .kit-highlights-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
 .kit-highlight-item{display:flex;align-items:center;gap:10px;padding:11px 14px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;font-size:.84rem;color:var(--txt);font-weight:500;transition:all .3s}
 .kit-highlight-item:hover{border-color:rgba(0,229,255,.4);background:rgba(0,229,255,.06);transform:translateY(-3px)}
 
-/* ============ COMPONENTS ACCORDION ============ */
 .components-toggle{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:40px;font-weight:600;font-size:.92rem;cursor:pointer;background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.35);color:var(--cyan);transition:all .3s;margin-bottom:18px}
 .components-toggle:hover{background:rgba(0,229,255,.15);transform:translateY(-2px)}
 .components-toggle .arrow{transition:transform .3s;display:inline-block}
 .components-toggle.open .arrow{transform:rotate(180deg)}
-
 .components-panel{max-height:0;overflow:hidden;transition:max-height .6s cubic-bezier(.2,.8,.2,1);margin-bottom:20px}
 .components-panel.open{max-height:2000px}
 .components-inner{padding:20px 0 4px}
-
 .comp-sequence{margin-bottom:18px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--border);overflow:hidden;transition:all .3s}
 .comp-sequence:hover{border-color:rgba(0,229,255,.3);background:rgba(0,229,255,.03)}
 .comp-seq-head{display:flex;align-items:center;gap:12px;padding:14px 18px;background:linear-gradient(90deg,rgba(0,229,255,.1),rgba(168,85,247,.08));border-bottom:1px solid var(--border)}
 .comp-seq-icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:1.1rem;background:var(--grad-soft);border:1px solid rgba(0,229,255,.25);color:var(--cyan);flex-shrink:0}
 .comp-seq-title{font-weight:700;font-size:.92rem;color:#fff}
 .comp-seq-count{margin-left:auto;font-size:.72rem;font-weight:700;color:var(--cyan);background:rgba(0,229,255,.12);border:1px solid rgba(0,229,255,.3);padding:3px 10px;border-radius:30px}
-
 .comp-items{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px}
 .comp-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);font-size:.84rem;color:var(--txt);transition:all .25s}
 .comp-item:hover{background:rgba(0,229,255,.06);border-color:rgba(0,229,255,.3);transform:translateX(4px)}
 .comp-item-num{font-family:var(--display);font-size:.72rem;font-weight:800;color:var(--cyan);opacity:.8;min-width:20px}
 .comp-item-emoji{font-size:1rem;flex-shrink:0}
-
 .kit-detail-actions{display:flex;gap:12px;flex-wrap:wrap}
 .kit-footer-note{margin-top:50px;color:var(--muted);font-size:.9rem;text-align:center}
 
+/* ============ STEM LAB ============ */
 .stem-packages{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:30px}
 .stem-package-card{position:relative;padding:42px 34px 36px;border-radius:26px;background:linear-gradient(160deg,rgba(20,25,50,.7),rgba(10,12,24,.6));border:1px solid var(--border);backdrop-filter:blur(14px);transition:all .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;overflow:hidden}
 .stem-package-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#00e5ff,#00a8ff);opacity:.8}
@@ -280,14 +416,16 @@ section{padding:90px 0;position:relative}
 .stem-package-features .check{width:22px;height:22px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-size:.7rem;color:#fff;font-weight:800;background:linear-gradient(135deg,#00e5ff,#a855f7)}
 .stem-package-premium .stem-package-features .check{background:linear-gradient(135deg,#a855f7,#ff2e93)}
 
+/* ============ FAQ ============ */
 .faq-item{background:var(--surface);border:1px solid var(--border);border-radius:16px;margin-bottom:12px;overflow:hidden}
 .faq-item.open{border-color:rgba(0,229,255,.35)}
 .faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;padding:20px 24px;cursor:pointer;font-weight:600;text-align:left;font-size:.98rem}
-.faq-q .plus{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--grad-soft);color:var(--cyan);transition:transform .3s}
+.faq-q .plus{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--grad-soft);color:var(--cyan);transition:transform .3s;flex-shrink:0}
 .faq-item.open .plus{transform:rotate(45deg)}
 .faq-a{max-height:0;overflow:hidden;transition:max-height .4s;padding:0 24px;color:var(--muted);font-size:.92rem}
-.faq-item.open .faq-a{max-height:300px;padding-bottom:20px}
+.faq-item.open .faq-a{max-height:400px;padding-bottom:20px}
 
+/* ============ CONTACT ============ */
 .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:start}
 .contact-info{display:flex;flex-direction:column;gap:22px}
 .contact-item{display:flex;gap:16px;align-items:flex-start}
@@ -310,6 +448,32 @@ section{padding:90px 0;position:relative}
 .form-status.success{background:rgba(34,230,166,.12);border:1px solid rgba(34,230,166,.4);color:var(--green)}
 .form-status.error{background:rgba(255,77,109,.12);border:1px solid rgba(255,77,109,.4);color:var(--red)}
 
+/* ============ SCHOOL FORM ============ */
+.school-form-card{background:linear-gradient(160deg,rgba(40,20,60,.7),rgba(15,8,30,.6));border:1px solid rgba(168,85,247,.35);border-radius:26px;padding:34px;backdrop-filter:blur(14px)}
+.school-form-card h3{font-size:1.4rem;margin-bottom:8px;color:#fff}
+.school-form-card>p{font-size:.9rem;color:var(--muted);margin-bottom:22px}
+
+/* ============ NEWSLETTER ============ */
+.newsletter-card{max-width:600px;margin:0 auto;text-align:center;padding:50px 34px;border-radius:28px;background:linear-gradient(135deg,rgba(0,229,255,.1),rgba(168,85,247,.1),rgba(255,46,147,.08));border:1px solid rgba(0,229,255,.25);position:relative;overflow:hidden}
+.newsletter-card::before{content:'';position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,rgba(0,229,255,.1),transparent 30%);animation:spinRing 8s linear infinite;pointer-events:none}
+.newsletter-card>*{position:relative;z-index:2}
+.newsletter-card h3{font-size:1.6rem;margin-bottom:10px}
+.newsletter-card p{font-size:.92rem;color:var(--muted);margin-bottom:22px}
+.newsletter-form{display:flex;gap:10px;max-width:440px;margin:0 auto;flex-wrap:wrap}
+.newsletter-form input{flex:1;min-width:220px;padding:14px 18px;border-radius:40px;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--txt);font-size:.93rem}
+.newsletter-form input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.12)}
+
+/* ============ CERTIFICATE PREVIEW ============ */
+.cert-preview{max-width:640px;margin:40px auto 0;padding:40px;border-radius:24px;background:linear-gradient(135deg,rgba(255,201,60,.08),rgba(255,46,147,.05));border:2px solid rgba(255,201,60,.35);text-align:center;position:relative;overflow:hidden}
+.cert-preview::before{content:'';position:absolute;inset:12px;border:1px solid rgba(255,201,60,.25);border-radius:16px;pointer-events:none}
+.cert-preview .cert-icon{font-size:3rem;margin-bottom:14px}
+.cert-preview h3{font-size:1.4rem;color:var(--gold);margin-bottom:6px}
+.cert-preview .cert-sub{font-size:.85rem;color:var(--muted);margin-bottom:16px}
+.cert-preview .cert-name{font-family:var(--display);font-size:1.8rem;font-weight:700;color:#fff;margin:14px 0;letter-spacing:.02em}
+.cert-preview .cert-line{font-size:.82rem;color:var(--muted)}
+.cert-preview .cert-seal{display:inline-flex;align-items:center;gap:6px;margin-top:18px;padding:8px 18px;border-radius:40px;background:rgba(255,201,60,.12);border:1px solid rgba(255,201,60,.35);font-size:.8rem;font-weight:700;color:var(--gold)}
+
+/* ============ FOOTER ============ */
 footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,0,0,.25)}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
 .footer-brand p{font-size:.88rem;color:var(--muted);margin-top:16px;max-width:300px}
@@ -319,6 +483,7 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
 .footer-col a:hover{color:var(--cyan)}
 .footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:.82rem;color:var(--muted)}
 
+/* ============ CHATBOT ============ */
 .chat-fab{position:fixed;bottom:24px;right:24px;z-index:1001;width:60px;height:60px;border-radius:50%;cursor:pointer;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:1.5rem;box-shadow:0 10px 30px -8px rgba(0,229,255,.7);transition:all .3s;animation:fabPulse 2.5s ease-in-out infinite}
 .chat-fab:hover{transform:scale(1.1) rotate(6deg)}
 .chat-fab .notif{position:absolute;top:-4px;right:-4px;width:20px;height:20px;background:var(--pink);border-radius:50%;font-size:.7rem;font-weight:700;display:grid;place-items:center;color:#fff;border:2px solid var(--bg)}
@@ -371,6 +536,8 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
 .wa-float{position:fixed;bottom:24px;left:24px;width:54px;height:54px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;z-index:999;box-shadow:0 10px 30px -8px rgba(37,211,102,.7);transition:.3s;text-decoration:none}
 .wa-float svg{width:26px;height:26px;fill:#fff}
 .wa-float:hover{transform:scale(1.1)}
+.call-float{position:fixed;bottom:90px;left:24px;width:54px;height:54px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;z-index:999;box-shadow:0 10px 30px -8px rgba(0,229,255,.7);transition:.3s;text-decoration:none;font-size:1.4rem}
+.call-float:hover{transform:scale(1.1)}
 
 @media(max-width:1024px){
   .hero-grid{grid-template-columns:1fr;gap:50px;text-align:center}
@@ -386,6 +553,7 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   .kit-detail-actions{justify-content:center}
   .stem-packages{grid-template-columns:1fr;gap:24px}
   .founders-grid{grid-template-columns:1fr;gap:24px}
+  .steps-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:820px){
   .menu{position:fixed;top:0;right:-100%;width:min(320px,85vw);height:100vh;flex-direction:column;align-items:stretch;gap:6px;padding:90px 24px 30px;background:rgba(6,7,15,.98);backdrop-filter:blur(24px);border-left:1px solid var(--border);transition:right .4s cubic-bezier(.2,.8,.2,1);z-index:999}
@@ -395,15 +563,16 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   .stats-strip{grid-template-columns:repeat(2,1fr);padding:28px 20px;gap:24px 14px}
   .stat:nth-child(3)::before{display:none}
   section{padding:70px 0}
+  .offer-banner{font-size:.78rem;padding:8px 12px;gap:8px}
 }
 @media(max-width:600px){
-  .hero{padding:140px 0 60px}
+  .hero{padding:130px 0 60px}
   .hero-visual{height:300px}
   .hero-card{padding:22px 18px}
   .hero-trust{gap:24px}
   .hero-trust b{font-size:1.3rem}
   .form-row{grid-template-columns:1fr}
-  .form-card{padding:24px}
+  .form-card,.school-form-card,.newsletter-card{padding:24px}
   .footer-grid{grid-template-columns:1fr;gap:30px}
   .footer-bottom{flex-direction:column;text-align:center}
   .stats-strip{padding:24px 18px;gap:14px}
@@ -423,12 +592,18 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   .back-top{bottom:78px;right:16px;width:44px;height:44px}
   .wa-float{bottom:16px;left:16px;width:48px;height:48px}
   .wa-float svg{width:22px;height:22px}
+  .call-float{bottom:80px;left:16px;width:48px;height:48px;font-size:1.2rem}
   .founder-card{padding:30px 22px 24px}
   .founder-img-wrap{width:120px;height:120px}
   .founder-card h3{font-size:1.25rem}
   .comp-items{grid-template-columns:1fr}
   .comp-seq-head{padding:12px 14px}
   .comp-seq-title{font-size:.85rem}
+  .steps-grid{grid-template-columns:1fr}
+  .cert-preview{padding:28px 20px}
+  .cert-preview .cert-name{font-size:1.4rem}
+  .compare-table{font-size:.8rem}
+  .compare-table th,.compare-table td{padding:12px 10px}
 }
 @media(max-width:400px){
   .hero-btns .btn{width:100%}
@@ -468,17 +643,26 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 </div>
 
+<!-- ============ OFFER BANNER ============ -->
+<div class="offer-banner" id="offerBanner">
+  <span>🔥 Limited Offer: Free Shipping + 30% OFF on All Kits</span>
+  <span class="countdown" id="countdown">Ends in: 23:59:59</span>
+  <button class="close-offer" id="closeOffer" aria-label="Close">✕</button>
+</div>
+
+<!-- ============ NAVBAR ============ -->
 <header class="nav" id="nav">
   <div class="container nav-inner">
     <a href="#home" class="logo"><span class="logo-mark">AE</span><span class="logo-txt">Aethel<em>botics</em></span></a>
     <nav class="menu" id="menu">
       <a href="#home" class="active">Home</a>
       <a href="#about">About</a>
-      <a href="#founders">Founders</a>
-      <a href="#programs">Programs</a>
       <a href="#kits">Kits</a>
       <a href="#stemlab">STEM Lab</a>
-      <a href="#contact">Enquiry</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#founders">Founders</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
     </nav>
     <div class="nav-actions">
       <a href="#contact" class="btn btn-grad btn-sm nav-cta">Book Free Demo</a>
@@ -514,6 +698,20 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
+<!-- ============ TRUST BADGES ============ -->
+<section style="padding:20px 0 0">
+  <div class="container">
+    <div class="trust-badges reveal">
+      <div class="trust-badge"><span class="tb-ico">🇮🇳</span> Made in India</div>
+      <div class="trust-badge"><span class="tb-ico">🚚</span> Free Shipping</div>
+      <div class="trust-badge"><span class="tb-ico">🔒</span> 100% Secure Payment</div>
+      <div class="trust-badge"><span class="tb-ico">🎓</span> Verified Certificate</div>
+      <div class="trust-badge"><span class="tb-ico">📞</span> Lifetime Support</div>
+      <div class="trust-badge"><span class="tb-ico">⭐</span> 4.9/5 Rating</div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ ABOUT ============ -->
 <section id="about">
   <div class="container">
@@ -533,47 +731,19 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
-<!-- ============ FOUNDERS ============ -->
-<section id="founders">
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how">
   <div class="container">
     <div class="center" style="margin-bottom:20px">
-      <span class="eyebrow reveal">Leadership</span>
-      <h2 class="section-title reveal d1">Meet Our <span class="grad-txt shimmer">Founders</span></h2>
-      <p class="section-sub reveal d2">The visionaries behind Aethelbotics — passionate about building India's next generation of innovators.</p>
+      <span class="eyebrow reveal">Process</span>
+      <h2 class="section-title reveal d1">How It <span class="grad-txt shimmer">Works</span></h2>
+      <p class="section-sub reveal d2">Get started in 4 simple steps — from demo to building your first project.</p>
     </div>
-    <div class="founders-grid">
-      <div class="founder-card reveal tilt-card">
-        <div class="founder-glow"></div>
-        <div class="founder-img-wrap">
-          <img src="assets/founder-atul.jpg" alt="Atul Srivastav — Founder" class="founder-img" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-          <div class="founder-img-fallback" style="display:none">👨‍💼</div>
-          <div class="founder-badge">🚀</div>
-        </div>
-        <span class="founder-role">Founder &amp; CEO</span>
-        <h3>Atul Srivastav</h3>
-        <p class="founder-bio">Visionary engineer and educator with a passion for making robotics &amp; STEAM education accessible to every Indian student. Atul leads the mission to bring hands-on innovation into classrooms across the country.</p>
-        <div class="founder-socials">
-          <a href="<?= SOCIAL_INSTAGRAM ?>" target="_blank" rel="noopener" class="ig" aria-label="Instagram"><svg><use href="#ic-ig"/></svg></a>
-          <a href="<?= SOCIAL_FACEBOOK ?>" target="_blank" rel="noopener" class="fb" aria-label="Facebook"><svg><use href="#ic-fb"/></svg></a>
-          <a href="<?= SOCIAL_YOUTUBE ?>" target="_blank" rel="noopener" class="yt" aria-label="YouTube"><svg><use href="#ic-yt"/></svg></a>
-        </div>
-      </div>
-      <div class="founder-card cofounder reveal d1 tilt-card">
-        <div class="founder-glow"></div>
-        <div class="founder-img-wrap">
-          <img src="assets/cofounder-shubham.jpg" alt="Shubham Srivastav — Co-Founder" class="founder-img" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-          <div class="founder-img-fallback" style="display:none">👨‍💻</div>
-          <div class="founder-badge">⚡</div>
-        </div>
-        <span class="founder-role">Co-Founder &amp; CTO</span>
-        <h3>Shubham Srivastav</h3>
-        <p class="founder-bio">Tech innovator and mentor who drives product development, curriculum design, and technical excellence at Aethelbotics. Shubham ensures every student gets industry-grade learning with real-world projects.</p>
-        <div class="founder-socials">
-          <a href="<?= SOCIAL_INSTAGRAM ?>" target="_blank" rel="noopener" class="ig" aria-label="Instagram"><svg><use href="#ic-ig"/></svg></a>
-          <a href="<?= SOCIAL_FACEBOOK ?>" target="_blank" rel="noopener" class="fb" aria-label="Facebook"><svg><use href="#ic-fb"/></svg></a>
-          <a href="<?= SOCIAL_YOUTUBE ?>" target="_blank" rel="noopener" class="yt" aria-label="YouTube"><svg><use href="#ic-yt"/></svg></a>
-        </div>
-      </div>
+    <div class="steps-grid">
+      <div class="step reveal tilt-card"><div class="step-num">01</div><h4>Book Free Demo</h4><p>Contact form bharo — hum 24 hours me call karte hain.</p></div>
+      <div class="step reveal d1 tilt-card"><div class="step-num">02</div><h4>Choose Your Kit</h4><p>ESP32 (₹3,499) ya Arduino (₹2,999) — apna level choose karo.</p></div>
+      <div class="step reveal d2 tilt-card"><div class="step-num">03</div><h4>Get Kit + Guide</h4><p>Free shipping · 12+ project manual · video tutorials.</p></div>
+      <div class="step reveal d3 tilt-card"><div class="step-num">04</div><h4>Build &amp; Learn</h4><p>1-on-1 mentor support · certificate · lifetime access.</p></div>
     </div>
   </div>
 </section>
@@ -608,7 +778,7 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
-<!-- ============ KITS WITH COMPONENTS ============ -->
+<!-- ============ KITS ============ -->
 <section id="kits">
   <div class="container">
     <div class="center" style="margin-bottom:50px">
@@ -618,8 +788,7 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
     </div>
 
     <div class="kits-wrapper">
-
-      <!-- ===== ESP32 KIT ===== -->
+      <!-- ESP32 KIT -->
       <div class="kit-showcase reveal">
         <div class="kit-image-side">
           <div class="kit-image-wrapper">
@@ -630,31 +799,23 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
             <div class="kit-float-badge badge-pink">🔧 16 Components</div>
           </div>
         </div>
-
         <div class="kit-content-side">
           <span class="kit-badge-tag">Best Seller</span>
           <h3>ESP32 IoT Starter Kit</h3>
           <p>Perfect for beginners to learn IoT, Wi-Fi and Bluetooth projects with ESP32. Build 12+ real-world projects including Smart Home, Weather Station, Motion Detection and more.</p>
-
           <div class="kit-price-row">
             <span class="kit-price">₹3,499</span>
             <span class="kit-mrp">₹4,999</span>
             <span class="kit-discount">30% OFF</span>
           </div>
           <p class="kit-price-note">Free shipping · Certificate included · Lifetime support</p>
-
           <div class="kit-highlights-grid">
             <div class="kit-highlight-item">📦 16 Components</div>
             <div class="kit-highlight-item">📖 12+ Projects Guide</div>
             <div class="kit-highlight-item">📶 Wi-Fi + Bluetooth</div>
             <div class="kit-highlight-item">🎯 Beginner Friendly</div>
           </div>
-
-          <button class="components-toggle" data-target="esp32-comp">
-            <span>🔍 View All Components</span>
-            <span class="arrow">▼</span>
-          </button>
-
+          <button class="components-toggle" data-target="esp32-comp"><span>🔍 View All Components</span><span class="arrow">▼</span></button>
           <div class="components-panel" id="esp32-comp">
             <div class="components-inner">
               <div class="comp-sequence">
@@ -700,7 +861,6 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
               </div>
             </div>
           </div>
-
           <div class="kit-detail-actions">
             <a href="#contact" class="btn btn-grad">Order ESP32 Kit</a>
             <a href="https://wa.me/<?= CONTACT_PHONE_RAW ?>?text=Hi%20Aethelbotics%2C%20I%20want%20to%20order%20ESP32%20IoT%20Starter%20Kit%20(%E2%82%B93%2C499)" target="_blank" rel="noopener" class="btn btn-ghost">💬 WhatsApp Order</a>
@@ -708,7 +868,7 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
         </div>
       </div>
 
-      <!-- ===== ARDUINO KIT ===== -->
+      <!-- ARDUINO KIT -->
       <div class="kit-showcase kit-showcase-reverse reveal d1">
         <div class="kit-image-side">
           <div class="kit-image-wrapper kit-image-wrapper-alt">
@@ -719,31 +879,23 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
             <div class="kit-float-badge badge-pink">🔧 21 Components</div>
           </div>
         </div>
-
         <div class="kit-content-side">
           <span class="kit-badge-tag kit-tag-alt">Popular</span>
           <h3>Arduino IoT Starter Kit</h3>
           <p>Learn electronics and programming fundamentals with Arduino Uno R3. Ideal for students starting their robotics and IoT journey. Build 12+ hands-on projects.</p>
-
           <div class="kit-price-row">
             <span class="kit-price">₹2,999</span>
             <span class="kit-mrp">₹4,499</span>
             <span class="kit-discount">33% OFF</span>
           </div>
           <p class="kit-price-note">Free shipping · Certificate included · Lifetime support</p>
-
           <div class="kit-highlights-grid">
             <div class="kit-highlight-item">📦 21 Components</div>
             <div class="kit-highlight-item">📖 12+ Projects Guide</div>
             <div class="kit-highlight-item">🎯 Perfect for Beginners</div>
             <div class="kit-highlight-item">🇮🇳 Made in India</div>
           </div>
-
-          <button class="components-toggle" data-target="arduino-comp">
-            <span>🔍 View All Components</span>
-            <span class="arrow">▼</span>
-          </button>
-
+          <button class="components-toggle" data-target="arduino-comp"><span>🔍 View All Components</span><span class="arrow">▼</span></button>
           <div class="components-panel" id="arduino-comp">
             <div class="components-inner">
               <div class="comp-sequence">
@@ -799,17 +951,187 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
               </div>
             </div>
           </div>
-
           <div class="kit-detail-actions">
             <a href="#contact" class="btn btn-grad">Order Arduino Kit</a>
             <a href="https://wa.me/<?= CONTACT_PHONE_RAW ?>?text=Hi%20Aethelbotics%2C%20I%20want%20to%20order%20Arduino%20IoT%20Starter%20Kit%20(%E2%82%B92%2C999)" target="_blank" rel="noopener" class="btn btn-ghost">💬 WhatsApp Order</a>
           </div>
         </div>
       </div>
-
     </div>
-
     <p class="kit-footer-note">📦 Free shipping across India · 🎓 Certificate on completion · 📞 Lifetime mentor support</p>
+  </div>
+</section>
+
+<!-- ============ COMPARISON TABLE ============ -->
+<section id="compare" style="padding-top:0">
+  <div class="container">
+    <div class="center" style="margin-bottom:20px">
+      <span class="eyebrow reveal">Why Choose Us</span>
+      <h2 class="section-title reveal d1">Aethelbotics vs <span class="grad-txt shimmer">Others</span></h2>
+    </div>
+    <div class="compare-wrap reveal d1">
+      <table class="compare-table">
+        <thead>
+          <tr><th>Feature</th><th>Aethelbotics</th><th>Others</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Complete Kit (16–21 components)</td><td class="yes">✅ Yes</td><td class="no">❌ Partial</td></tr>
+          <tr><td>Live 1-on-1 Mentor Support</td><td class="yes">✅ Lifetime</td><td class="no">❌ Limited</td></tr>
+          <tr><td>Final Year Project Documentation</td><td class="yes">✅ Full (Code + Report + PPT)</td><td class="no">❌ Code only</td></tr>
+          <tr><td>STEM Lab Setup</td><td class="yes">✅ ₹2 Lakh</td><td class="no">❌ ₹5+ Lakh</td></tr>
+          <tr><td>Free Shipping Across India</td><td class="yes">✅ Yes</td><td class="no">❌ Extra Cost</td></tr>
+          <tr><td>Verified Certificate</td><td class="yes">✅ Yes</td><td class="no">❌ No</td></tr>
+          <tr><td>12+ Project Guide + Video Tutorials</td><td class="yes">✅ Included</td><td class="no">❌ Not Included</td></tr>
+          <tr><td>Viva Preparation Support</td><td class="yes">✅ Yes</td><td class="no">❌ No</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIDEO DEMO ============ -->
+<section id="video" style="padding-top:0">
+  <div class="container">
+    <div class="center" style="margin-bottom:20px">
+      <span class="eyebrow reveal">Watch Demo</span>
+      <h2 class="section-title reveal d1">See It in <span class="grad-txt shimmer">Action</span></h2>
+      <p class="section-sub reveal d2">Watch how our kits work — real projects built by real students.</p>
+    </div>
+    <div class="video-card reveal d1">
+      <div class="video-placeholder" id="videoPlaceholder">
+        <div>
+          <div class="play-btn" id="playVideo">▶️</div>
+          <h4>ESP32 IoT Kit — Unboxing &amp; Demo</h4>
+          <p>Click to watch on YouTube</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery">
+  <div class="container">
+    <div class="center" style="margin-bottom:50px">
+      <span class="eyebrow reveal">Our Work</span>
+      <h2 class="section-title reveal d1">Project <span class="grad-txt shimmer">Gallery</span></h2>
+      <p class="section-sub reveal d2">Real projects built by our students &amp; STEM labs we've set up.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal"><div class="gallery-placeholder">🏠</div><div class="gallery-overlay"><b>Smart Home Automation</b><span>ESP32 + Relay + DHT22</span></div></div>
+      <div class="gallery-item reveal d1"><div class="gallery-placeholder">🚗</div><div class="gallery-overlay"><b>Robo Car</b><span>Arduino + Ultrasonic + Motor Driver</span></div></div>
+      <div class="gallery-item reveal d2"><div class="gallery-placeholder">🌦️</div><div class="gallery-overlay"><b>Weather Station</b><span>ESP32 + DHT22 + OLED</span></div></div>
+      <div class="gallery-item reveal"><div class="gallery-placeholder">🌱</div><div class="gallery-overlay"><b>Smart Irrigation</b><span>Soil Moisture + Relay + Pump</span></div></div>
+      <div class="gallery-item reveal d1"><div class="gallery-placeholder">🔔</div><div class="gallery-overlay"><b>Gas Leak Detector</b><span>MQ-2 + Buzzer + LED</span></div></div>
+      <div class="gallery-item reveal d2"><div class="gallery-placeholder">🏫</div><div class="gallery-overlay"><b>STEM Lab Setup</b><span>School in Delhi</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section id="testimonials">
+  <div class="container">
+    <div class="center" style="margin-bottom:50px">
+      <span class="eyebrow reveal">Testimonials</span>
+      <h2 class="section-title reveal d1">What Students <span class="grad-txt shimmer">Say</span></h2>
+      <p class="section-sub reveal d2">Real reviews from students &amp; schools across India.</p>
+    </div>
+    <div class="grid-3">
+      <div class="testimonial-card reveal tilt-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"ESP32 kit se smart home project banaya — 2 din me! Mentor support zabardast. Code aur wiring guide bilkul clear tha."</blockquote>
+        <div class="testimonial-author"><div class="avatar">RS</div><div><b>Rahul Sharma</b><span>BTech Final Year · Delhi</span></div></div>
+      </div>
+      <div class="testimonial-card reveal d1 tilt-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Arduino kit se robotics foundation course kiya. Har doubt ka jawab 1-on-1 session me mila. Highly recommended for beginners!"</blockquote>
+        <div class="testimonial-author"><div class="avatar">AK</div><div><b>Anjali Kumari</b><span>Class 9 · Mumbai</span></div></div>
+      </div>
+      <div class="testimonial-card reveal d2 tilt-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"School ke liye STEM Lab setup karwaya — 15 din me complete! Students ab khud robots bana rahe hain. Best investment."</blockquote>
+        <div class="testimonial-author"><div class="avatar">VP</div><div><b>Vikram Patel</b><span>School Principal · Ahmedabad</span></div></div>
+      </div>
+      <div class="testimonial-card reveal tilt-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"MCA final year project ke liye full documentation + viva prep mila. 2 din pehle hi complete ho gaya!"</blockquote>
+        <div class="testimonial-author"><div class="avatar">SM</div><div><b>Shreya Mehta</b><span>MCA · Pune</span></div></div>
+      </div>
+      <div class="testimonial-card reveal d1 tilt-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"BCA project me source code, report, PPT sab ready mila. Live explanation session me sab clear ho gaya."</blockquote>
+        <div class="testimonial-author"><div class="avatar">AM</div><div><b>Arjun Mishra</b><span>BCA · Lucknow</span></div></div>
+      </div>
+      <div class="testimonial-card reveal d2 tilt-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Class 6 ke bete ne 3 din me LED blinking project banaya. Itne patient teachers milna mushkil hai!"</blockquote>
+        <div class="testimonial-author"><div class="avatar">PS</div><div><b>Priya Singh</b><span>Parent · Jaipur</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CERTIFICATE PREVIEW ============ -->
+<section id="certificate">
+  <div class="container">
+    <div class="center" style="margin-bottom:20px">
+      <span class="eyebrow reveal">Certification</span>
+      <h2 class="section-title reveal d1">Get a <span class="grad-txt shimmer">Verified Certificate</span></h2>
+    </div>
+    <div class="cert-preview reveal d1">
+      <div class="cert-icon">🏆</div>
+      <h3>CERTIFICATE OF COMPLETION</h3>
+      <p class="cert-sub">This is to certify that</p>
+      <div class="cert-name">Your Name</div>
+      <p class="cert-line">has successfully completed the Robotics &amp; IoT Kit Course</p>
+      <p class="cert-line" style="margin-top:6px">with 12+ hands-on projects &amp; practical training</p>
+      <div class="cert-seal">✅ Verified by Aethelbotics</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOUNDERS ============ -->
+<section id="founders">
+  <div class="container">
+    <div class="center" style="margin-bottom:20px">
+      <span class="eyebrow reveal">Leadership</span>
+      <h2 class="section-title reveal d1">Meet Our <span class="grad-txt shimmer">Founders</span></h2>
+      <p class="section-sub reveal d2">The visionaries behind Aethelbotics — passionate about building India's next generation of innovators.</p>
+    </div>
+    <div class="founders-grid">
+      <div class="founder-card reveal tilt-card">
+        <div class="founder-glow"></div>
+        <div class="founder-img-wrap">
+          <img src="assets/founder-atul.jpg" alt="Atul Srivastav — Founder" class="founder-img" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+          <div class="founder-img-fallback" style="display:none">👨‍💼</div>
+          <div class="founder-badge">🚀</div>
+        </div>
+        <span class="founder-role">Founder &amp; CEO</span>
+        <h3>Atul Srivastav</h3>
+        <p class="founder-bio">Visionary engineer and educator with a passion for making robotics &amp; STEAM education accessible to every Indian student. Atul leads the mission to bring hands-on innovation into classrooms across the country.</p>
+        <div class="founder-socials">
+          <a href="<?= SOCIAL_INSTAGRAM ?>" target="_blank" rel="noopener" class="ig" aria-label="Instagram"><svg><use href="#ic-ig"/></svg></a>
+          <a href="<?= SOCIAL_FACEBOOK ?>" target="_blank" rel="noopener" class="fb" aria-label="Facebook"><svg><use href="#ic-fb"/></svg></a>
+          <a href="<?= SOCIAL_YOUTUBE ?>" target="_blank" rel="noopener" class="yt" aria-label="YouTube"><svg><use href="#ic-yt"/></svg></a>
+        </div>
+      </div>
+      <div class="founder-card cofounder reveal d1 tilt-card">
+        <div class="founder-glow"></div>
+        <div class="founder-img-wrap">
+          <img src="assets/cofounder-shubham.jpg" alt="Shubham Srivastav — Co-Founder" class="founder-img" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+          <div class="founder-img-fallback" style="display:none">👨‍💻</div>
+          <div class="founder-badge">⚡</div>
+        </div>
+        <span class="founder-role">Co-Founder &amp; CTO</span>
+        <h3>Shubham Srivastav</h3>
+        <p class="founder-bio">Tech innovator and mentor who drives product development, curriculum design, and technical excellence at Aethelbotics. Shubham ensures every student gets industry-grade learning with real-world projects.</p>
+        <div class="founder-socials">
+          <a href="<?= SOCIAL_INSTAGRAM ?>" target="_blank" rel="noopener" class="ig" aria-label="Instagram"><svg><use href="#ic-ig"/></svg></a>
+          <a href="<?= SOCIAL_FACEBOOK ?>" target="_blank" rel="noopener" class="fb" aria-label="Facebook"><svg><use href="#ic-fb"/></svg></a>
+          <a href="<?= SOCIAL_YOUTUBE ?>" target="_blank" rel="noopener" class="yt" aria-label="YouTube"><svg><use href="#ic-yt"/></svg></a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -856,7 +1178,7 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </section>
 
-<!-- ============ FAQ ============ -->
+<!-- ============ FAQ (Expanded) ============ -->
 <section id="faq">
   <div class="container">
     <div class="center" style="margin-bottom:40px">
@@ -864,11 +1186,34 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
       <h2 class="section-title reveal d1">Common <span class="grad-txt shimmer">Questions</span></h2>
     </div>
     <div style="max-width:760px;margin:0 auto">
-      <div class="faq-item reveal"><button class="faq-q">Free demo le sakte hain? <span class="plus">+</span></button><div class="faq-a"><p>Haan! Contact form bharo — hum 24 hours me call karte hain.</p></div></div>
-      <div class="faq-item reveal d1"><button class="faq-q">Kits shipping free hai? <span class="plus">+</span></button><div class="faq-a"><p>Haan, poore India me free shipping.</p></div></div>
-      <div class="faq-item reveal d2"><button class="faq-q">Final year project me kya milta hai? <span class="plus">+</span></button><div class="faq-a"><p>Code, circuit, explanation, report, PPT &amp; viva prep.</p></div></div>
-      <div class="faq-item reveal d3"><button class="faq-q">STEM Lab setup time? <span class="plus">+</span></button><div class="faq-a"><p>15–20 working days.</p></div></div>
-      <div class="faq-item reveal d4"><button class="faq-q">ESP32 vs Arduino kit — kaunsa lein? <span class="plus">+</span></button><div class="faq-a"><p>ESP32 kit (₹3,499) me Wi-Fi/Bluetooth + OLED + DHT22 hai — IoT projects ke liye best. Arduino kit (₹2,999) me LCD + IR + potentiometer hai — beginners ke liye best.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Free demo le sakte hain? <span class="plus">+</span></button><div class="faq-a"><p>Haan! Contact form bharo — hum 24 hours me call karte hain aur free demo schedule karte hain.</p></div></div>
+      <div class="faq-item reveal d1"><button class="faq-q">Kits shipping free hai? <span class="plus">+</span></button><div class="faq-a"><p>Haan, poore India me free shipping. Delivery 5–7 working days me hoti hai.</p></div></div>
+      <div class="faq-item reveal d2"><button class="faq-q">ESP32 vs Arduino kit — kaunsa lein? <span class="plus">+</span></button><div class="faq-a"><p>ESP32 kit (₹3,499) me Wi-Fi/Bluetooth + OLED + DHT22 hai — IoT projects ke liye best. Arduino kit (₹2,999) me LCD + IR + potentiometer hai — beginners ke liye best.</p></div></div>
+      <div class="faq-item reveal d3"><button class="faq-q">Final year project me kya milta hai? <span class="plus">+</span></button><div class="faq-a"><p>Complete source code, circuit diagram, live 1-on-1 explanation, report, PPT aur viva preparation — sab kuch included hai.</p></div></div>
+      <div class="faq-item reveal d4"><button class="faq-q">Payment kaise karein? <span class="plus">+</span></button><div class="faq-a"><p>UPI, Credit/Debit Card, Net Banking, Wallet — sab accepted. Order ke baad payment link bhej diya jata hai. EMI option bhi available hai.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Kit ke saath kya kya milta hai? <span class="plus">+</span></button><div class="faq-a"><p>Saare components (16–21), illustrated project manual (12+ projects), video tutorials, certificate aur lifetime mentor support.</p></div></div>
+      <div class="faq-item reveal d1"><button class="faq-q">Return / refund policy kya hai? <span class="plus">+</span></button><div class="faq-a"><p>7 days return policy. Agar kit damaged ya defective aaye to full refund/replacement. Used items return nahi hote.</p></div></div>
+      <div class="faq-item reveal d2"><button class="faq-q">Certificate valid hai? <span class="plus">+</span></button><div class="faq-a"><p>Haan, har certificate Aethelbotics verified hai aur course completion ke baad issued hota hai. Resume me add kar sakte ho.</p></div></div>
+      <div class="faq-item reveal d3"><button class="faq-q">School ke liye bulk discount hai? <span class="plus">+</span></button><div class="faq-a"><p>Haan! 10+ kits par special discount. School enquiry form bharo ya <?= CONTACT_PHONE ?> par call karein.</p></div></div>
+      <div class="faq-item reveal d4"><button class="faq-q">Online demo kaise hota hai? <span class="plus">+</span></button><div class="faq-a"><p>Zoom/Google Meet par 30-minute live session. Aap apne project ke bare me baat kar sakte ho, doubts clear kar sakte ho.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Kit kis age ke liye hai? <span class="plus">+</span></button><div class="faq-a"><p>Class 6 se lekar college level tak. Beginners ke liye Arduino kit best hai, advanced ke liye ESP32 kit.</p></div></div>
+      <div class="faq-item reveal d1"><button class="faq-q">Assembly manual milta hai? <span class="plus">+</span></button><div class="faq-a"><p>Haan, har kit ke saath illustrated assembly manual + video tutorials milte hain. Har component ka connection detail me diya hai.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAYMENT OPTIONS ============ -->
+<section style="padding-top:0">
+  <div class="container">
+    <div class="payment-strip reveal">
+      <span>💳 We Accept:</span>
+      <div class="payment-badge">💰 UPI</div>
+      <div class="payment-badge">💳 Credit Card</div>
+      <div class="payment-badge">💳 Debit Card</div>
+      <div class="payment-badge">🏦 Net Banking</div>
+      <div class="payment-badge">📱 Wallet</div>
+      <div class="payment-badge">📆 EMI</div>
+      <div class="payment-badge">💵 Cash on Delivery</div>
     </div>
   </div>
 </section>
@@ -922,6 +1267,44 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
         <p class="form-note">Powered by Formspree · Secure submission</p>
       </form>
     </div>
+
+    <!-- SCHOOL / BULK FORM -->
+    <div style="margin-top:50px" class="reveal">
+      <div class="school-form-card">
+        <h3>🏫 School / Bulk Enquiry</h3>
+        <p>10+ kits ya STEM Lab setup ke liye special pricing. Fill this form for bulk quote.</p>
+        <form id="schoolForm" action="https://formspree.io/f/<?= FORMSPREE_ID ?>" method="POST">
+          <input type="hidden" name="type" value="School / Bulk Enquiry">
+          <div class="form-row">
+            <div class="form-group"><label>School / Institute Name *</label><input name="school_name" type="text" required placeholder="ABC Public School"></div>
+            <div class="form-group"><label>Contact Person *</label><input name="contact_person" type="text" required placeholder="Principal / Coordinator"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Phone *</label><input name="phone" type="tel" required placeholder="+91 96168 81048"></div>
+            <div class="form-group"><label>Number of Kits *</label><input name="quantity" type="number" min="10" required placeholder="10+"></div>
+          </div>
+          <div class="form-group full" style="margin-bottom:16px"><label>Message</label><textarea name="message" placeholder="Tell us about your requirement..."></textarea></div>
+          <button type="submit" class="btn btn-grad btn-block" id="schoolSubmitBtn"><span class="btn-label">Get Bulk Quote</span><span class="btn-loader"></span></button>
+          <div class="form-status" id="schoolFormStatus"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section id="newsletter" style="padding-top:0">
+  <div class="container">
+    <div class="newsletter-card reveal">
+      <h3>📬 Get Free Project Ideas</h3>
+      <p>Weekly robotics &amp; IoT project ideas, tutorials and offers — straight to your inbox.</p>
+      <form class="newsletter-form" id="newsletterForm" action="https://formspree.io/f/<?= FORMSPREE_ID ?>" method="POST">
+        <input type="hidden" name="type" value="Newsletter">
+        <input name="email" type="email" required placeholder="your@email.com">
+        <button type="submit" class="btn btn-grad"><span class="btn-label">Subscribe</span><span class="btn-loader"></span></button>
+      </form>
+      <div class="form-status" id="newsletterStatus" style="margin-top:14px"></div>
+    </div>
   </div>
 </section>
 
@@ -940,7 +1323,7 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
         </div>
       </div>
       <div class="footer-col"><h5>Programs</h5><ul><li><a href="#programs">Class 1–5</a></li><li><a href="#programs">Class 6–8</a></li><li><a href="#programs">Class 9–12</a></li><li><a href="#programs">BTech / BCA / MCA</a></li></ul></div>
-      <div class="footer-col"><h5>Company</h5><ul><li><a href="#about">About</a></li><li><a href="#founders">Founders</a></li><li><a href="#kits">Kits</a></li><li><a href="#stemlab">STEM Lab</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div class="footer-col"><h5>Company</h5><ul><li><a href="#about">About</a></li><li><a href="#founders">Founders</a></li><li><a href="#kits">Kits</a></li><li><a href="#stemlab">STEM Lab</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div class="footer-col"><h5>Follow Us</h5><ul>
         <li><a href="<?= SOCIAL_FACEBOOK ?>" target="_blank" rel="noopener">Facebook</a></li>
         <li><a href="<?= SOCIAL_INSTAGRAM ?>" target="_blank" rel="noopener">Instagram</a></li>
@@ -955,9 +1338,12 @@ footer{border-top:1px solid var(--border);padding:60px 0 30px;background:rgba(0,
   </div>
 </footer>
 
+<!-- FLOATING BUTTONS -->
 <a href="<?= SOCIAL_WHATSAPP ?>" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#ic-wa"/></svg></a>
+<a href="tel:+<?= CONTACT_PHONE_RAW ?>" class="call-float" aria-label="Call Now">📞</a>
 <button class="back-top" id="backTop" aria-label="Top">🚀</button>
 
+<!-- CHATBOT -->
 <button class="chat-fab" id="chatFab" aria-label="Chat">💬<span class="notif">1</span></button>
 <div class="chat-window" id="chatWindow">
   <div class="chat-head"><div class="bot-avatar">🤖</div><div class="bot-info"><b>Aethel Assistant</b><span>Online now</span></div><button class="chat-close" id="chatClose">✕</button></div>
@@ -1104,6 +1490,32 @@ document.querySelectorAll('.components-toggle').forEach(btn => {
   });
 });
 
+/* ============ OFFER BANNER ============ */
+const offerBanner = document.getElementById('offerBanner');
+const closeOffer = document.getElementById('closeOffer');
+closeOffer?.addEventListener('click', () => offerBanner.classList.add('hide'));
+
+// Countdown timer — resets at midnight
+function updateCountdown(){
+  const now = new Date();
+  const end = new Date(now);
+  end.setHours(23,59,59,999);
+  const diff = end - now;
+  if(diff <= 0){ document.getElementById('countdown').textContent = 'Ends in: 00:00:00'; return; }
+  const h = Math.floor(diff / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('countdown').textContent = `Ends in: ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+if(offerBanner) { updateCountdown(); setInterval(updateCountdown, 1000); }
+
+/* ============ VIDEO PLACEHOLDER ============ */
+const playVideo = document.getElementById('playVideo');
+const videoPlaceholder = document.getElementById('videoPlaceholder');
+playVideo?.addEventListener('click', () => {
+  videoPlaceholder.innerHTML = '<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+});
+
 /* ============ HERO CANVAS ============ */
 (function(){
   const canvas = document.getElementById('heroCanvas');
@@ -1146,47 +1558,115 @@ window.toast = function(msg, type='info'){
   setTimeout(() => { div.classList.add('removing'); setTimeout(()=>div.remove(), 300); }, 4000);
 };
 
-/* ============ FORMSPREE SUBMIT ============ */
-const enquiryForm = document.getElementById('enquiryForm');
-const submitBtn = document.getElementById('submitBtn');
-const formStatus = document.getElementById('formStatus');
-enquiryForm?.addEventListener('submit', async e => {
-  e.preventDefault();
-  formStatus.className = 'form-status';
-  formStatus.textContent = '';
-
-  const data = new FormData(enquiryForm);
-  if(!data.get('name') || !data.get('phone') || !data.get('email') || !data.get('program')){
-    formStatus.className = 'form-status error show';
-    formStatus.textContent = 'Please fill all required fields';
+/* ============ FORMSPREE SUBMIT (reusable) ============ */
+async function submitFormspree(form, btn, statusEl, successMsg){
+  statusEl.className = 'form-status';
+  statusEl.textContent = '';
+  const data = new FormData(form);
+  const required = ['name','phone','email','program'];
+  if(required.some(k => data.get(k) === null || data.get(k) === '')){
+    statusEl.className = 'form-status error show';
+    statusEl.textContent = 'Please fill all required fields';
     return;
   }
-
-  submitBtn.classList.add('loading');
+  btn.classList.add('loading');
   try{
-    const res = await fetch(FORMSPREE_URL, {
-      method: 'POST',
-      body: data,
-      headers: { 'Accept': 'application/json' }
-    });
+    const res = await fetch(FORMSPREE_URL, { method:'POST', body:data, headers:{'Accept':'application/json'} });
     if(res.ok){
-      formStatus.className = 'form-status success show';
-      formStatus.textContent = '✓ Enquiry sent! We will contact you soon.';
-      enquiryForm.reset();
-      toast('Enquiry submitted!', 'success');
+      statusEl.className = 'form-status success show';
+      statusEl.textContent = successMsg;
+      form.reset();
+      toast(successMsg, 'success');
     } else {
       const err = await res.json().catch(()=>({}));
-      formStatus.className = 'form-status error show';
-      formStatus.textContent = err.error || 'Submission failed. Please try again.';
+      statusEl.className = 'form-status error show';
+      statusEl.textContent = err.error || 'Submission failed. Please try again.';
       toast('Submission failed', 'error');
     }
   } catch(err){
-    formStatus.className = 'form-status error show';
-    formStatus.textContent = 'Network error. Please try again.';
+    statusEl.className = 'form-status error show';
+    statusEl.textContent = 'Network error. Please try again.';
     toast('Network error', 'error');
   } finally {
-    submitBtn.classList.remove('loading');
+    btn.classList.remove('loading');
   }
+}
+
+/* Enquiry form */
+const enquiryForm = document.getElementById('enquiryForm');
+const submitBtn = document.getElementById('submitBtn');
+const formStatus = document.getElementById('formStatus');
+enquiryForm?.addEventListener('submit', e => {
+  e.preventDefault();
+  submitFormspree(enquiryForm, submitBtn, formStatus, '✓ Enquiry sent! We will contact you soon.');
+});
+
+/* School form */
+const schoolForm = document.getElementById('schoolForm');
+const schoolSubmitBtn = document.getElementById('schoolSubmitBtn');
+const schoolFormStatus = document.getElementById('schoolFormStatus');
+schoolForm?.addEventListener('submit', e => {
+  e.preventDefault();
+  schoolFormStatus.className = 'form-status';
+  schoolFormStatus.textContent = '';
+  const data = new FormData(schoolForm);
+  const required = ['school_name','contact_person','phone','quantity'];
+  if(required.some(k => !data.get(k))){
+    schoolFormStatus.className = 'form-status error show';
+    schoolFormStatus.textContent = 'Please fill all required fields';
+    return;
+  }
+  schoolSubmitBtn.classList.add('loading');
+  fetch(FORMSPREE_URL, { method:'POST', body:data, headers:{'Accept':'application/json'} })
+    .then(res => {
+      if(res.ok){
+        schoolFormStatus.className = 'form-status success show';
+        schoolFormStatus.textContent = '✓ Bulk quote request sent! We will contact you within 24 hours.';
+        schoolForm.reset();
+        toast('Bulk quote sent!', 'success');
+      } else {
+        throw new Error('fail');
+      }
+    })
+    .catch(() => {
+      schoolFormStatus.className = 'form-status error show';
+      schoolFormStatus.textContent = 'Network error. Please try again.';
+      toast('Network error', 'error');
+    })
+    .finally(() => schoolSubmitBtn.classList.remove('loading'));
+});
+
+/* Newsletter form */
+const newsletterForm = document.getElementById('newsletterForm');
+const newsletterStatus = document.getElementById('newsletterStatus');
+newsletterForm?.addEventListener('submit', e => {
+  e.preventDefault();
+  newsletterStatus.className = 'form-status';
+  newsletterStatus.textContent = '';
+  const data = new FormData(newsletterForm);
+  if(!data.get('email')){
+    newsletterStatus.className = 'form-status error show';
+    newsletterStatus.textContent = 'Please enter your email';
+    return;
+  }
+  const btn = newsletterForm.querySelector('button');
+  btn.classList.add('loading');
+  fetch(FORMSPREE_URL, { method:'POST', body:data, headers:{'Accept':'application/json'} })
+    .then(res => {
+      if(res.ok){
+        newsletterStatus.className = 'form-status success show';
+        newsletterStatus.textContent = '✓ Subscribed! Check your inbox.';
+        newsletterForm.reset();
+        toast('Subscribed!', 'success');
+      } else {
+        throw new Error('fail');
+      }
+    })
+    .catch(() => {
+      newsletterStatus.className = 'form-status error show';
+      newsletterStatus.textContent = 'Network error. Please try again.';
+    })
+    .finally(() => btn.classList.remove('loading'));
 });
 
 /* ============ CHATBOT ============ */
@@ -1211,6 +1691,8 @@ enquiryForm?.addEventListener('submit', async e => {
     {k:['founder','atul','shubham'], a:'Our founders: Atul Srivastav (Founder & CEO) and Shubham Srivastav (Co-Founder & CTO). 🚀'},
     {k:['contact','call','phone','whatsapp'], a:'Call/WhatsApp: <?= CONTACT_PHONE ?> | Email: <?= CONTACT_EMAIL ?>'},
     {k:['youtube','instagram','facebook','social'], a:'YouTube: @Airoboticsbyatulsir | Instagram: @aethelbotics5331 | Facebook: Aethelbotics'},
+    {k:['payment','upi','emi'], a:'UPI, Credit/Debit Card, Net Banking, Wallet, EMI, COD — sab accepted. 💳'},
+    {k:['shipping','delivery','kitne din'], a:'Free shipping poore India me. Delivery 5-7 working days. 🚚'},
     {k:['hello','hi','hey'], a:'Namaste! 🙏 Kits, courses ya STEM Lab — kya jaanna hai?'}
   ];
   function addMsg(text, who='bot'){
